@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cálculo Rápido — treino de cálculo mental e tabuada</title>
+<style>
+:root{
+  --bg:#f6f1e7; --paper:#fffdf8; --ink:#1f2a37; --muted:#6b7280; --line:#e6dccb;
+  --accent:#2f6f5e; --accent-2:#e3f0eb; --warn:#b4532a; --warn-2:#fbe9e1; --gold:#d4a017;
+  --radius:14px; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 20px}
+header h1{font-size:18px;margin:0;cursor:pointer}
+header h1 span{color:var(--accent)}
+header .sp{flex:1}
+header .stat{font-size:14px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:980px;margin:0 auto;padding:24px 20px 60px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:22px}
+.hero h2{margin:0 0 6px;font-size:24px}
+.hero p{margin:0;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+.bar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.part{margin:28px 0 10px}
+.part h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.part p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:104px}
+.card .n{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.card .t{font-weight:600;line-height:1.3}
+.card .s{margin-top:auto;color:var(--gold);letter-spacing:2px}
+.card.locked{opacity:.5}
+.card.locked .s{color:var(--muted);letter-spacing:0;font-size:13px}
+.card.done{border-color:#bcd9cf}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tabs button{min-width:46px;padding:6px 8px;font-family:var(--mono)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.panel h2{margin:0 0 4px}
+.lesson{font-size:16px}
+.lesson p{margin:10px 0}
+.lesson .book{font-size:13px;color:var(--muted)}
+.example{background:var(--accent-2);border-radius:12px;padding:14px 16px;margin:16px 0}
+.example .q{font-size:20px;font-weight:600;margin-bottom:6px}
+ol.steps{margin:6px 0 0;padding-left:20px}
+ol.steps li{margin:3px 0}
+.play-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.play-top .title{font-weight:600;flex:1}
+.dots{display:flex;gap:5px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--accent)} .dots i.bad{background:var(--warn)} .dots i.now{outline:2px solid var(--accent);outline-offset:1px}
+.qbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px 24px;text-align:center}
+.qtext{font-size:38px;font-weight:700;font-family:var(--mono);letter-spacing:.02em}
+.qsub{color:var(--muted);margin-bottom:12px}
+.col{display:inline-block;text-align:right;font-family:var(--mono);font-size:30px;line-height:1.25;font-weight:700}
+.col .tot{border-top:3px solid var(--ink);margin-top:4px}
+.dir{font-size:14px;color:var(--muted);display:block;margin-top:6px}
+.ans{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.ans input{font:700 26px var(--mono);width:240px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;text-align:center;background:#fff}
+.ans input.small{width:150px}
+.ans input:focus{outline:none;border-color:var(--accent)}
+.ans label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+.timer{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:24px}
+.timer>i{display:block;height:100%;background:var(--accent);width:0}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;text-align:left;display:none}
+.fb.ok{display:block;background:var(--accent-2)}
+.fb.bad{display:block;background:var(--warn-2)}
+.fb b.big{font-size:18px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.05;margin:0 .08em}
+.steps .frac,.lesson p .frac,.example .q .frac{font-size:.8em}
+.frac>span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em}
+.result{text-align:center}
+.result .stars{font-size:52px;color:var(--gold);letter-spacing:6px}
+.result .stars .off{color:var(--line)}
+.kv{display:flex;justify-content:center;gap:28px;margin:12px 0 4px;color:var(--muted)}
+.kv b{display:block;font-size:24px;color:var(--ink)}
+.review{text-align:left;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.review div{padding:4px 0;font-family:var(--mono);font-size:14px}
+.review .x{color:var(--warn)}
+dialog{border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;max-width:420px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.3)}
+.opt{display:flex;align-items:center;gap:10px;margin:10px 0}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+<header>
+  <h1 onclick="home()">Cálculo <span>Rápido</span></h1>
+  <div class="sp"></div>
+  <div class="stat" id="hstat"></div>
+  <button class="ghost" onclick="openSettings()" title="Configurações">⚙ Ajustes</button>
+</header>
+<main id="app"></main>
+
+<dialog id="settings">
+  <h3 style="margin-top:0">Ajustes</h3>
+  <label class="opt"><input type="checkbox" id="optUnlock"> Liberar todas as etapas (pular a ordem)</label>
+  <label class="opt"><input type="checkbox" id="optSound"> Sons de acerto/erro</label>
+  <label class="opt">Questões por etapa: <select id="optN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+  <div class="row" style="justify-content:space-between">
+    <button onclick="resetAll()">Apagar progresso</button>
+    <button class="primary" onclick="saveSettings()">Salvar</button>
+  </div>
+</dialog>
+
+<script>
+/* ======================= utilidades ======================= */
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[R(0,a.length-1)];
+const N=n=>Number(n).toLocaleString('pt-BR');
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const cents=c=>'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dec=(x,p)=>x.toFixed(p).replace('.',',');
+const decAuto=x=>{let s=(Math.round(x*1e6)/1e6).toString();return s.replace('.',',')};
+const trunc=(x,p)=>Math.floor(x*10**p+1e-9)/10**p;
+const round=(x,p)=>Math.round(x*10**p)/10**p;
+const fr=(n,d)=>`<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+const mixed=(w,n,d)=>(w?w+(n?' ':''):'')+(n?fr(n,d):(w?'':'0'));
+function valHTML(n,d){ // simplifica e mostra como número misto
+  const g=gcd(n,d);n/=g;d/=g;
+  if(d===1)return String(n);
+  const w=Math.floor(n/d);return mixed(w,n%d,d);
+}
+const digits=n=>String(n).split('').map(Number);
+const ord=['unidades','dezenas','centenas','milhares','dezenas de milhar','centenas de milhar'];
+
+/* ======================= geradores reutilizáveis ======================= */
+function colHTML(a,up){
+  return `<div class="col">${a.map(x=>`<div>${x}</div>`).join('')}<div class="tot">?</div></div>`+
+    `<span class="dir">${up?'↑ some de baixo para cima':'↓ some de cima para baixo'}</span>`;
+}
+function colAdd(seq,mode,up){
+  const groups=[];let i=0;
+  while(i<seq.length){
+    if(mode==='p10'){
+      if(i+1<seq.length&&seq[i]+seq[i+1]===10){groups.push([seq[i],seq[i+1]]);i+=2}
+      else{groups.push([seq[i]]);i++}
+    }else{groups.push(seq.slice(i,i+mode));i+=mode}
+  }
+  let tot=0;const totals=[],parts=[];
+  groups.forEach(g=>{const s=g.reduce((x,y)=>x+y,0);tot+=s;totals.push(tot);parts.push(g.length>1?`(${g.join('+')} = ${s})`:String(g[0]))});
+  const shown=up?[...seq].reverse():seq;
+  return{html:colHTML(shown,up),ans:tot,kind:'int',steps:[
+    `Lendo ${up?'de baixo para cima':'de cima para baixo'}, agrupe: ${parts.join(' · ')}`,
+    `Pense só nos totais acumulados: <b>${totals.join(', ')}</b>`]};
+}
+function mulLR(a,b){ // multiplicando inteiro por cada algarismo do multiplicador (esquerda → direita)
+  const bd=digits(b);const L=bd.length;const parts=[];let acc=0;const steps=[];
+  bd.forEach((d,i)=>{const pv=10**(L-1-i);const p=a*d*pv;parts.push(p);
+    steps.push(`${N(a)} × ${N(d*pv)} = <b>${N(p)}</b>`+(i>0?` → acumulado ${N(acc)} + ${N(p)} = <b>${N(acc+p)}</b>`:''));acc+=p;});
+  return steps;
+}
+function oneDigitLR(a,m){ // 3 algarismos × 1, falando os totais
+  const ad=digits(a);let acc=0;const tot=[],det=[];
+  ad.forEach((d,i)=>{const pv=10**(ad.length-1-i);const p=d*pv*m;acc+=p;det.push(`${N(d*pv)} × ${m} = ${N(p)}`);tot.push(N(acc))});
+  return[`Da esquerda para a direita: ${det.join(' · ')}`,`Diga só os totais: <b>${tot.join(', ')}</b>`];
+}
+function factorPairs(n){const r=[];for(let a=2;a<=25;a++){if(n%a===0){const b=n/a;if(b>=a&&b<=25)r.push(`${a}×${b}`)}}return r}
+
+/* ======================= ETAPAS (na ordem do livro) ======================= */
+const PARTS=[
+ {key:'add',name:'Adição',desc:'Somar colunas por pares e trios, da esquerda para a direita e duas colunas de uma vez.'},
+ {key:'sub',name:'Subtração',desc:'Subtrair escrevendo da esquerda para a direita e de cabeça, arredondando.'},
+ {key:'mul',name:'Multiplicação e tabuada',desc:'Tabuada até 25 × 25, fatoração e multiplicação mental até 3 × 3 algarismos.'},
+ {key:'div',name:'Divisão',desc:'Divisores diretos até 25, quocientes de 3 casas e divisores de 2 e 3 algarismos.'},
+ {key:'fra',name:'Frações',desc:'Reduzir, somar e subtrair as frações mais comuns sem lápis.'},
+ {key:'dec',name:'Decimais',desc:'Equivalentes decimais das frações: oitavos, dezesseis avos, doze avos e além.'},
+ {key:'cut',name:'Atalhos',desc:'Truques para casos especiais: ×11, quadrados, partes alíquotas, cubos e mais.'},
+];
+
+const STAGES=[
+/* ---------- ADIÇÃO ---------- */
+{part:'add',title:'Pares que somam 10',tgt:6,
+ lesson:`<p>Ao somar uma coluna, procure <b>dois algarismos seguidos que fazem 10</b> (7+3, 6+4, 8+2…) e acrescente-os de uma vez só.</p>
+ <p>O segredo é repetir na cabeça <b>apenas os totais</b>. Em vez de "7 mais 10 dá 17, mais 5 dá 22…", diga só: <i>7, 17, 22, 32</i>.</p>`,
+ gen(){const s=[];while(s.length<6){if(Math.random()<.65&&s.length<=4){const x=R(1,9);s.push(x,10-x)}else s.push(R(1,9))}
+   return colAdd(s.slice(0,6),'p10',Math.random()<.5)}},
+{part:'add',title:'Somar 11 a 18 a qualquer número',tgt:4,
+ lesson:`<p>Some <b>da esquerda para a direita</b>: primeiro a dezena, depois a unidade. 47 + 16 → <i>47, 57, 63</i>.</p>
+ <p>Como dois algarismos de uma coluna nunca passam de 18, dominar estas somas permite somar qualquer coluna <b>dois algarismos por vez</b>.</p>`,
+ gen(){const a=R(1,99),b=R(11,18);return{html:`<div class="qtext">${a} + ${b}</div>`,ans:a+b,kind:'int',
+   steps:[`Some a dezena: ${a} + 10 = ${a+10}`,`Some a unidade: ${a+10} + ${b-10} = <b>${a+b}</b>`,`Na cabeça: <i>${a}, ${a+10}, ${a+b}</i>`]}}},
+{part:'add',title:'Somar coluna por pares',tgt:9,
+ lesson:`<p>Agora agrupe <b>qualquer par</b> de algarismos seguidos (no máximo 18) e acrescente ao total, como na etapa anterior.</p>
+ <p>Alterne a direção: às vezes de cima para baixo, às vezes de baixo para cima — você deve somar bem nos dois sentidos.</p>`,
+ gen(){return colAdd(Array.from({length:10},()=>R(1,9)),2,Math.random()<.5)}},
+{part:'add',title:'Somar 19 a 27 a qualquer número',tgt:5,
+ lesson:`<p>Some <b>20</b> e depois ajuste a unidade. 58 + 23 → <i>58, 78, 81</i>. 58 + 19 → <i>58, 78, 77</i> (20 menos 1).</p>
+ <p>Três algarismos de uma coluna somam no máximo 27, então isto prepara a soma por <b>trios</b>.</p>`,
+ gen(){const a=R(1,99),b=R(19,27),u=b-20;return{html:`<div class="qtext">${a} + ${b}</div>`,ans:a+b,kind:'int',
+   steps:[`Some 20: ${a} + 20 = ${a+20}`,u>=0?`Some ${u}: ${a+20} + ${u} = <b>${a+b}</b>`:`Tire 1 (porque 19 = 20 − 1): <b>${a+b}</b>`]}}},
+{part:'add',title:'Somar coluna por trios',tgt:10,
+ lesson:`<p>Agrupe <b>três algarismos</b> de cada vez e acrescente a soma do trio ao total. Ex.: 3, 8, 2 → 13; depois 5, 4, 6 → 15, total 28…</p>
+ <p>Continue pensando só nos totais acumulados.</p>`,
+ gen(){return colAdd(Array.from({length:12},()=>R(1,9)),3,Math.random()<.5)}},
+{part:'add',title:'Adição mental de números grandes',tgt:8,
+ lesson:`<p>Para somar números de três algarismos de cabeça, comece pelas <b>centenas</b>, depois dezenas e por fim unidades.</p>
+ <p>456 + 378 → <i>756, 826, 834</i>.</p>`,
+ gen(){const a=R(100,999),b=R(100,999);const h=Math.floor(b/100)*100,t=Math.floor(b%100/10)*10,u=b%10;
+   return{html:`<div class="qtext">${a} + ${b}</div>`,ans:a+b,kind:'int',
+   steps:[`Centenas: ${a} + ${h} = ${a+h}`,`Dezenas: ${a+h} + ${t} = ${a+h+t}`,`Unidades: ${a+h+t} + ${u} = <b>${a+b}</b>`]}}},
+{part:'add',title:'Adição de duas colunas',tgt:16,
+ lesson:`<p>Some números de dois algarismos <b>inteiros</b>, sem separar as colunas: acrescente primeiro a dezena e depois a unidade de cada número.</p>
+ <p>43, 60, 72 → <i>43, 103, 105, 175, 177</i>. Com prática você "lê" direto 105, 177…</p>`,
+ gen(){const a=Array.from({length:R(6,7)},()=>R(11,99));let c=a[0];const l=[c];
+   for(const x of a.slice(1)){c+=x-x%10;l.push(c);c+=x%10;l.push(c)}
+   return{html:`<div class="col">${a.map(x=>`<div>${x}</div>`).join('')}<div class="tot">?</div></div>`,ans:c,kind:'int',
+   steps:[`Comece com ${a[0]} e acrescente dezena e unidade de cada número:`,`<b>${l.join(', ')}</b>`]}}},
+
+/* ---------- SUBTRAÇÃO ---------- */
+{part:'sub',title:'Subtração da esquerda para a direita',tgt:8,
+ lesson:`<p>Escreva o resultado <b>começando pela esquerda</b>. Antes de escrever cada algarismo, espie a coluna seguinte:</p>
+ <p>se lá o algarismo de baixo for <b>maior</b> que o de cima (ou igual, com a próxima também precisando), essa coluna vai pegar emprestado — então escreva <b>um a menos</b> na coluna atual.</p>
+ <p>Ex.: 734 − 258: 7−2 = 5, mas 3 &lt; 5, escreva <b>4</b>; 3−5 vira 13−5 = 8, mas 4 &lt; 8, escreva <b>7</b>; 14−8 = <b>6</b>. Resultado 476.</p>`,
+ gen(){const a=R(300,999),b=R(100,a-50);const ad=digits(a),bd=digits(String(b).padStart(3,'0'));
+   const br=[0,0,0,0];const res=[];
+   for(let i=2;i>=0;i--){let d=ad[i]-bd[i]-br[i+1];if(d<0){d+=10;br[i]=1}res[i]=d}
+   const names=['centenas','dezenas','unidades'];
+   const steps=res.map((d,i)=>`${names[i]}: ${br[i]?'(com +10) ':''}${ad[i]+(br[i]?10:0)} − ${bd[i]}${br[i+1]?' − 1 (a coluna à direita pega emprestado)':''} = <b>${d}</b>`);
+   steps.push(`Resultado: <b>${a-b}</b>`);
+   return{html:`<div class="col"><div>${a}</div><div>− ${b}</div><div class="tot">?</div></div>`,ans:a-b,kind:'int',steps}}},
+{part:'sub',title:'Subtração mental de dinheiro (arredondando)',tgt:10,
+ lesson:`<p>De cabeça, <b>arredonde o valor que você tira</b> para reais inteiros e depois devolva a diferença.</p>
+ <p>R$ 17,43 − R$ 5,89: tire R$ 6 → R$ 11,43. Você tirou R$ 0,11 a mais, devolva → <b>R$ 11,54</b>.</p>
+ <p>Outra forma: tire R$ 5,89 de R$ 17 (= 11,11) e some os 0,43 que sobraram → 11,54.</p>`,
+ gen(){const m=R(500,2500),s=R(30,m>1000?990:Math.min(m-50,990));const up=Math.ceil(s/100)*100;
+   return{html:`<div class="qtext">${cents(m)} − ${cents(s)}</div>`,ans:(m-s)/100,kind:'dec',cents:true,
+   steps:[`Arredonde ${cents(s)} para ${cents(up)}`,`${cents(m)} − ${cents(up)} = ${cents(m-up)}`,`Devolva a diferença ${cents(up-s)}: <b>${cents(m-s)}</b>`]}}},
+{part:'sub',title:'Subtração mental de centenas de reais',tgt:16,
+ lesson:`<p>Com valores maiores, arredonde em <b>dois degraus</b>: primeiro para reais inteiros, depois para R$ 100.</p>
+ <p>R$ 365,42 − R$ 88,73: tire R$ 100 → 265,42; some 11 (de 89 até 100) → 276,42; some 0,27 (de 88,73 até 89) → <b>R$ 276,69</b>.</p>`,
+ gen(){const m=R(15000,99999),s=R(2000,9999);const up=Math.ceil(s/100)*100;
+   return{html:`<div class="qtext" style="font-size:32px">${cents(m)} − ${cents(s)}</div>`,ans:(m-s)/100,kind:'dec',cents:true,
+   steps:[`Tire R$ 100: ${cents(m)} − R$ 100,00 = ${cents(m-10000)}`,`Some a diferença de ${cents(up)} até R$ 100: + ${cents(10000-up)} = ${cents(m-10000+10000-up)}`,`Some os centavos de ${cents(s)} até ${cents(up)}: + ${cents(up-s)} = <b>${cents(m-s)}</b>`]}}},
+
+/* ---------- MULTIPLICAÇÃO ---------- */
+{part:'mul',title:'Tabuada de 2 a 12',tgt:3,
+ lesson:`<p>A base de tudo: responda <b>de imediato</b>. Se travar, use um apoio:</p>
+ <p>×9 = ×10 menos uma vez · ×5 = metade de ×10 · ×11 = ×10 mais uma vez · ×12 = ×10 mais duas vezes.</p>`,
+ gen(){const a=R(2,12),b=R(2,12);const p=a*b;let tip;
+   if(b===9)tip=`${a} × 10 − ${a} = ${p}`;else if(b===5)tip=`metade de ${a} × 10 = ${a*10} ÷ 2 = ${p}`;
+   else if(b===11)tip=`${a} × 10 + ${a} = ${p}`;else if(b===12)tip=`${a} × 10 + ${a} × 2 = ${a*10} + ${a*2} = ${p}`;
+   else if(b>5)tip=`${a} × 5 + ${a} × ${b-5} = ${a*5} + ${a*(b-5)} = ${p}`;else tip=`${a} × ${b} = ${p}`;
+   return{html:`<div class="qtext">${a} × ${b}</div>`,ans:p,kind:'int',steps:[tip,`Memorize: <b>${a} × ${b} = ${p}</b>`]}}},
+{part:'mul',title:'Tabuada estendida: 13 a 25 × 2 a 12',tgt:5,
+ lesson:`<p>O objetivo é usar <b>qualquer número até 25</b> como multiplicador direto. Faça da esquerda para a direita:</p>
+ <p>17 × 8 = 10 × 8 + 7 × 8 = 80 + 56 = <b>136</b>.</p>`,
+ gen(){const a=R(13,25),b=R(2,12);const t=Math.floor(a/10)*10,u=a%10;
+   return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',
+   steps:[`${t} × ${b} = ${t*b}`,`${u} × ${b} = ${u*b}`,`${t*b} + ${u*b} = <b>${a*b}</b>`]}}},
+{part:'mul',title:'Tabuada estendida: até 25 × 25',tgt:7,
+ lesson:`<p>Para dois números de <b>11 a 19</b>: some a unidade de um ao outro número, acrescente um zero e some o produto das unidades.</p>
+ <p>16 × 18: 16 + 8 = 24 → 240; 6 × 8 = 48; 240 + 48 = <b>288</b>.</p>
+ <p>Quando um deles passa de 20, multiplique pela dezena e pela unidade: 23 × 17 = 230 + 161 = <b>391</b>.</p>`,
+ gen(){const a=R(13,25),b=R(13,25);let steps;
+   if(a<20&&b<20){const ua=a%10,ub=b%10;steps=[`${a} + ${ub} = ${a+ub} → ${(a+ub)*10}`,`${ua} × ${ub} = ${ua*ub}`,`${(a+ub)*10} + ${ua*ub} = <b>${a*b}</b>`]}
+   else{const [x,y]=a>=20?[b,a]:[a,b];steps=[`${x} × 10 = ${x*10}`,`${x} × ${y-10} = ${x*(y-10)}`,`${x*10} + ${x*(y-10)} = <b>${a*b}</b>`]}
+   return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',steps}}},
+{part:'mul',title:'Fatoração',tgt:6,
+ lesson:`<p>Reconhecer um número como <b>produto de dois fatores</b> dá a ele uma "personalidade": 391 deixa de ser só um número e vira 17 × 23.</p>
+ <p>Encontre o fator que falta. Isso treina a tabuada até 25 ao contrário — a base da divisão rápida.</p>`,
+ gen(){let a,b;do{a=R(3,25);b=R(3,25)}while(a*b>625);const n=a*b;const pairs=factorPairs(n);
+   return{html:`<div class="qtext">${n} = ${a} × ?</div>`,ans:b,kind:'int',
+   steps:[`${n} ÷ ${a} = <b>${b}</b>`,`Pares de fatores até 25 de ${n}: ${pairs.join(', ')||'—'}`]}}},
+{part:'mul',title:'Multiplicar 2 algarismos por 1',tgt:5,
+ lesson:`<p>Da esquerda para a direita: multiplique a dezena, depois a unidade, e some.</p>
+ <p>49 × 2: 40 × 2 = 80, 9 × 2 = 18, 80 + 18 = <b>98</b>.</p>`,
+ gen(){const a=R(12,99),m=R(2,9);const t=a-a%10,u=a%10;
+   return{html:`<div class="qtext">${a} × ${m}</div>`,ans:a*m,kind:'int',steps:[`${t} × ${m} = ${t*m}`,`${u} × ${m} = ${u*m}`,`${t*m} + ${u*m} = <b>${a*m}</b>`]}}},
+{part:'mul',title:'Multiplicar 3 algarismos por 1',tgt:8,
+ lesson:`<p>Diga o primeiro produto já como <b>centenas ou milhares</b> e vá acrescentando: 451 × 2 → <i>800, 900, 902</i>.</p>
+ <p>Pode encurtar a fala: "mil cento e vinte e seis" vira "um, um-dois-seis".</p>`,
+ gen(){const a=R(112,999),m=R(2,9);return{html:`<div class="qtext">${a} × ${m}</div>`,ans:a*m,kind:'int',steps:[...oneDigitLR(a,m),`Resultado: <b>${N(a*m)}</b>`]}}},
+{part:'mul',title:'Multiplicar 2 algarismos por 2',tgt:14,
+ lesson:`<p>Multiplique o número <b>inteiro</b> pelo primeiro algarismo do multiplicador, depois pelo segundo, e some os dois resultados parciais.</p>
+ <p>41 × 26: 41 × 20 = 820; 41 × 6 = 246; 820 + 246 → <i>1020, 1060, 1066</i>.</p>
+ <p>Repita o problema e os parciais para si mesmo quantas vezes precisar — com o tempo isso diminui.</p>`,
+ gen(){const a=R(12,99),b=R(26,99);return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',steps:[...mulLR(a,b)]}}},
+{part:'mul',title:'Multiplicar 3 algarismos por 2',tgt:22,
+ lesson:`<p>Mesmo método: o número de três algarismos inteiro × dezena do multiplicador, depois × unidade, e some.</p>
+ <p>242 × 45: 242 × 40 = 9.680; 242 × 5 = 1.210; 9.680 + 1.210 = <b>10.890</b>.</p>`,
+ gen(){const a=R(112,999),b=R(13,99);return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',steps:mulLR(a,b)}}},
+{part:'mul',title:'Multiplicar 3 algarismos por 3',tgt:40,
+ lesson:`<p>O desafio final da multiplicação mental. Faça três parciais (centena, dezena, unidade do multiplicador) e <b>some os dois primeiros antes de calcular o terceiro</b>, para guardar só um número na memória.</p>
+ <p>222 × 111: 22.200 + 2.220 = 24.420; + 222 = <b>24.642</b>.</p>`,
+ gen(){const a=R(111,999),b=R(101,999);return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',steps:mulLR(a,b)}}},
+
+/* ---------- DIVISÃO ---------- */
+{part:'div',title:'Divisão direta por 2 a 25',tgt:8,
+ lesson:`<p>Dividir é multiplicar ao contrário. Pense: "quantas dezenas do divisor cabem?" e depois "quantas unidades?".</p>
+ <p>391 ÷ 17: 17 × 20 = 340; sobram 51 = 17 × 3; resposta <b>23</b>.</p>`,
+ gen(){const d=R(2,25),q=R(2,99),n=d*q;const T=Math.floor(q/10)*10;
+   const steps=T?[`${d} × ${T} = ${d*T}`,`Sobram ${n} − ${d*T} = ${n-d*T}`,`${n-d*T} ÷ ${d} = ${q-T}`,`Resposta: ${T} + ${q-T} = <b>${q}</b>`]:[`Pela tabuada: ${d} × ${q} = ${n} → <b>${q}</b>`];
+   return{html:`<div class="qtext">${n} ÷ ${d}</div>`,ans:q,kind:'int',steps}}},
+{part:'div',title:'Divisão mental com quociente de 3 casas',tgt:12,
+ lesson:`<p>Divida por um algarismo indo da esquerda para a direita, carregando o resto para a casa seguinte.</p>
+ <p>2.912 ÷ 7: 29 ÷ 7 = 4 (sobra 1); 11 ÷ 7 = 1 (sobra 4); 42 ÷ 7 = 6 → <b>416</b>.</p>`,
+ gen(){const d=R(2,9),q=R(100,999),n=d*q;const dg=digits(n);let rem=0,st=false;const steps=[];
+   for(const x of dg){const cur=rem*10+x;const qd=Math.floor(cur/d);rem=cur-qd*d;if(qd||st){st=true;steps.push(`${cur} ÷ ${d} = ${qd}${rem?` (sobra ${rem})`:''}`)}}
+   steps.push(`Resposta: <b>${q}</b>`);return{html:`<div class="qtext">${N(n)} ÷ ${d}</div>`,ans:q,kind:'int',steps}}},
+{part:'div',title:'Divisão por 3 algarismos (com resto)',tgt:14,
+ lesson:`<p>O quociente tem um só algarismo, mas há um <b>resto</b> — assim não dá para chutar, é preciso calcular.</p>
+ <p>Arredonde o divisor para estimar, confira multiplicando e calcule o que sobra. 2.950 ÷ 412: 412 ≈ 400 → cerca de 7; 412 × 7 = 2.884; resto 66.</p>`,
+ gen(){const d=R(101,999),q=R(2,9),r=R(0,d-1),n=d*q+r;const ap=Math.round(d/100)*100||100;
+   return{html:`<div class="qtext">${N(n)} ÷ ${d}</div>`,ans:[q,r],kind:'qr',
+   steps:[`Estime: ${d} ≈ ${ap} → ${N(n)} ÷ ${ap} ≈ ${Math.floor(n/ap)}`,`Confira: ${d} × ${q} = ${N(d*q)} (e ${d} × ${q+1} = ${N(d*(q+1))} passa)`,`Resto: ${N(n)} − ${N(d*q)} = ${r}`,`Resposta: quociente <b>${q}</b>, resto <b>${r}</b>`]}}},
+{part:'div',title:'Divisão por 2 algarismos',tgt:18,
+ lesson:`<p>O quociente tem dois algarismos. Ache primeiro a <b>dezena</b> do quociente, subtraia, depois a unidade.</p>
+ <p>1.786 ÷ 47: 47 × 30 = 1.410; sobram 376 = 47 × 8 → <b>38</b>.</p>`,
+ gen(){const d=R(12,99),q=R(12,99),n=d*q;const T=q-q%10;
+   return{html:`<div class="qtext">${N(n)} ÷ ${d}</div>`,ans:q,kind:'int',
+   steps:[`${d} × ${T} = ${N(d*T)}`,`Sobram ${N(n)} − ${N(d*T)} = ${n-d*T}`,`${n-d*T} ÷ ${d} = ${q%10}`,`Resposta: <b>${q}</b>`]}}},
+
+/* ---------- FRAÇÕES ---------- */
+{part:'fra',title:'Redução de frações',tgt:5,
+ lesson:`<p>Para escrever uma fração com outro denominador, veja <b>quantas vezes</b> o denominador antigo cabe no novo e multiplique o numerador por isso.</p>
+ <p>${fr(3,4)} em dezesseis avos: 16 ÷ 4 = 4 → 3 × 4 = 12 → ${fr(12,16)}.</p>`,
+ gen(){const T=pick([8,16,6,12,24,10,20,40,15,30]);const ds=[];for(let d=2;d<T;d++)if(T%d===0)ds.push(d);const d=pick(ds);
+   let n;do{n=R(1,d-1)}while(gcd(n,d)!==1);const k=T/d;
+   return{html:`<div class="qtext">${fr(n,d)} = ${fr('?',T)}</div>`,ans:n*k,kind:'int',steps:[`${T} ÷ ${d} = ${k}`,`${n} × ${k} = <b>${n*k}</b> → ${fr(n*k,T)}`]}}},
+{part:'fra',title:'Adição de frações',tgt:10,
+ lesson:`<p>Trabalhe com as frações do dia a dia: meios, quartos, oitavos, dezesseis avos, terços, sextos, doze avos, quintos e décimos.</p>
+ <p>Leve ao menor denominador comum, some os numeradores e simplifique. Responda como <code>7/8</code>, <code>1 3/8</code> ou número inteiro.</p>`,
+ gen(){return fracOp('+')}},
+{part:'fra',title:'Subtração de frações',tgt:10,
+ lesson:`<p>Mesma ideia da adição: denominador comum, subtraia os numeradores, simplifique.</p>
+ <p>1 − ${fr(3,8)} = ${fr(8,8)} − ${fr(3,8)} = ${fr(5,8)}. Responda como <code>5/8</code> ou <code>1 1/4</code>.</p>`,
+ gen(){return fracOp('-')}},
+
+/* ---------- DECIMAIS ---------- */
+{part:'dec',title:'Equivalentes decimais (até 4 casas)',tgt:7,
+ lesson:`<p>Saber de cor o decimal de cada fração comum acelera muitos cálculos (as chamadas <b>partes alíquotas</b>: 12,5 é ${fr(1,8)} de 100, 25 é ${fr(1,4)}, 33,33… é ${fr(1,3)}).</p>
+ <p>Parta do valor de uma unidade e multiplique: ${fr(1,16)} = 0,0625 → ${fr(3,16)} = 0,1875. ${fr(1,12)} = 0,0833… → ${fr(5,12)} = 0,4166…</p>
+ <p>Responda com até 4 casas decimais (vale arredondar ou truncar). Use vírgula ou ponto.</p>`,
+ gen(){const d=pick([2,4,8,16,3,6,12,5,10,20,25,40]);let n;do{n=R(1,d-1)}while(gcd(n,d)!==1);const x=n/d;
+   const exact=round(x,4)===x;
+   return{html:`<div class="qtext">${fr(n,d)} = ?</div><div class="qsub">em decimal (4 casas)</div>`,ans:x,kind:'dec',alts:[round(x,4),trunc(x,4)],
+   steps:[`${fr(1,d)} = ${exact?decAuto(1/d):dec(trunc(1/d,4),4)+'…'}`,`× ${n} = <b>${exact?decAuto(x):dec(trunc(x,4),4)+'…'}</b>`]}}},
+{part:'dec',title:'Trinta e dois avos e vinte e quatro avos',tgt:10,
+ lesson:`<p>Para <b>trinta e dois avos</b>: pegue o dezesseis avos imediatamente abaixo e some 0,03125. ${fr(7,32)} = ${fr(3,16)} + ${fr(1,32)} = 0,1875 + 0,03125 = 0,21875.</p>
+ <p>Para <b>vinte e quatro avos</b>: pegue o doze avos abaixo e some 0,041666… ${fr(5,24)} = ${fr(2,12)} + ${fr(1,24)} = 0,16666 + 0,04166 = 0,20833.</p>
+ <p>Responda com 5 casas (vale arredondar ou truncar).</p>`,
+ gen(){if(Math.random()<.5){const n=pick([1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31]);const lo=(n-1)/2;const x=n/32;
+     return{html:`<div class="qtext">${fr(n,32)} = ?</div><div class="qsub">em decimal (5 casas)</div>`,ans:x,kind:'dec',alts:[round(x,5),trunc(x,5)],
+     steps:[`Dezesseis avos abaixo: ${fr(lo,16)} = ${dec(lo/16,4)}`,`+ ${fr(1,32)} (0,03125) = <b>${dec(x,5)}</b>`]}}
+   const n=pick([1,5,7,11,13,17,19,23]);const lo=Math.floor(n/2);const x=n/24;
+   return{html:`<div class="qtext">${fr(n,24)} = ?</div><div class="qsub">em decimal (5 casas)</div>`,ans:x,kind:'dec',alts:[round(x,5),trunc(x,5)],
+   steps:[`Doze avos abaixo: ${fr(lo,12)} = ${dec(trunc(lo/12,5),5)}…`,`+ ${fr(1,24)} (0,041666…) = <b>${dec(round(x,5),5)}</b>`]}}},
+
+/* ---------- ATALHOS ---------- */
+{part:'cut',title:'Adição horizontal',tgt:30,
+ lesson:`<p>Não perca tempo copiando números em coluna. Some <b>cada ordem separadamente</b> (todas as unidades, todas as dezenas…) anotando os totais, depois junte.</p>
+ <p>Ex.: unidades somam 37, dezenas 45, centenas 23 → 37 + 450 + 2.300 = 2.787.</p>`,
+ gen(){const a=Array.from({length:6},()=>R(10,pick([99,999,9999])));const tot=a.reduce((x,y)=>x+y,0);
+   const ords=[];for(let k=0;k<4;k++){const s=a.reduce((x,y)=>x+Math.floor(y/10**k)%10,0);if(s)ords.push([k,s])}
+   return{html:`<div class="qtext" style="font-size:28px">${a.map(N).join(' + ')}</div>`,ans:tot,kind:'int',
+   steps:[...ords.map(([k,s])=>`Soma das ${ord[k]}: ${s} → ${N(s*10**k)}`),`Junte: ${ords.map(([k,s])=>N(s*10**k)).join(' + ')} = <b>${N(tot)}</b>`]}}},
+{part:'cut',title:'Adição e subtração combinadas',tgt:30,
+ lesson:`<p>Para tirar de um total a soma de várias parcelas numa só passada: some cada coluna e subtraia do algarismo do total, usando quantas dezenas forem precisas; essas dezenas "vão um" para a próxima coluna.</p>
+ <p>Aqui você acha a <b>parcela que falta</b> para chegar ao total.</p>`,
+ gen(){const a=Array.from({length:3},()=>R(1000,9999));const m=R(1000,9999);const T=a[0]+a[1]+a[2]+m;const S=T-m;const rows=[...a];rows.splice(R(0,3),0,'?');
+   return{html:`<div class="col">${rows.map(x=>`<div>${x==='?'?'?':N(x)}</div>`).join('')}<div class="tot">${N(T)}</div></div><span class="dir">qual número falta?</span>`,ans:m,kind:'int',
+   steps:[`Some as parcelas conhecidas: ${a.map(N).join(' + ')} = ${N(S)}`,`${N(T)} − ${N(S)} = <b>${N(m)}</b>`]}}},
+{part:'cut',title:'Multiplicar por número próximo',tgt:10,
+ lesson:`<p>Se o multiplicador é quase 100, 1.000…, multiplique pelo número redondo e <b>ajuste</b> a diferença.</p>
+ <p>425 × 999 = 425.000 − 425 = <b>424.575</b>. 258 × 104 = 25.800 + 1.032 = <b>26.832</b>.</p>`,
+ gen(){const a=R(12,999),m=pick([99,98,97,101,102,103,104,999,998,1001,1002]);const base=m>500?1000:100;const df=m-base;
+   return{html:`<div class="qtext">${a} × ${N(m)}</div>`,ans:a*m,kind:'int',
+   steps:[`${a} × ${N(base)} = ${N(a*base)}`,`${df<0?'Tire':'Some'} ${a} × ${Math.abs(df)} = ${N(a*Math.abs(df))}`,`Resultado: <b>${N(a*m)}</b>`]}}},
+{part:'cut',title:'Partes alíquotas na multiplicação',tgt:9,
+ lesson:`<p>Alguns multiplicadores são frações simples de 10, 100 ou 1.000. Troque a multiplicação por uma divisão:</p>
+ <p>×25 = ×100 ÷ 4 · ×50 = ×100 ÷ 2 · ×125 = ×1.000 ÷ 8 · ×75 = ¾ de ×100 · ×33⅓ = ×100 ÷ 3 · ×12½ = ×100 ÷ 8 · ×15 = ×10 e mais a metade.</p>`,
+ gen(){const o=pick([
+   {m:'25',v:25,f:a=>[`${a} × 100 = ${N(a*100)}`,`÷ 4 = <b>${N(a*25)}</b>`]},
+   {m:'50',v:50,f:a=>[`${a} × 100 = ${N(a*100)}`,`÷ 2 = <b>${N(a*50)}</b>`]},
+   {m:'125',v:125,k:8,f:a=>[`${a} × 1.000 = ${N(a*1000)}`,`÷ 8 = <b>${N(a*125)}</b>`]},
+   {m:'250',v:250,k:4,f:a=>[`${a} × 1.000 = ${N(a*1000)}`,`÷ 4 = <b>${N(a*250)}</b>`]},
+   {m:'75',v:75,k:4,f:a=>[`¾ de ${a}: ${a} ÷ 4 = ${a/4}; × 3 = ${a*3/4}`,`× 100 = <b>${N(a*75)}</b>`]},
+   {m:'33⅓',v:100/3,k:3,f:a=>[`${a} × 100 = ${N(a*100)}`,`÷ 3 = <b>${N(a*100/3)}</b>`]},
+   {m:'12½',v:12.5,k:8,f:a=>[`${a} × 100 = ${N(a*100)}`,`÷ 8 = <b>${N(a*12.5)}</b>`]},
+   {m:'15',v:15,k:2,f:a=>[`${a} × 10 = ${a*10}`,`metade disso = ${a*5}`,`${a*10} + ${a*5} = <b>${N(a*15)}</b>`]}]);
+   const k=o.k||1;const a=k*R(Math.ceil(12/k),Math.floor(400/k));
+   return{html:`<div class="qtext">${a} × ${o.m}</div>`,ans:Math.round(a*o.v),kind:'int',steps:o.f(a)}}},
+{part:'cut',title:'Fatores entre 11 e 19',tgt:5,
+ lesson:`<p>Some a unidade de um número ao outro número inteiro, acrescente um zero e some o produto das unidades.</p>
+ <p>16 × 18: 16 + 8 = 24 → 240; 6 × 8 = 48; <b>288</b>.</p>`,
+ gen(){const a=R(11,19),b=R(11,19),ua=a%10,ub=b%10;return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',
+   steps:[`${a} + ${ub} = ${a+ub} → ${(a+ub)*10}`,`${ua} × ${ub} = ${ua*ub}`,`${(a+ub)*10} + ${ua*ub} = <b>${a*b}</b>`]}}},
+{part:'cut',title:'Multiplicar por 11',tgt:8,
+ lesson:`<p>Número de dois algarismos com soma menor que 10: escreva os dois algarismos com a soma deles no meio. 62 × 11 = 6<b>8</b>2.</p>
+ <p>Em geral, da direita para a esquerda: escreva a unidade; depois some cada algarismo com o vizinho da esquerda (levando o "vai um"); por fim, o primeiro algarismo. 4.762 × 11 = 52.382.</p>`,
+ gen(){const n=R(12,pick([99,999,9999]));const d=digits(n).reverse();const out=[];const steps=[`Escreva a unidade: ${d[0]}`];let c=0;out.push(d[0]);
+   for(let i=1;i<d.length;i++){const s=d[i]+d[i-1]+c;steps.push(`${d[i-1]} + ${d[i]}${c?' + '+c+' (vai um)':''} = ${s} → escreva ${s%10}${s>9?', vai 1':''}`);out.push(s%10);c=Math.floor(s/10)}
+   const last=d[d.length-1]+c;steps.push(`Primeiro algarismo ${d[d.length-1]}${c?' + 1':''} = ${last}`);steps.push(`Resultado: <b>${N(n*11)}</b>`);
+   return{html:`<div class="qtext">${N(n)} × 11</div>`,ans:n*11,kind:'int',steps}}},
+{part:'cut',title:'Multiplicar por 21, 31, 41…',tgt:12,
+ lesson:`<p>Da direita para a esquerda: escreva a unidade do número; depois multiplique cada algarismo pela dezena do multiplicador e some o próximo algarismo à esquerda (mais o "vai um").</p>
+ <p>Atalho equivalente para pensar: 387 × 41 = 387 × 40 + 387 = 15.480 + 387 = <b>15.867</b>.</p>`,
+ gen(){const n=R(112,999),t=R(2,9),m=t*10+1;return{html:`<div class="qtext">${n} × ${m}</div>`,ans:n*m,kind:'int',
+   steps:[`${n} × ${t*10} = ${N(n*t*10)}`,`+ ${n} = <b>${N(n*m)}</b>`]}}},
+{part:'cut',title:'Quadrados de números',tgt:10,
+ lesson:`<p>Separe o número em dezena + unidade: (a + b)² = a² + 2ab + b². Escreva logo a² e b² lado a lado (sempre <b>duas casas</b> para b²) e depois some 2ab.</p>
+ <p>25²: "4|25" = 425; 2 × 20 × 5 = 200 → <b>625</b>. 61²: 3.601 + 120 = <b>3.721</b>.</p>`,
+ gen(){const n=R(13,99),a=n-n%10,b=n%10;const base=a*a+b*b;return{html:`<div class="qtext">${n}²</div>`,ans:n*n,kind:'int',
+   steps:[`${a}² e ${b}² lado a lado: ${N(a*a)} + ${String(b*b).padStart(2,'0')} → ${N(base)}`,`2 × ${a} × ${b} = ${2*a*b}`,`${N(base)} + ${2*a*b} = <b>${N(n*n)}</b>`]}}},
+{part:'cut',title:'Quadrado de números terminados em 5',tgt:5,
+ lesson:`<p>Multiplique a dezena pelo número seguinte e escreva <b>25</b> no final.</p>
+ <p>35² → 3 × 4 = 12 → <b>1.225</b>. 85² → 8 × 9 = 72 → <b>7.225</b>.</p>`,
+ gen(){const t=R(1,14),n=t*10+5;return{html:`<div class="qtext">${n}²</div>`,ans:n*n,kind:'int',steps:[`${t} × ${t+1} = ${t*(t+1)}`,`Escreva 25 depois: <b>${N(n*n)}</b>`]}}},
+{part:'cut',title:'Dezenas iguais, unidades somando 10',tgt:6,
+ lesson:`<p>A mesma regra dos terminados em 5 vale sempre que as dezenas são iguais e as unidades somam 10.</p>
+ <p>46 × 44: 4 × 5 = 20, 6 × 4 = 24 → <b>2.024</b>. (O produto das unidades ocupa sempre duas casas: 41 × 49 → 20|09.)</p>`,
+ gen(){const t=R(1,9),u=R(1,9),a=t*10+u,b=t*10+10-u;return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',
+   steps:[`${t} × ${t+1} = ${t*(t+1)}`,`${u} × ${10-u} = ${String(u*(10-u)).padStart(2,'0')}`,`Junte: <b>${N(a*b)}</b>`]}}},
+{part:'cut',title:'Soma vezes diferença',tgt:8,
+ lesson:`<p>(a + b) × (a − b) = a² − b². Procure dois números equidistantes de uma dezena redonda.</p>
+ <p>63 × 57 = (60 + 3) × (60 − 3) = 3.600 − 9 = <b>3.591</b>.</p>`,
+ gen(){const a=10*R(2,9),b=R(1,9);return{html:`<div class="qtext">${a+b} × ${a-b}</div>`,ans:(a+b)*(a-b),kind:'int',
+   steps:[`${a+b} = ${a} + ${b} e ${a-b} = ${a} − ${b}`,`${a}² − ${b}² = ${N(a*a)} − ${b*b} = <b>${N((a+b)*(a-b))}</b>`]}}},
+{part:'cut',title:'Multiplicação cruzada (algébrica)',tgt:14,
+ lesson:`<p>Escreva o produto direto, da direita para a esquerda:</p>
+ <p>1) unidade × unidade · 2) produtos cruzados (dezena de um × unidade do outro, e vice-versa) somados · 3) dezena × dezena. Leve o "vai um" de cada passo — comece cada passo pelo número que vai, para não esquecê-lo.</p>
+ <p>67 × 47: 7×7 = 49 → escreva 9, vai 4; 4 + 6×7 + 4×7 = 74 → escreva 4, vai 7; 7 + 6×4 = 31 → <b>3.149</b>.</p>`,
+ gen(){const a=R(12,99),b=R(12,99);const A=Math.floor(a/10),B=a%10,C=Math.floor(b/10),D=b%10;const u=B*D,c1=Math.floor(u/10);const x=c1+A*D+B*C,c2=Math.floor(x/10);const t=c2+A*C;
+   return{html:`<div class="qtext">${a} × ${b}</div>`,ans:a*b,kind:'int',
+   steps:[`${B} × ${D} = ${u} → escreva ${u%10}${c1?', vai '+c1:''}`,`${c1?c1+' + ':''}${A}×${D} + ${B}×${C} = ${x} → escreva ${x%10}${c2?', vai '+c2:''}`,`${c2?c2+' + ':''}${A}×${C} = ${t} → escreva ${t}`,`Resultado: <b>${N(a*b)}</b>`]}}},
+{part:'cut',title:'Multiplicador quase inteiro',tgt:12,
+ lesson:`<p>Se o multiplicador está a uma fraçãozinha de um inteiro (3${fr(7,8)}, 5${fr(2,3)}…), arredonde para cima e tire a fração do multiplicando.</p>
+ <p>64 × 3${fr(7,8)}: 64 × 4 = 256; ${fr(1,8)} de 64 = 8; 256 − 8 = <b>248</b>.</p>`,
+ gen(){const den=pick([2,3,4,5,6,8]),k=R(2,9),a=den*R(Math.ceil(12/den),Math.floor(120/den));const ans=a*(k+1)-a/den;
+   return{html:`<div class="qtext">${a} × ${k}${fr(den-1,den)}</div>`,ans,kind:'int',
+   steps:[`${a} × ${k+1} = ${a*(k+1)}`,`${fr(1,den)} de ${a} = ${a/den}`,`${a*(k+1)} − ${a/den} = <b>${ans}</b>`]}}},
+{part:'cut',title:'Partes alíquotas na divisão',tgt:10,
+ lesson:`<p>Dividir por 25 é multiplicar por 4 e dividir por 100. Por 5: ×2 ÷ 10. Por 50: ×2 ÷ 100. Por 125: ×8 ÷ 1.000.</p>
+ <p>1.840 ÷ 25 = 1.840 × 4 ÷ 100 = 7.360 ÷ 100 = <b>73,6</b>.</p>`,
+ gen(){const o=pick([[5,2,10],[25,4,100],[50,2,100],[125,8,1000]]);const n=R(120,9999);const x=n/o[0];
+   return{html:`<div class="qtext">${N(n)} ÷ ${o[0]}</div>`,ans:x,kind:'dec',
+   steps:[`${N(n)} × ${o[1]} = ${N(n*o[1])}`,`÷ ${N(o[2])} = <b>${decAuto(x)}</b>`]}}},
+{part:'cut',title:'Cubos de números',tgt:25,
+ lesson:`<p>(a + b)³ = a³ + 3a²b + 3ab² + b³. Escreva a³ e b³ lado a lado (<b>três casas</b> para b³), depois some 3a²b e 3ab².</p>
+ <p>26³: "8|216" = 8.216; 3 × 400 × 6 = 7.200 → 15.416; 3 × 20 × 36 = 2.160 → <b>17.576</b>.</p>
+ <p>Antes, decore os cubos de 1 a 9: 1, 8, 27, 64, 125, 216, 343, 512, 729.</p>`,
+ gen(){const n=R(11,39),a=n-n%10,b=n%10;const base=a**3+b**3,s1=3*a*a*b,s2=3*a*b*b;
+   return{html:`<div class="qtext">${n}³</div>`,ans:n**3,kind:'int',
+   steps:[`${a}³ e ${b}³ lado a lado: ${N(base)}`,`+ 3 × ${a}² × ${b} = ${N(s1)} → ${N(base+s1)}`,`+ 3 × ${a} × ${b}² = ${N(s2)} → <b>${N(n**3)}</b>`]}}},
+];
+STAGES.forEach((s,i)=>s.id='s'+(i+1));
+
+function fracOp(op){
+  const fams=[[2,4,8,16],[3,6,12],[5,10],[4,6,12],[2,3,6],[2,5,10],[2,4,8]];const f=pick(fams);
+  const rf=d=>{let n;do{n=R(1,d-1)}while(gcd(n,d)!==1);return n};
+  let d1=pick(f),d2=pick(f),n1=rf(d1),n2=rf(d2),w1=Math.random()<.35?R(1,3):0,w2=Math.random()<.25?R(1,2):0;
+  if(op==='-'&&Math.random()<.25){w1=R(1,3);n1=0;d1=d2;w2=0} // ex.: 1 − 3/8
+  let A=w1*d1+n1,B=w2*d2+n2;
+  if(op==='-'&&A*d2<=B*d1){[A,B,d1,d2,n1,n2,w1,w2]=[B,A,d2,d1,n2,n1,w2,w1];if(A*d2===B*d1){w1++;A+=d1}}
+  const L=lcm(d1,d2),a=A*L/d1,b=B*L/d2,r=op==='+'?a+b:a-b;
+  return{html:`<div class="qtext">${mixed(w1,n1,d1)} ${op==='+'?'+':'−'} ${mixed(w2,n2,d2)}</div>`,ans:[r,L],kind:'frac',
+   steps:[`Denominador comum: ${L}`,...(d1===L&&d2===L&&!w1&&!w2?[]:[`${mixed(w1,n1,d1)} = ${fr(a,L)} e ${mixed(w2,n2,d2)} = ${fr(b,L)}`]),`${fr(a,L)} ${op==='+'?'+':'−'} ${fr(b,L)} = ${fr(r,L)} = <b>${valHTML(r,L)}</b>`]};
+}
+
+/* ======================= estado ======================= */
+const KEY='calculoRapido.v1';
+let DB={};try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+DB.stars=DB.stars||{};DB.best=DB.best||{};DB.opt=Object.assign({unlock:false,sound:true,n:10},DB.opt||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const app=document.getElementById('app');
+const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
+function hstat(){const t=Object.values(DB.stars).reduce((a,b)=>a+b,0);document.getElementById('hstat').textContent=`★ ${t} / ${STAGES.length*3}`}
+
+/* ======================= som ======================= */
+let actx;function beep(ok){if(!DB.opt.sound)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
+  o.frequency.value=ok?880:220;o.type=ok?'sine':'square';g.gain.setValueAtTime(.08,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+(ok?.18:.3));o.start();o.stop(actx.currentTime+.3)}catch(e){}}
+
+/* ======================= telas ======================= */
+function home(){
+  clearInterval(timerId);hstat();
+  const done=STAGES.filter(s=>DB.stars[s.id]).length;
+  let h=`<section class="hero"><h2>Treino de cálculo mental, etapa por etapa</h2>
+  <p>${STAGES.length} etapas em 7 partes, na ordem do livro. Leia a explicação, resolva ${DB.opt.n} questões e acerte pelo menos 80% para liberar a próxima.</p>
+  <div class="bar"><i style="width:${done/STAGES.length*100}%"></i></div>
+  <p style="margin-top:6px;font-size:14px">${done} de ${STAGES.length} etapas concluídas</p></section>
+  <section class="panel"><h2 style="font-size:18px">Tabuada até 25 — treino livre</h2>
+  <p style="margin:0;color:var(--muted)">Escolha uma tabuada para praticar a qualquer momento (não precisa desbloquear).</p>
+  <div class="tabs">${Array.from({length:24},(_,i)=>`<button onclick="tabuada(${i+2})">${i+2}</button>`).join('')}<button onclick="tabuada(0)">mista</button></div></section>`;
+  PARTS.forEach((p,pi)=>{
+    h+=`<div class="part"><h3>Parte ${pi+1} · ${p.name}</h3><p>${p.desc}</p></div><div class="grid">`;
+    STAGES.forEach((s,i)=>{if(s.part!==p.key)return;const st=DB.stars[s.id]||0,ok=unlocked(i);
+      h+=`<button class="card ${ok?'':'locked'} ${st?'done':''}" ${ok?`onclick="lesson(${i})"`:''}>
+        <span class="n">Etapa ${i+1}</span><span class="t">${s.title}</span>
+        <span class="s">${ok?'★'.repeat(st)+'<span style="color:var(--line)">'+'★'.repeat(3-st)+'</span>':'🔒 conclua a anterior'}</span></button>`});
+    h+='</div>'});
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+
+function lesson(i){
+  const s=STAGES[i],ex=s.gen();
+  app.innerHTML=`<div class="panel lesson">
+    <div class="n" style="color:var(--muted);font-size:13px">Parte ${PARTS.findIndex(p=>p.key===s.part)+1} · ${PARTS.find(p=>p.key===s.part).name} · Etapa ${i+1}</div>
+    <h2>${s.title}</h2>${s.lesson}
+    <div class="example"><div style="font-size:13px;color:var(--accent);font-weight:600">EXEMPLO RESOLVIDO</div>
+      <div class="q">${ex.html.replace(/class="qtext"[^>]*/,'class="q"').replace(/<span class="dir">.*?<\/span>/,'')}</div>
+      <ol class="steps">${ex.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    <p class="book">Meta de tempo: cerca de ${s.tgt} s por questão para ganhar 3 estrelas.</p>
+    <div class="row" style="justify-content:flex-start"><button onclick="home()">← Mapa</button><button class="primary" onclick="start(${i})" id="go">Começar ▶</button></div></div>`;
+  document.getElementById('go').focus();window.scrollTo(0,0);
+}
+
+function tabuada(n){
+  const st={id:null,title:n?`Tabuada do ${n}`:'Tabuada mista até 25',tgt:4,part:'mul',
+    gen(){const a=n||R(2,25),b=R(1,n?25:25);const [x,y]=Math.random()<.5&&!n?[b,a]:[a,b];let steps;
+      if(y>=10&&x>=10)steps=[`${x} × ${y-y%10} = ${x*(y-y%10)}`,`${x} × ${y%10} = ${x*(y%10)}`,`Soma: <b>${x*y}</b>`];
+      else steps=[`<b>${x} × ${y} = ${x*y}</b>`];return{html:`<div class="qtext">${x} × ${y}</div>`,ans:x*y,kind:'int',steps}}};
+  run(st,-1);
+}
+
+/* ======================= jogo ======================= */
+let G,timerId;
+function start(i){run(STAGES[i],i)}
+function run(stage,idx){G={stage,idx,q:0,n:stage.id?DB.opt.n:12,results:[],cur:null,t0:0,helped:false,answered:false};next()}
+function next(){
+  if(G.q>=G.n)return finish();
+  G.cur=G.stage.gen();G.helped=false;G.answered=false;
+  const q=G.cur;
+  const inputs=q.kind==='qr'
+    ?`<label>Quociente<input id="in1" class="small" inputmode="numeric" autocomplete="off"></label><label>Resto<input id="in2" class="small" inputmode="numeric" autocomplete="off"></label>`
+    :`<input id="in1" autocomplete="off" inputmode="${q.kind==='int'?'numeric':'text'}" placeholder="${q.kind==='frac'?'ex.: 1 3/8':q.kind==='dec'?'ex.: 0,375':''}">`;
+  app.innerHTML=`<div class="play-top"><button onclick="quit()">✕</button><div class="title">${G.stage.title}</div>
+    <div class="dots">${Array.from({length:G.n},(_,k)=>`<i class="${k<G.q?(G.results[k].ok?'ok':'bad'):k===G.q?'now':''}"></i>`).join('')}</div></div>
+    <div class="qbox" id="qbox"><div class="qsub">Questão ${G.q+1} de ${G.n}</div>${q.html}
+      <div class="ans">${inputs}<button class="primary" id="send" onclick="answer()">Responder ↵</button></div>
+      <div class="row"><button class="ghost" id="hint" onclick="hint()">💡 Ver passo a passo</button></div>
+      <div class="timer"><i id="tbar"></i></div>
+      <div class="fb" id="fb"></div></div>`;
+  const in1=document.getElementById('in1');in1.focus();
+  app.querySelectorAll('input').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
+    if(q.kind==='qr'&&el.id==='in1'&&!document.getElementById('in2').value){document.getElementById('in2').focus();return}answer()}}));
+  G.t0=performance.now();clearInterval(timerId);
+  timerId=setInterval(()=>{const el=document.getElementById('tbar');if(!el)return;const s=(performance.now()-G.t0)/1000;
+    el.style.width=Math.min(100,s/(G.stage.tgt*2)*100)+'%';el.style.background=s>G.stage.tgt?'var(--warn)':'var(--accent)'},100);
+}
+function parseNum(s,kind){
+  s=s.trim().replace(/\s+/g,'');if(!s)return NaN;
+  if(kind==='int')return Number(s.replace(/[.,]/g,''));
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  return Number(s);
+}
+function parseFrac(s){
+  s=s.trim().replace(/\s+/g,' ');let m;
+  if((m=s.match(/^(\d+) (\d+)\/(\d+)$/)))return[+m[1]*+m[3]+ +m[2],+m[3]];
+  if((m=s.match(/^(\d+)\/(\d+)$/)))return[+m[1],+m[2]];
+  const v=parseNum(s,'dec');if(isNaN(v))return null;return[Math.round(v*1e6),1e6];
+}
+function check(){
+  const q=G.cur,v1=document.getElementById('in1').value;
+  if(q.kind==='qr'){const a=parseNum(v1,'int'),b=parseNum(document.getElementById('in2').value,'int');if(isNaN(a)||isNaN(b))return null;return{ok:a===q.ans[0]&&b===q.ans[1],given:`${a} r ${b}`}}
+  if(q.kind==='frac'){const f=parseFrac(v1);if(!f||!f[1])return null;return{ok:f[0]*q.ans[1]===q.ans[0]*f[1]||Math.abs(f[0]/f[1]-q.ans[0]/q.ans[1])<1e-6&&f[1]===1e6,given:v1}}
+  const v=parseNum(v1,q.kind);if(isNaN(v))return null;
+  if(q.kind==='int')return{ok:v===q.ans,given:N(v)};
+  if(q.cents)return{ok:Math.round(v*100)===Math.round(q.ans*100),given:v1};
+  const opts=q.alts||[q.ans];return{ok:opts.some(x=>Math.abs(v-x)<1e-7),given:v1};
+}
+function ansText(q){
+  if(q.kind==='qr')return`quociente ${q.ans[0]}, resto ${q.ans[1]}`;
+  if(q.kind==='frac')return valHTML(q.ans[0],q.ans[1]);
+  if(q.cents)return cents(Math.round(q.ans*100));
+  if(q.kind==='dec')return decAuto(q.alts?q.alts[0]:q.ans);
+  return N(q.ans);
+}
+function answer(){
+  if(G.answered){G.q++;return next()}
+  const r=check();const box=document.getElementById('qbox');
+  if(!r){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');return}
+  clearInterval(timerId);G.answered=true;
+  const t=(performance.now()-G.t0)/1000;const q=G.cur;
+  G.results.push({ok:r.ok,t,helped:G.helped,html:q.html,given:r.given,ans:ansText(q)});
+  beep(r.ok);
+  app.querySelectorAll('input').forEach(el=>el.disabled=true);document.getElementById('hint').style.display='none';
+  const fb=document.getElementById('fb');
+  if(r.ok&&!G.helped){fb.className='fb ok';fb.innerHTML=`<b class="big">✔ Certo!</b> <span style="color:var(--muted)">${t.toFixed(1)} s</span>`;
+    box.classList.add('pop');setTimeout(()=>{if(G.answered&&G.results.length===G.q+1){G.q++;next()}},650);}
+  else{fb.className=r.ok?'fb ok':'fb bad';
+    fb.innerHTML=`<b class="big">${r.ok?'✔ Certo (com dica)':'✘ Resposta: '+ansText(q)}</b><ol class="steps">${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+    const b=document.getElementById('send');b.disabled=false;b.textContent='Continuar ↵';b.focus();
+    b.onclick=()=>{G.q++;next()};}
+}
+function hint(){
+  G.helped=true;const fb=document.getElementById('fb');fb.className='fb ok';
+  fb.innerHTML=`<b>Passo a passo</b><ol class="steps">${G.cur.steps.slice(0,-1).map(x=>`<li>${x}</li>`).join('')||'<li>Confie na memória — esta é de decorar!</li>'}</ol>`;
+  document.getElementById('in1').focus();
+}
+function quit(){clearInterval(timerId);if(G.idx>=0)lesson(G.idx);else home()}
+function finish(){
+  clearInterval(timerId);
+  const ok=G.results.filter(r=>r.ok).length,clean=G.results.filter(r=>r.ok&&!r.helped).length,n=G.n;
+  const avg=G.results.reduce((a,r)=>a+r.t,0)/n;
+  let stars=0;if(ok/n>=.8)stars=1;if(clean/n>=.9)stars=2;if(clean===n&&avg<=G.stage.tgt)stars=3;
+  const s=G.stage;let unlockedNext=false;
+  if(s.id){const prev=DB.stars[s.id]||0;if(stars>prev)DB.stars[s.id]=stars;
+    const b=DB.best[s.id];if(stars&&(!b||avg<b))DB.best[s.id]=avg;unlockedNext=!prev&&stars>0;save();hstat()}
+  const nextI=G.idx>=0&&G.idx+1<STAGES.length&&unlocked(G.idx+1)?G.idx+1:-1;
+  app.innerHTML=`<div class="panel result"><h2>${s.title}</h2>
+   <div class="stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div>
+   <p>${stars?(stars===3?'Perfeito — rápido e sem erros!':stars===2?'Muito bem! Mais velocidade para a 3ª estrela.':'Etapa concluída!'):'Ainda não — acerte pelo menos 80% para avançar.'}
+   ${unlockedNext&&nextI>=0?'<br><b>Nova etapa liberada!</b>':''}</p>
+   <div class="kv"><div><b>${ok}/${n}</b>acertos</div><div><b>${avg.toFixed(1)} s</b>tempo médio</div><div><b>${s.tgt} s</b>meta</div></div>
+   <div class="row"><button onclick="home()">← Mapa</button><button onclick="${G.idx>=0?`start(${G.idx})`:'run(G.stage,-1)'}">↻ Repetir</button>
+   ${nextI>=0?`<button class="primary" onclick="lesson(${nextI})">Próxima etapa ▶</button>`:''}</div>
+   <div class="review">${G.results.map((r,k)=>`<div class="${r.ok?'':'x'}">${k+1}. ${r.ok?'✔':'✘'} ${r.html.replace(/<span class="frac"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<\/div><div>(?!−)/g,' + ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/↓.*|↑.*|qual número falta\?/,'').trim().replace(/ \?$/,'')} → ${r.ans}${r.ok?'':' (você: '+r.given+')'} · ${r.t.toFixed(1)} s${r.helped?' · dica':''}</div>`).join('')}</div></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ======================= ajustes ======================= */
+function openSettings(){document.getElementById('optUnlock').checked=DB.opt.unlock;document.getElementById('optSound').checked=DB.opt.sound;document.getElementById('optN').value=DB.opt.n;document.getElementById('settings').showModal()}
+function saveSettings(){DB.opt.unlock=document.getElementById('optUnlock').checked;DB.opt.sound=document.getElementById('optSound').checked;DB.opt.n=+document.getElementById('optN').value;save();document.getElementById('settings').close();home()}
+function resetAll(){if(confirm('Apagar todas as estrelas e o progresso?')){DB.stars={};DB.best={};save();document.getElementById('settings').close();home()}}
+
+home();
+</script>
+</body>
+</html>
