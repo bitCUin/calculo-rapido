@@ -361,6 +361,18 @@ dialog h3{margin-top:0}
 .rus.alg td:last-child{color:var(--accent);font-weight:700}
 @media (max-width:600px){.two,.three{grid-template-columns:1fr}}
 .tg-tahan{background:#b45f22}.tg-enigma{background:#5b44d6}.tg-truque{background:#178080}.tg-historia{background:#2a5fd0}
+.cur-pic{position:relative;display:block;height:150px;overflow:hidden;background:linear-gradient(135deg,#1b2a4a,#0b1630)}
+.cur-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;filter:saturate(1.05)}
+.cur-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,12,30,.55))}
+.cur-card:hover .cur-pic img{transform:scale(1.06)}
+.cur-art.mini{position:absolute;left:12px;bottom:-1px;z-index:1;height:46px;min-width:46px;padding:0 10px;border-radius:12px 12px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+.cur-art.mini span,.cur-art.mini.g-l span,.cur-art.mini.g-xl span{font-size:18px}
+.cur-card:hover .cur-art.mini span{transform:none}
+.cur-fig{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;background:#0b1630;box-shadow:0 12px 30px rgba(11,42,107,.18)}
+.cur-fig img{display:block;width:100%;height:clamp(200px,38vw,340px);object-fit:cover;animation:figin .8s ease-out}
+@keyframes figin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.cur-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 10px;font-size:12.5px;color:#e8eefc;background:linear-gradient(180deg,transparent,rgba(5,12,30,.78))}
+.cur-fig figcaption b{font-weight:700}
 .cur-credit{margin-top:18px}
 .cur-detail{display:flex;flex-direction:column;gap:16px;max-width:860px}
 .cur-top{display:flex;justify-content:space-between;align-items:center}
@@ -2434,6 +2446,34 @@ const CUR=[
   <p><b>Espaço entre eles:</b> se fossem diferentes, haveria um número no meio. Qual seria? Não existe: cada casa a mais de noves fecha a distância, e com infinitas casas ela some.</p>`,
  hist:`<p>A dúvida é antiga e aparece toda vez que se fala de infinito. Ela só foi resolvida de vez no século XIX, quando matemáticos como Cauchy e Dedekind definiram com rigor o que são os números reais e os limites.</p>`},
 ];
+/* ---------- obras de arte das curiosidades (domínio público, Wikimedia Commons; arquivos em img/cur) ----------
+   [obra, artista, data, posição do recorte no cartão, posição na faixa da página] */
+const CUR_IMG={
+pitagoras:['Pitágoras em A Escola de Atenas','Rafael','1511','50% 35%','50% 30%'],
+camelos:['Caravana de camelos no deserto','Théodore Frère','1855','60% 60%','50% 62%'],
+paes:['Os ceifeiros (detalhe da refeição)','Pieter Bruegel, o Velho','1565','50% 50%','50% 45%'],
+quatro4:['Melencolia I','Albrecht Dürer','1514','70% 20%','50% 22%'],
+xadrez:['Partida de xadrez no Livro dos Jogos de Afonso X','autor desconhecido','c. 1283','50% 55%','50% 55%'],
+amigos:['Hino dos pitagóricos ao sol nascente','Fiódor Bronnikov','1869','70% 50%','50% 50%'],
+gauss:['Retrato de Carl Friedrich Gauss','Christian Albrecht Jensen','1840','50% 25%','50% 22%'],
+kaprekar:['Typus Arithmeticae, da Margarita Philosophica','Gregor Reisch','1503','50% 45%','50% 50%'],
+aniversario:['Os trapaceiros','Caravaggio','c. 1595','50% 40%','50% 40%'],
+n1089:['O prestidigitador','oficina de Hieronymus Bosch','c. 1502','50% 50%','50% 55%'],
+pi:['Retrato do conde de Buffon','François-Hubert Drouais','1753','50% 22%','50% 20%'],
+fibonacci:['Leonardo de Pisa, o Fibonacci','gravura do século XIX','','50% 30%','50% 28%'],
+russa:['Papiro matemático de Rhind','escriba egípcio','c. 1650 a.C.','50% 50%','50% 50%'],
+crivo:['Eratóstenes','gravura antiga','','50% 40%','50% 40%'],
+noves:['Georg Cantor, que domou o infinito','Ferdinand Anders-Paltzow','c. 1880','50% 25%','50% 22%'],
+angulos:['Alegoria da Geometria','Laurent de La Hyre','1649','45% 40%','50% 40%'],
+poliedros:['Retrato de Luca Pacioli com um poliedro de vidro','atribuído a Jacopo de’ Barbari','1495','40% 40%','50% 35%'],
+circulo:['Arquimedes pensativo','Domenico Fetti','1620','50% 30%','50% 28%'],
+terra:['Eratóstenes ensinando em Alexandria','Bernardo Strozzi','c. 1635','40% 45%','50% 45%'],
+sierpinski:['A grande onda de Kanagawa','Katsushika Hokusai','c. 1831','50% 50%','50% 45%'],
+bhaskara:['Manuscrito do livro da álgebra de al-Khwarizmi','copista árabe','','50% 50%','50% 40%'],
+quadrado:['Alegoria da Aritmética','Laurent de La Hyre','1650','60% 40%','50% 38%'],
+pense:['Claude-Gaspard Bachet, autor de enigmas numéricos','pintor desconhecido','c. 1690','50% 30%','50% 28%'],
+zenao:['Zenão mostra aos jovens as portas da verdade e da falsidade','Pellegrino Tibaldi','c. 1590','35% 50%','50% 50%']};
+const curImg=id=>'img/cur/'+id+'.webp';
 /* ---------- tela da aba ---------- */
 const glyphCls=g=>[...g].length>5?'g-xl':[...g].length>3?'g-l':'';
 let CUR_FILTER='all';
@@ -2447,11 +2487,11 @@ function curiosidades(id){
       <div class="cur-prog"><b>${seen}/${CUR.length}</b><span>descobertas</span><div class="xpbar light"><i style="width:${seen/CUR.length*100}%"></i></div></div></section>
     <div class="chips" role="tablist" aria-label="Filtrar curiosidades">${CUR_CATS.map(([k,n])=>`<button role="tab" aria-selected="${CUR_FILTER===k}" class="${CUR_FILTER===k?'on':''}" onclick="CUR_FILTER='${k}';curiosidades()">${n}</button>`).join('')}</div>
     <div class="cur-grid">${list.map(c=>`<button class="cur-card ${DB.cur.seen[c.id]?'seen':''}" onclick="curiosidades('${c.id}')">
-      <span class="cur-art c-${c.tags[0]} ${glyphCls(c.glyph)}"><span>${c.glyph}</span></span>
+      <span class="cur-pic">${CUR_IMG[c.id]?`<img src="${curImg(c.id)}" alt="" loading="lazy" decoding="async" style="object-position:${CUR_IMG[c.id][3]}">`:''}<span class="cur-art mini c-${c.tags[0]} ${glyphCls(c.glyph)}"><span>${c.glyph}</span></span></span>
       <span class="cur-body"><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span>
       <b>${c.title}</b><small>${c.hook}</small>
       <span class="cur-go">${DB.cur.seen[c.id]?`✓ Demonstrado${DB.cur.dm&&DB.cur.dm[c.id]?` · ${DB.cur.dm[c.id].r}/${DB.cur.dm[c.id].n} de primeira`:''} · rever`:`Investigar · ${DEM[c.id]?DEM[c.id].s.length+' passos':''} →`}</span></span></button>`).join('')}</div>
-    <p class="muted small cur-credit">Os enigmas dos camelos, dos pães, dos quatro quatros, do tabuleiro de xadrez e dos números amigos foram recontados com palavras próprias a partir de <i>O Homem que Calculava</i>, de Malba Tahan (1938), um livro que vale a pena ler inteiro.</p>`;
+    <p class="muted small cur-credit">Os enigmas dos camelos, dos pães, dos quatro quatros, do tabuleiro de xadrez e dos números amigos foram recontados com palavras próprias a partir de <i>O Homem que Calculava</i>, de Malba Tahan (1938), um livro que vale a pena ler inteiro. As pinturas e gravuras são obras em domínio público, reproduzidas a partir do Wikimedia Commons.</p>`;
   markRoute('curiosidades');
   window.scrollTo(0,0);
 }
@@ -2460,6 +2500,7 @@ function curOpen(id){
   const prev=CUR[(i-1+CUR.length)%CUR.length],next=CUR[(i+1)%CUR.length],seen=DB.cur.seen[id];
   app.innerHTML=`<article class="cur-detail">
     <div class="cur-top"><button onclick="curiosidades()">← Curiosidades</button><span class="muted small">${i+1} de ${CUR.length}</span></div>
+    ${CUR_IMG[id]?`<figure class="cur-fig"><img src="${curImg(id)}" alt="${CUR_IMG[id][0]}, de ${CUR_IMG[id][1]}" style="object-position:${CUR_IMG[id][4]}"><figcaption><b>${CUR_IMG[id][0]}</b> · ${CUR_IMG[id][1]}${CUR_IMG[id][2]?', '+CUR_IMG[id][2]:''}</figcaption></figure>`:''}
     <header class="cur-head"><span class="cur-art big c-${c.tags[0]} ${glyphCls(c.glyph)}"><span>${c.glyph}</span></span>
       <div><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span><h2>${c.title}</h2><p class="cur-hook">${c.hook}</p></div></header>
     <section class="panel cur-lab"><div class="lab-title">Experimente</div><div id="curW"></div></section>
