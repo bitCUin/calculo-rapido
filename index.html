@@ -1913,9 +1913,16 @@ async function sbReady(auth){
     if(!session){const {error}=await SB.auth.signInAnonymously();if(error)throw new Error('Não consegui entrar no ranking ('+error.message+').')}}
   return SB;
 }
+/* Sessão vencida: o passe de acesso dura 1 hora. Tenta renovar; se não der (passe inválido ou usuário apagado), limpa a sessão
+   deste navegador e segue só lendo o ranking, que é público. */
+const isJwtErr=e=>/JWT|JWS|bad_jwt|token.*expired|refresh_token|session_not_found|user_not_found/i.test(String(e&&(e.message||e.code||e.msg)||e||''));
+async function resetSession(){try{await SB.auth.signOut({scope:'local'})}catch(e){}try{localStorage.removeItem('calcrap-auth')}catch(e){}ME=null}
+async function fixSession(){try{const {data,error}=await SB.auth.refreshSession();if(!error&&data&&data.session)return true}catch(e){}await resetSession();return false}
+async function sbTry(make){let r=await make();if(r&&r.error&&isJwtErr(r.error)){await fixSession();r=await make()}return r}
 async function loadMe(){const sb=await sbReady();const {data:{session}}=await sb.auth.getSession();if(!session){ME=null;return null}
-  const {data:{user}}=await sb.auth.getUser();
-  const {data,error}=await sb.from('players').select('*').eq('id',user.id).maybeSingle();if(error)throw new Error(error.message);
+  let {data:{user},error:ue}=await sb.auth.getUser();
+  if(ue||!user){if(!(await fixSession()))return null;({data:{user}}=await sb.auth.getUser());if(!user){await resetSession();return null}}
+  const {data,error}=await sbTry(()=>sb.from('players').select('*').eq('id',user.id).maybeSingle());if(error)throw new Error(error.message);
   ME=data;if(ME){DB.opt.nick=ME.name;save()}return ME}
 function errMsg(e){const m=(e&&e.message)||String(e);
   if(/nome em uso/.test(m))return'Esse nome já está em uso. Escolha outro.';
@@ -1951,7 +1958,8 @@ function renameForm(target='profile'){const el=document.getElementById(target);e
   document.getElementById('rkName').focus()}
 async function claimName(){
   const n=document.getElementById('rkName').value.trim(),st=document.getElementById('rkMsg');st.textContent='Salvando…';
-  try{const sb=await sbReady(true);const {data,error}=await sb.rpc('set_name',{p_name:n});if(error)throw error;ME=data;DB.opt.nick=data.name;save();if(document.getElementById('rkMe'))ranking();else renderProfile()}
+  try{let sb=await sbReady(true);let {data,error}=await sb.rpc('set_name',{p_name:n});
+    if(error&&isJwtErr(error)){if(!(await fixSession()))sb=await sbReady(true);({data,error}=await sb.rpc('set_name',{p_name:n}))}if(error)throw error;ME=data;DB.opt.nick=data.name;save();if(document.getElementById('rkMe'))ranking();else renderProfile()}
   catch(e){st.textContent=errMsg(e)}
 }
 /* Fim de partida: registra o resultado; no ranking o XP vem calculado pelo servidor. */
@@ -1959,7 +1967,8 @@ async function reportMatch(mode,bot,result,me,op,streak){
   const local=xpGain(mode,bot||0,result,me,streak,Math.max(0,DB.duel.unlocked-1)),prevLocal=DB.xp.xp;
   DB.xp.xp+=local;DB.xp[{win:'w',loss:'l',draw:'d'}[result]]++;save();
   if(!rankingOn()||!ME)return{gained:local,before:prevLocal,after:DB.xp.xp,local:true};
-  try{const before=ME.xp;const {data,error}=await SB.rpc('record_match',{p_mode:mode,p_bot:bot||0,p_result:result,p_me:me,p_op:op,p_streak:streak});
+  try{const before=ME.xp;const {data,error}=await sbTry(()=>SB.rpc('record_match',{p_mode:mode,p_bot:bot||0,p_result:result,p_me:me,p_op:op,p_streak:streak}));
+    if(error&&isJwtErr(error)){ME=null;throw new Error('Sua sessão do ranking expirou. Escolha seu nome de novo na aba Ranking para voltar a somar XP.')}
     if(error)throw error;ME=data;return{gained:data.xp-before,before,after:data.xp}}
   catch(e){return{gained:0,error:errMsg(e)}}
 }
@@ -2010,14 +2019,14 @@ async function ranking(scope){
     if(!document.getElementById('rkList'))return;
     renderMe();renderTiers();
     const col=wk?'xp_week':'xp';
-    let q=sb.from('players').select('id,name,xp,xp_week,week_start,wins,losses,draws').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(RK.limit);
-    if(wk)q=q.eq('week_start',weekStart()).gt('xp_week',0);
-    const {data,error}=await q;if(error)throw error;
+    const query=()=>{let q=sb.from('players').select('id,name,xp,xp_week,week_start,wins,losses,draws').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(RK.limit);
+      return wk?q.eq('week_start',weekStart()).gt('xp_week',0):q};
+    const {data,error}=await sbTry(query);if(error)throw error;
     RK.rows=data;RK.at=new Date();RK.myPos=null;
     if(ME){const idx=data.findIndex(r=>r.id===ME.id);
       if(idx>=0)RK.myPos=idx+1;
       else{const mine=wk?(ME.week_start===weekStart()?ME.xp_week:0):ME.xp;
-        if(!wk||mine>0){let c=sb.from('players').select('id',{count:'exact',head:true}).gt(col,mine);if(wk)c=c.eq('week_start',weekStart());const {count}=await c;RK.myPos=(count||0)+1}}}
+        if(!wk||mine>0){const {count}=await sbTry(()=>{const c=sb.from('players').select('id',{count:'exact',head:true}).gt(col,mine);return wk?c.eq('week_start',weekStart()):c});RK.myPos=(count||0)+1}}}
     if(!document.getElementById('rkList'))return;
     renderMe();renderBoard();
   }catch(e){const l=document.getElementById('rkList');if(l)l.innerHTML=`<li>${esc(errMsg(e))}</li>`;renderMe()}
