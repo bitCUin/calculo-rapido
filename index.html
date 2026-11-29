@@ -306,6 +306,129 @@ dialog h3{margin-top:0}
 .pos{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;font:700 13px var(--f-mono);color:var(--muted)}
 .pos.p1{background:#f5c542;color:#3b2a00}.pos.p2{background:#cfd6df;color:#2b3442}.pos.p3{background:#e2a774;color:#3b1d05}
 .you{font:600 11px var(--f-mono);background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:1px 7px;margin-left:4px}
+/* ---------- curiosidades ---------- */
+.c-tahan{--c1:#d98a45;--c2:#7a2f12}
+.c-enigma{--c1:#7a5cf0;--c2:#2b1d7a}
+.c-truque{--c1:#25a1a1;--c2:#0b4a4a}
+.c-historia{--c1:#3b7cf0;--c2:#132f78}
+.cur-hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;background:var(--band);color:var(--band-ink);border-radius:var(--radius);padding:26px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.cur-hero::after{content:"π  ∑  √  ∞  φ  e  ÷  ×";position:absolute;right:-10px;top:-14px;font:700 64px var(--f-display);opacity:.07;white-space:nowrap;pointer-events:none;letter-spacing:.2em}
+.cur-kicker{font:700 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cur-hero h2{margin:6px 0;font-size:clamp(26px,5vw,38px);letter-spacing:-.02em}
+.cur-hero p{margin:0;color:var(--band-muted);max-width:62ch}
+.cur-prog{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:130px;position:relative;z-index:1}
+.cur-prog b{font:700 34px var(--f-mono);color:var(--accent)}
+.cur-prog span{font-size:13px;color:var(--band-muted)}
+.cur-prog .xpbar{width:130px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.cur-card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);transition:transform .15s,box-shadow .15s}
+.cur-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,42,107,.12)}
+.cur-card.seen{border-color:var(--ok)}
+.cur-art{display:grid;place-items:center;height:110px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;position:relative;overflow:hidden}
+.cur-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:16px 16px}
+.cur-art span{position:relative;font:700 42px var(--f-display);letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.25);transition:transform .25s}
+.cur-card:hover .cur-art span{transform:scale(1.08) rotate(-3deg)}
+.cur-art.big{width:120px;height:120px;border-radius:18px;flex:none}
+.cur-art.big span{font-size:36px}
+.cur-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.cur-body b{font:700 17px/1.25 var(--f-display)}
+.cur-body small{color:var(--muted);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cur-go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--accent);font-size:14px}
+.cur-card.seen .cur-go{color:var(--ok)}
+.cur-tags{display:flex;gap:5px;flex-wrap:wrap}
+.cur-tags em{font:700 11px var(--f-mono);font-style:normal;border-radius:99px;padding:2px 8px;color:#fff}
+.tg-tahan{background:#b45f22}.tg-enigma{background:#5b44d6}.tg-truque{background:#178080}.tg-historia{background:#2a5fd0}
+.cur-credit{margin-top:18px}
+.cur-detail{display:flex;flex-direction:column;gap:16px;max-width:860px}
+.cur-top{display:flex;justify-content:space-between;align-items:center}
+.cur-head{display:flex;gap:18px;align-items:center}
+.cur-head h2{margin:6px 0 4px;font-size:clamp(24px,4.5vw,34px);letter-spacing:-.02em}
+.cur-hook{margin:0;font-size:17px;max-width:62ch}
+.cur-lab{padding:20px}
+.lab-title{font:700 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.w-msg{margin:12px 0 0;font-size:15px}
+.good{color:var(--ok)}
+.cur-why .why-btn{font-size:16px;padding:12px 20px}
+.why-body{display:none;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:4px 22px 16px;margin-top:12px;animation:pop .3s}
+.cur-why.open .why-body{display:block}
+.why-body h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
+.why-body p{margin:8px 0;max-width:68ch;line-height:1.6}
+.cur-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cur-nav button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* widgets */
+.herd{display:flex;flex-wrap:wrap;gap:4px;font-size:24px;line-height:1;min-height:60px}
+.cm{display:inline-block;padding:3px;border-radius:8px;animation:pop .3s both}
+.cm.g1{background:#fde2c6}.cm.g2{background:#d8e6ff}.cm.g3{background:#d9f2df}.cm.back{background:#e5e7eb;outline:2px dashed #888}.cm.prize{background:#ffe48a;outline:2px solid #e0a400}
+.shares{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.sh{border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1a1a1a}
+.sh.g1{background:#fde2c6}.sh.g2{background:#d8e6ff}.sh.g3{background:#d9f2df}
+.sh span{font:700 18px var(--f-mono)}.sh i{font:700 26px var(--f-mono);font-style:normal}
+.loaves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.loaves>div{background:var(--bg);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.loaves span{font-size:22px;word-break:break-all}
+.loaves small{color:var(--muted)}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--warn-2);border-color:var(--warn)}
+.pieces{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:12px}
+.pieces i{height:26px;border-radius:6px;animation:pop .3s both}
+.ateA{background:#f3c08f}.gaveA{background:#d9762a}.ateB{background:#a9c6ff}.gaveB{background:#2f5fd0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.legend span{padding:2px 8px;border-radius:6px;color:#111}.legend .gaveA,.legend .gaveB{color:#fff}
+.ff-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ff-in input{font:700 20px var(--f-mono);padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);flex:1;min-width:0;max-width:360px}
+.ff-in input[type=number]{max-width:130px}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.keys button{font:700 16px var(--f-mono);min-width:44px}
+.ffgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.ffgrid span{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px dashed var(--line);font:700 15px var(--f-mono);color:var(--muted)}
+.ffgrid span.got{background:var(--ok);border:0;color:#fff;animation:pop .3s}
+.ffgrid b{margin-left:6px;font-family:var(--f-mono)}
+.board{display:grid;grid-template-columns:repeat(8,1fr);max-width:400px;aspect-ratio:1;border:3px solid #6b4a2b;border-radius:6px;overflow:hidden}
+.board i{display:grid;place-items:center;background:#f3e0c0;font:700 10px var(--f-mono);color:#3a2a10;transition:background .2s}
+.board i.dk{background:#c9a477}
+.board i.on{background:radial-gradient(circle,#ffe48a 0 45%,#e0a400 46%);color:#3a2a10}
+.wheat{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.wheat b{color:var(--ink);font-family:var(--f-mono)}
+.chip{border-radius:99px;font-family:var(--f-mono)}
+.chain{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.chain>div{background:var(--bg);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.chain b{font:700 20px var(--f-mono)}.chain small{color:var(--muted);overflow-wrap:anywhere}.chain span{font:700 18px var(--f-mono);color:var(--accent)}
+.field.wide{max-width:100%}
+.field input[type=range]{width:100%}
+canvas{max-width:100%;height:auto;display:block;margin:10px 0;border-radius:10px;background:var(--bg)}
+.steps-k{font:600 18px var(--f-mono);padding-left:24px}
+.steps-k li{margin:4px 0;animation:pop .3s}
+.prob{display:flex;align-items:center;gap:12px;margin:10px 0}
+.prob-bar{flex:1;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.prob-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s}
+.prob b{font-family:var(--f-mono);white-space:nowrap}
+.days{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.days span{font:600 12px var(--f-mono);background:var(--bg);border-radius:6px;padding:3px 6px}
+.days span.dup{background:var(--gold);color:#1a1300;animation:pop .4s}
+.pi-wrap,.fib-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.pi-wrap canvas{width:300px}
+.pi-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-width:200px}
+.pi-stats div{background:var(--bg);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.pi-stats span{font-size:12px;color:var(--muted)}.pi-stats b{font:700 20px var(--f-mono)}
+.fib{list-style:none;padding:0;margin:0;font-family:var(--f-mono);flex:1;min-width:200px}
+.fib li{display:flex;gap:10px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--line)}
+.fib b{min-width:70px}.fib small{color:var(--muted)}
+.rus{border-collapse:collapse;margin-top:12px;font-family:var(--f-mono);font-size:16px}
+.rus th,.rus td{padding:6px 14px;text-align:right;border-bottom:1px solid var(--line)}
+.rus th{font-size:12px;color:var(--muted)}
+.rus tr{animation:pop .3s both}
+.rus tr.cut td{text-decoration:line-through;color:var(--muted)}
+.rus tr.keep td{font-weight:700}
+.sieve{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:460px}
+.sieve i{font:700 13px var(--f-mono);font-style:normal;display:grid;place-items:center;aspect-ratio:1;border-radius:8px;background:var(--bg);transition:all .25s}
+.sieve i.out{opacity:.25;text-decoration:line-through;transform:scale(.85)}
+.sieve i.prime{background:var(--accent);color:var(--accent-ink)}
+.sieve i.cur{background:var(--gold);color:#1a1300;transform:scale(1.15)}
+.nine{font:700 clamp(28px,7vw,48px) var(--f-mono);text-align:center;padding:10px 0 18px;overflow:hidden;white-space:nowrap}
+@media (max-width:600px){.cur-hero{grid-template-columns:1fr}.cur-prog{align-items:flex-start}.cur-head{flex-direction:column;align-items:flex-start}.cur-art.big{width:84px;height:84px}.cur-nav button{max-width:100%}.loaves span{font-size:16px}}
 /* ---------- duelo ---------- */
 .mod.bot .ico{background:var(--band);color:var(--band-ink)}
 .mod.bot.won .ico{background:var(--ok);color:var(--paper)}
@@ -347,10 +470,10 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 @media (max-width:600px){.hero{grid-template-columns:1fr}.hero .big{display:none}.mega{grid-template-columns:1fr}.mega .go{display:none}header .stat{display:none}
   .hwrap{gap:8px} header h1{font-size:16px} nav.tabsnav button{padding:6px 10px} header .hbtn{padding:7px 10px} header .hbtn .lbl{display:none}}
 @media (max-width:680px){header h1 .name{display:none}}
-@media (max-width:440px){
+@media (max-width:620px){
   header h1 .name{display:inline}
   nav.tabsnav{order:9;width:100%}
-  nav.tabsnav button{flex:1;padding:7px 4px;font-size:14px}
+  nav.tabsnav button{flex:1 1 auto;padding:7px 4px;font-size:13px}
   .hwrap{gap:8px;padding-block:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -363,6 +486,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
     <button id="navTreino" onclick="treino()">Treino</button>
     <button id="navDuelo" onclick="duelo()">Duelo</button>
     <button id="navRanking" onclick="ranking()">Ranking</button>
+    <button id="navCur" onclick="curiosidades()">Curiosidades</button>
   </nav>
   <div class="sp"></div>
   <div class="stat" id="hstat"></div>
@@ -772,7 +896,7 @@ const app=document.getElementById('app');
 const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
 function hstat(){const t=Object.values(DB.stars).reduce((a,b)=>a+b,0);document.getElementById('hstat').textContent=`★ ${t} / ${STAGES.length*3}`}
 function applyTheme(){if(DB.opt.theme)document.documentElement.dataset.theme=DB.opt.theme;else delete document.documentElement.dataset.theme}
-function setNav(w){[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
+function setNav(w){[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking'],['navCur','curiosidades']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
 
 /* ======================= bipes ======================= */
 let actx;
@@ -1561,6 +1685,310 @@ function renderTiers(){
       <p>${t.info}</p>
       ${state==='cur'&&nx?`<div class="xpbar light"><i style="width:${prog}%"></i></div><span class="tb-range">${prog}% até ${nx.short}</span>`:''}
     </article>`}).join('');
+}
+
+/* ======================= curiosidades matemáticas ======================= */
+/* Problemas de O Homem que Calculava (Malba Tahan, 1938) recontados com palavras próprias, mais histórias e truques
+   clássicos da matemática. Cada um tem um desafio interativo, a explicação do porquê e a história. */
+DB.cur=DB.cur||{seen:{},ff:[]};
+const CUR_CATS=[['all','Todas'],['tahan','O Homem que Calculava'],['enigma','Enigmas'],['truque','Truques'],['historia','História']];
+const BIG=n=>BigInt(n).toLocaleString('pt-BR');
+const CUR=[
+{id:'camelos',tags:['tahan','enigma'],glyph:'35',title:'A herança dos 35 camelos',
+ hook:'Um pai deixou 35 camelos: metade para o filho mais velho, um terço para o do meio e um nono para o caçula. Como dividir sem cortar nenhum camelo?',
+ why:`<p>Some as frações do testamento: <b>½ + ⅓ + ⅑ = 17/18</b>. O pai nunca repartiu a herança inteira: sobrava 1/18 sem dono.</p>
+  <p>Com 36 camelos as contas fecham (18, 12 e 4) e somam só 34. Cada irmão recebe <b>mais</b> do que receberia com 35, e ainda sobram 2: um volta para quem emprestou e o outro fica como pagamento pela solução.</p>`,
+ hist:`<p>É o problema mais famoso de <i>O Homem que Calculava</i>, do brasileiro Malba Tahan (pseudônimo do professor Júlio César de Mello e Souza). No livro, o calculista Beremiz resolve a briga dos irmãos no deserto. Versões antigas do enigma, com 17 camelos, circulavam havia séculos.</p>`},
+{id:'paes',tags:['tahan','enigma'],glyph:'5+3',title:'Os oito pães',
+ hook:'Dois viajantes dividem igualmente sua comida com um terceiro: um tinha 5 pães, o outro 3. O terceiro paga 8 moedas. Qual é a divisão justa das moedas?',
+ why:`<p>Corte cada pão em 3 pedaços: são 24 pedaços, e cada um dos três comeu <b>8</b>.</p>
+  <p>Quem tinha 5 pães (15 pedaços) comeu 8 e deu <b>7</b> ao viajante. Quem tinha 3 pães (9 pedaços) comeu 8 e deu só <b>1</b>. Por isso o justo é 7 moedas para um e 1 para o outro, não 5 e 3.</p>`,
+ hist:`<p>Outro clássico de <i>O Homem que Calculava</i>: Beremiz recusa a divisão "óbvia" de 5 e 3 e mostra a justa. Problemas de partilha como este aparecem em livros de aritmética desde a Idade Média.</p>`},
+{id:'quatro4',tags:['tahan','enigma'],glyph:'4444',title:'Os quatro quatros',
+ hook:'Usando exatamente quatro algarismos 4 e operações (+ − × ÷, raiz, fatorial, potência, parênteses), quantos números de 0 a 20 você consegue formar?',
+ why:`<p>Não existe uma fórmula única: é um quebra-cabeça de criatividade. Alguns caminhos: <b>44 − 44 = 0</b>, <b>44 ÷ 44 = 1</b>, <b>4 ÷ 4 + 4 ÷ 4 = 2</b>, <b>√4 + √4 + 4 − 4 = 4</b>, <b>4! − 4 + 4 ÷ 4 = 21</b>.</p>
+  <p>O truque é misturar as ferramentas: juntar algarismos (44), usar √4 = 2 e 4! = 24 para alcançar números que as quatro operações sozinhas não alcançam.</p>`,
+ hist:`<p>Em <i>O Homem que Calculava</i>, Beremiz encanta os ouvintes formando números com quatro quatros. O desafio é anterior ao livro: já aparecia em revistas de passatempos do fim do século XIX e até hoje é usado em aulas de matemática.</p>`},
+{id:'xadrez',tags:['tahan','historia'],glyph:'2⁶⁴',title:'Os grãos de trigo no tabuleiro',
+ hook:'O inventor do xadrez pediu como prêmio: 1 grão na primeira casa, 2 na segunda, 4 na terceira, sempre dobrando até a 64ª. O rei achou o pedido modesto. Era?',
+ why:`<p>Cada casa tem o dobro da anterior, então a casa <i>n</i> tem 2<sup>n−1</sup> grãos e o total é <b>2<sup>64</sup> − 1</b> = 18.446.744.073.709.551.615 grãos.</p>
+  <p>Por que "menos 1"? A soma de todas as casas anteriores é sempre uma a menos do que a casa seguinte (1 + 2 + 4 = 7 = 8 − 1). Com cerca de 0,04 g por grão, seriam uns 740 bilhões de toneladas, perto de <b>mil anos</b> da produção mundial de trigo atual.</p>`,
+ hist:`<p>A lenda vem da Índia e da Pérsia e é contada em <i>O Homem que Calculava</i>, onde o sábio Lahur Sessa inventa o xadrez para alegrar um rei. É a forma mais famosa de mostrar o crescimento exponencial.</p>`},
+{id:'amigos',tags:['tahan','historia'],glyph:'220',title:'Números amigos',
+ hook:'Some os divisores de 220 (sem contar o próprio 220). Depois faça o mesmo com o resultado. O que acontece?',
+ why:`<p>Os divisores de 220 somam <b>284</b>, e os de 284 somam <b>220</b>. Um "aponta" para o outro: por isso são chamados de amigos.</p>
+  <p>Se a soma dá o próprio número, ele é <b>perfeito</b> (6 = 1 + 2 + 3; 28 = 1 + 2 + 4 + 7 + 14). Pares amigos são raros: o seguinte é 1184 e 1210.</p>`,
+ hist:`<p>Os pitagóricos já conheciam o par 220 e 284, e o livro de Malba Tahan fala dele. Fermat e Descartes acharam pares gigantes no século XVII, Euler encontrou dezenas, mas o par 1184 e 1210, bem pequeno, passou despercebido por todos até 1866, quando foi achado pelo italiano Niccolò Paganini, de 16 anos.</p>`},
+{id:'gauss',tags:['historia','truque'],glyph:'Σ',title:'A soma do pequeno Gauss',
+ hook:'Quanto dá 1 + 2 + 3 + … + 100? Dá para responder em poucos segundos, sem somar um por um.',
+ why:`<p>Junte o primeiro com o último: 1 + 100 = 101. Depois 2 + 99 = 101, 3 + 98 = 101… São <b>50 pares</b> de 101: <b>5.050</b>.</p>
+  <p>Em geral, 1 + 2 + … + <i>n</i> = <b><i>n</i>(<i>n</i> + 1) ÷ 2</b>. No desenho, duas escadas iguais formam um retângulo de <i>n</i> por <i>n</i> + 1: a soma é metade dele.</p>`,
+ hist:`<p>Conta-se que, por volta de 1786, o professor de Carl Friedrich Gauss mandou a turma somar de 1 a 100 para ter sossego. Gauss, com uns 9 anos, entregou o 5.050 quase na hora. Ele se tornaria um dos maiores matemáticos da história.</p>`},
+{id:'kaprekar',tags:['enigma','historia'],glyph:'6174',title:'O número mágico 6174',
+ hook:'Escolha um número de 4 algarismos (não todos iguais). Ordene os algarismos do maior para o menor e do menor para o maior e subtraia. Repita. Aonde você chega?',
+ why:`<p>Qualquer número de 4 algarismos que não sejam todos iguais chega em <b>6174</b> em no máximo <b>7 passos</b>, e de lá não sai: 7641 − 1467 = 6174.</p>
+  <p>Ordenar e subtrair sempre gera um múltiplo de 9 com uma estrutura bem restrita, e há poucos números assim. Todos os caminhos acabam desaguando no mesmo ponto, que os matemáticos chamam de ponto fixo.</p>`,
+ hist:`<p>Descoberto em 1949 pelo indiano D. R. Kaprekar, um professor que adorava brincar com números. Com 3 algarismos o mesmo processo leva a 495.</p>`},
+{id:'aniversario',tags:['enigma','truque'],glyph:'23',title:'O paradoxo do aniversário',
+ hook:'Quantas pessoas precisam estar numa sala para que seja mais provável do que não que duas façam aniversário no mesmo dia?',
+ why:`<p>Só <b>23</b>: a chance passa de 50%. Com 50 pessoas já é 97%, e com 70, 99,9%.</p>
+  <p>A intuição falha porque pensamos "alguém com o <i>meu</i> aniversário". Mas contam <b>todos os pares</b>: com 23 pessoas existem 253 pares possíveis, e basta um coincidir. O cálculo é feito pelo contrário: a chance de todos serem diferentes é 365/365 × 364/365 × 363/365 × …</p>`,
+ hist:`<p>O problema ficou famoso no século XX como exemplo de que a probabilidade engana a intuição. Ele é usado em segurança digital, no chamado "ataque do aniversário" contra códigos curtos.</p>`},
+{id:'n1089',tags:['truque'],glyph:'1089',title:'O truque do 1089',
+ hook:'Pense num número de 3 algarismos com o primeiro e o último diferentes. Inverta e subtraia o menor do maior. Inverta o resultado e some. Eu já sei a resposta.',
+ why:`<p>Sempre dá <b>1089</b>. Chame o número de <i>abc</i> = 100a + 10b + c. Invertido e subtraído, sobra <b>99 × (a − c)</b>: o meio sempre vira 9, e os extremos somam 9.</p>
+  <p>Os resultados possíveis são 099, 198, 297, … 891. Somando cada um com seu inverso: 099 + 990, 198 + 891, 297 + 792… todos dão 1089.</p>`,
+ hist:`<p>Um truque de mágica com números conhecido pelo menos desde o século XIX e usado até hoje em apresentações de "leitura de mente".</p>`},
+{id:'pi',tags:['historia'],glyph:'π',title:'Caçando o π com pontos ao acaso',
+ hook:'Jogue pontos ao acaso num quadrado. Se você contar quantos caem dentro de um quarto de círculo, consegue descobrir o valor de π. Como?',
+ why:`<p>O quarto de círculo de raio 1 tem área <b>π ÷ 4</b>, e o quadrado tem área 1. Com pontos ao acaso, a fração que cai dentro do círculo se aproxima de π ÷ 4. Multiplique por 4 e aparece o π.</p>
+  <p>Esse método se chama <b>Monte Carlo</b>: usar o acaso para calcular coisas exatas. Ele é lento, mas funciona para problemas difíceis demais para fórmulas.</p>`,
+ hist:`<p>Por volta de 250 a.C., Arquimedes cercou o círculo com polígonos de 96 lados e provou que π fica entre <b>223/71 ≈ 3,1408</b> e <b>22/7 ≈ 3,1429</b>. O método Monte Carlo nasceu bem depois, nos anos 1940, nos primeiros computadores.</p>`},
+{id:'fibonacci',tags:['historia'],glyph:'φ',title:'Fibonacci e a razão áurea',
+ hook:'Comece com 1 e 1. Cada número novo é a soma dos dois anteriores. Divida um número pelo anterior. Para onde vai essa divisão?',
+ why:`<p>As divisões se aproximam de <b>φ = 1,6180339…</b>, a razão áurea. Ela é o número que satisfaz φ = 1 + 1/φ, a mesma regra "soma dos dois anteriores" escrita como proporção.</p>
+  <p>Quadrados com lados de Fibonacci se encaixam perfeitamente lado a lado e formam uma espiral parecida com a de conchas e girassóis.</p>`,
+ hist:`<p>Leonardo de Pisa, o Fibonacci, propôs a sequência em 1202 no <i>Liber Abaci</i>, num problema sobre coelhos. O mesmo livro foi o que espalhou pela Europa os algarismos indo-arábicos (0 a 9) que usamos para calcular hoje.</p>`},
+{id:'russa',tags:['truque','historia'],glyph:'×2',title:'A multiplicação camponesa',
+ hook:'Dá para multiplicar quaisquer dois números sabendo apenas dobrar, dividir por 2 e somar. Teste e descubra por que funciona.',
+ why:`<p>Divida a coluna da esquerda por 2 (desprezando o resto) e dobre a da direita. Risque as linhas em que a esquerda é par e some o que sobrou à direita.</p>
+  <p>Por quê? Dividir por 2 e olhar se é par ou ímpar é escrever o número em <b>binário</b>. As linhas que ficam são exatamente as potências de 2 que formam o número: 13 = 8 + 4 + 1, então 13 × 21 = 8×21 + 4×21 + 1×21.</p>`,
+ hist:`<p>Os egípcios multiplicavam assim há quase 4.000 anos: o Papiro de Rhind, de cerca de 1650 a.C., usa dobras sucessivas. O método ficou conhecido como "multiplicação russa" porque camponeses russos ainda o usavam no século XIX.</p>`},
+{id:'crivo',tags:['historia'],glyph:'2·3·5',title:'O crivo de Eratóstenes',
+ hook:'Como encontrar todos os números primos até 100 sem testar divisão por divisão? Risque os múltiplos e veja o que sobra.',
+ why:`<p>Todo número composto tem um divisor primo pequeno. Riscando os múltiplos de 2, 3, 5 e 7, todos os compostos até 100 somem, e restam os <b>25 primos</b>.</p>
+  <p>Por que parar no 7? O próximo primo é 11, e 11 × 11 = 121 já passa de 100: qualquer múltiplo de 11 menor que 100 já foi riscado por um primo menor.</p>`,
+ hist:`<p>Eratóstenes de Cirene (cerca de 276–194 a.C.), bibliotecário de Alexandria, criou o método. Ele também mediu a circunferência da Terra usando sombras de varetas, com erro pequeno para a época.</p>`},
+{id:'noves',tags:['enigma'],glyph:'0,9̅',title:'0,999… é igual a 1?',
+ hook:'O número 0,999… com noves infinitos: é um pouquinho menor que 1 ou é exatamente 1? Vote antes de ver a resposta.',
+ why:`<p>É <b>exatamente 1</b>. Três jeitos de ver:</p>
+  <p><b>Frações:</b> ⅓ = 0,333…; multiplicando por 3, 3/3 = 0,999… e 3/3 = 1.</p>
+  <p><b>Álgebra:</b> se x = 0,999…, então 10x = 9,999…; subtraindo, 9x = 9, logo x = 1.</p>
+  <p><b>Espaço entre eles:</b> se fossem diferentes, haveria um número no meio. Qual seria? Não existe: cada casa a mais de noves fecha a distância, e com infinitas casas ela some.</p>`,
+ hist:`<p>A dúvida é antiga e aparece toda vez que se fala de infinito. Ela só foi resolvida de vez no século XIX, quando matemáticos como Cauchy e Dedekind definiram com rigor o que são os números reais e os limites.</p>`},
+];
+/* ---------- tela da aba ---------- */
+let CUR_FILTER='all';
+function curiosidades(id){
+  duelCleanup();clearInterval(timerId);setNav('curiosidades');
+  if(id)return curOpen(id);
+  const seen=Object.keys(DB.cur.seen).length,list=CUR.filter(c=>CUR_FILTER==='all'||c.tags.includes(CUR_FILTER));
+  app.innerHTML=`<section class="cur-hero"><div><span class="cur-kicker">Curiosidades matemáticas</span>
+      <h2>Por que isso dá certo?</h2>
+      <p>Enigmas, truques e histórias por trás de números famosos, incluindo problemas de <i>O Homem que Calculava</i>, de Malba Tahan. Tente resolver antes de ver o porquê.</p></div>
+      <div class="cur-prog"><b>${seen}/${CUR.length}</b><span>descobertas</span><div class="xpbar light"><i style="width:${seen/CUR.length*100}%"></i></div></div></section>
+    <div class="chips" role="tablist" aria-label="Filtrar curiosidades">${CUR_CATS.map(([k,n])=>`<button role="tab" aria-selected="${CUR_FILTER===k}" class="${CUR_FILTER===k?'on':''}" onclick="CUR_FILTER='${k}';curiosidades()">${n}</button>`).join('')}</div>
+    <div class="cur-grid">${list.map(c=>`<button class="cur-card ${DB.cur.seen[c.id]?'seen':''}" onclick="curiosidades('${c.id}')">
+      <span class="cur-art c-${c.tags[0]}"><span>${c.glyph}</span></span>
+      <span class="cur-body"><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span>
+      <b>${c.title}</b><small>${c.hook}</small>
+      <span class="cur-go">${DB.cur.seen[c.id]?'✓ Descoberto · rever':'Investigar →'}</span></span></button>`).join('')}</div>
+    <p class="muted small cur-credit">Os problemas marcados como "O Homem que Calculava" foram recontados com palavras próprias a partir do livro de Malba Tahan (1938), que recomendamos ler inteiro.</p>`;
+  window.scrollTo(0,0);
+}
+function curOpen(id){
+  const i=CUR.findIndex(c=>c.id===id),c=CUR[i];if(!c)return curiosidades();
+  const prev=CUR[(i-1+CUR.length)%CUR.length],next=CUR[(i+1)%CUR.length],seen=DB.cur.seen[id];
+  app.innerHTML=`<article class="cur-detail">
+    <div class="cur-top"><button onclick="curiosidades()">← Curiosidades</button><span class="muted small">${i+1} de ${CUR.length}</span></div>
+    <header class="cur-head"><span class="cur-art big c-${c.tags[0]}"><span>${c.glyph}</span></span>
+      <div><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span><h2>${c.title}</h2><p class="cur-hook">${c.hook}</p></div></header>
+    <section class="panel cur-lab"><div class="lab-title">Experimente</div><div id="curW"></div></section>
+    <section class="cur-why ${seen?'open':''}" id="curWhy">
+      <button class="primary why-btn" onclick="curReveal('${id}')">${seen?'Ver de novo o porquê':'Pensou? Revelar o porquê'}</button>
+      <div class="why-body"><h3>Por que funciona</h3>${c.why}<h3>A história</h3>${c.hist}</div></section>
+    <nav class="cur-nav"><button onclick="curiosidades('${prev.id}')">← ${prev.title}</button><button onclick="curiosidades('${next.id}')">${next.title} →</button></nav>
+  </article>`;
+  try{CURW[id](document.getElementById('curW'))}catch(e){document.getElementById('curW').textContent='Não foi possível carregar este desafio.'}
+  window.scrollTo(0,0);
+}
+function curReveal(id){const w=document.getElementById('curWhy');w.classList.add('open');
+  if(!DB.cur.seen[id]){DB.cur.seen[id]=1;save();sfx('finish',2)}w.querySelector('.why-btn').textContent='Explicação aberta';
+  w.querySelector('.why-body').scrollIntoView({behavior:'smooth',block:'start'})}
+const $q=(el,s)=>el.querySelector(s);
+/* ---------- desafios interativos ---------- */
+const CURW={
+camelos(el){
+  el.innerHTML=`<div class="herd" id="herd"></div>
+    <div class="shares"><div class="sh g1"><b>Mais velho</b><span>½</span><i id="s1">?</i></div><div class="sh g2"><b>Do meio</b><span>⅓</span><i id="s2">?</i></div><div class="sh g3"><b>Caçula</b><span>⅑</span><i id="s3">?</i></div></div>
+    <div class="row"><button id="bTry">Dividir os 35</button><button class="primary" id="bLend">Emprestar 1 camelo</button><button class="ghost" id="bReset">Recomeçar</button></div><p class="w-msg" id="msg" aria-live="polite">São 35 camelos. Tente dividir.</p>`;
+  const herd=$q(el,'#herd'),msg=$q(el,'#msg'),S=k=>$q(el,'#s'+k);
+  const draw=(n,groups)=>{herd.innerHTML=Array.from({length:n},(_,k)=>`<span class="cm ${groups?groups[k]||'':''}" style="animation-delay:${k*18}ms">🐪</span>`).join('')};
+  const reset=()=>{draw(35);[1,2,3].forEach(k=>S(k).textContent='?');msg.textContent='São 35 camelos. Tente dividir.'};
+  $q(el,'#bTry').onclick=()=>{S(1).textContent='17,5';S(2).textContent='11,67';S(3).textContent='3,89';msg.innerHTML='Não dá: ninguém quer <b>meio camelo</b>! E se houvesse um camelo a mais?';sfx('bad')};
+  $q(el,'#bLend').onclick=()=>{const g=[...Array(18).fill('g1'),...Array(12).fill('g2'),...Array(4).fill('g3'),'back','prize'];draw(36,g);
+    S(1).textContent='18';S(2).textContent='12';S(3).textContent='4';
+    msg.innerHTML='Com 36: <b>18 + 12 + 4 = 34</b>. Cada irmão ganhou mais do que com 35, e ainda sobraram 2: um volta para quem emprestou e outro vira o pagamento. Como pode sobrar?';sfx('ok',3,true)};
+  $q(el,'#bReset').onclick=reset;reset();
+},
+paes(el){
+  el.innerHTML=`<div class="loaves"><div><b>Viajante A</b><span>${'🍞'.repeat(5)}</span><small>5 pães</small></div><div><b>Viajante B</b><span>${'🍞'.repeat(3)}</span><small>3 pães</small></div><div><b>Quem chegou</b><span>🪙×8</span><small>paga 8 moedas</small></div></div>
+    <p class="muted small">Como dividir as 8 moedas entre A e B?</p>
+    <div class="row opts">${['5 e 3','4 e 4','6 e 2','7 e 1'].map(o=>`<button data-o="${o}">${o}</button>`).join('')}</div>
+    <p class="w-msg" id="msg" aria-live="polite"></p><div id="cut"></div>`;
+  const msg=$q(el,'#msg');
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-o]').forEach(x=>x.classList.remove('right','wrong'));
+    const ok=b.dataset.o==='7 e 1';b.classList.add(ok?'right':'wrong');sfx(ok?'ok':'bad',3);
+    msg.innerHTML=ok?'Exato! Veja nos pedaços por que é justo.':'Parece justo… mas quanto cada um <b>deu</b> ao viajante? Corte os pães em pedaços:';
+    $q(el,'#cut').innerHTML=`<div class="pieces">${Array.from({length:24},(_,k)=>`<i class="${k<15?(k<8?'ateA':'gaveA'):(k<23?'ateB':'gaveB')}" style="animation-delay:${k*30}ms"></i>`).join('')}</div>
+      <div class="legend"><span class="ateA">A comeu 8</span><span class="gaveA">A deu 7</span><span class="ateB">B comeu 8</span><span class="gaveB">B deu 1</span></div>`});
+},
+quatro4(el){
+  el.innerHTML=`<div class="ff-in"><input id="ffx" autocomplete="off" spellcheck="false" placeholder="ex.: (4 + 4) ÷ (4 + 4)" aria-label="Expressão com quatro quatros"><button class="primary" id="ffgo">Testar</button></div>
+    <div class="keys">${['+','−','×','÷','(',')','√','!','^','44'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button data-k="del">⌫</button></div>
+    <p class="w-msg" id="msg" aria-live="polite">Use exatamente quatro algarismos 4. Pode juntar (44), usar raiz (√4), fatorial (4!) e potência (^).</p>
+    <div class="ffgrid" id="ffg"></div>`;
+  const inp=$q(el,'#ffx'),msg=$q(el,'#msg'),grid=$q(el,'#ffg');
+  const draw=()=>{grid.innerHTML=Array.from({length:21},(_,n)=>`<span class="${DB.cur.ff.includes(n)?'got':''}">${n}</span>`).join('')+`<b>${DB.cur.ff.filter(n=>n<=20).length}/21</b>`};
+  const test=()=>{const r=evalFours(inp.value);if(r.err){msg.textContent=r.err;sfx('bad');return}
+    if(!DB.cur.ff.includes(r.v)&&r.v>=0&&r.v<=20){DB.cur.ff.push(r.v);save();sfx('ok',DB.cur.ff.length,true);msg.innerHTML=`<b>${r.v}</b>! Novo número formado.`}
+    else msg.innerHTML=r.v>=0&&r.v<=20?`Dá <b>${r.v}</b>, que você já tinha. Tente outro.`:`Dá <b>${N(r.v)}</b>, fora de 0 a 20. Mas vale a curiosidade!`;draw()};
+  $q(el,'#ffgo').onclick=test;inp.addEventListener('keydown',e=>{if(e.key==='Enter')test()});
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;inp.value=k==='del'?inp.value.slice(0,-1):inp.value+(k.length>1?k:k);inp.focus()});
+  draw();
+},
+xadrez(el){
+  el.innerHTML=`<div class="board" id="bd">${Array.from({length:64},(_,k)=>`<i data-k="${k}" class="${(Math.floor(k/8)+k)%2?'dk':''}"></i>`).join('')}</div>
+    <div class="row"><button id="b1">Próxima casa</button><button class="primary" id="ball">Encher o tabuleiro</button><button class="ghost" id="br">Recomeçar</button></div>
+    <div class="wheat"><span>Casa <b id="wc">0</b> de 64</span><span>nesta casa: <b id="wn">0</b></span><span>total: <b id="wt">0</b> grãos</span></div><p class="w-msg" id="msg" aria-live="polite"></p>`;
+  let n=0,timer=null;const cells=el.querySelectorAll('.board i'),msg=$q(el,'#msg');
+  const fill=k=>{const c=cells[k];c.classList.add('on');c.textContent=k<10?String(2**k):'';c.title=`casa ${k+1}: ${BIG(2n**BigInt(k))} grãos`;
+    $q(el,'#wc').textContent=k+1;$q(el,'#wn').textContent=BIG(2n**BigInt(k));$q(el,'#wt').textContent=BIG(2n**BigInt(k+1)-1n);
+    if(k===9)msg.textContent='Na casa 10 já são 512 grãos: um punhado.';
+    if(k===20)msg.textContent='Casa 21: mais de 1 milhão de grãos, uns 40 kg de trigo.';
+    if(k===31)msg.textContent='Metade do tabuleiro: mais de 4 bilhões de grãos, umas 170 toneladas.';
+    if(k===63)msg.innerHTML='<b>2⁶⁴ − 1</b> grãos: cerca de 740 bilhões de toneladas, perto de mil anos da produção mundial de trigo.'};
+  const step=()=>{if(n<64){fill(n);n++}};
+  $q(el,'#b1').onclick=()=>{step();sfx('key')};
+  $q(el,'#ball').onclick=()=>{clearInterval(timer);timer=setInterval(()=>{if(!document.body.contains(el)||n>=64){clearInterval(timer);if(n>=64)sfx('finish',3);return}step()},45)};
+  $q(el,'#br').onclick=()=>{clearInterval(timer);n=0;cells.forEach(c=>{c.classList.remove('on');c.textContent=''});['wc','wn','wt'].forEach(i=>$q(el,'#'+i).textContent='0');msg.textContent=''};
+},
+amigos(el){
+  el.innerHTML=`<div class="ff-in"><input id="an" type="number" min="2" max="100000" value="220" aria-label="Número"><button class="primary" id="ago">Somar divisores</button></div>
+    <div class="row">${[220,1184,2620,6,28,12].map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('')}</div><div id="ares" aria-live="polite"></div>`;
+  const sd=n=>{const d=[1];for(let k=2;k*k<=n;k++)if(n%k===0){d.push(k);if(k*k!==n)d.push(n/k)}return d.sort((a,b)=>a-b)};
+  const run=()=>{const n=Math.floor(+$q(el,'#an').value);if(!(n>=2&&n<=100000)){$q(el,'#ares').innerHTML='<p class="w-msg">Escolha um número de 2 a 100.000.</p>';return}
+    const d1=sd(n),s1=d1.reduce((a,b)=>a+b,0),d2=s1>1&&s1<=1e6?sd(s1):[],s2=d2.reduce((a,b)=>a+b,0);
+    const verdict=s1===n?`<b class="good">${n} é perfeito!</b> Os divisores somam ele mesmo.`:s2===n?`<b class="good">${n} e ${s1} são amigos!</b> Um leva ao outro.`:`${n} leva a ${s1}, que leva a ${s2}. Não são amigos.`;
+    $q(el,'#ares').innerHTML=`<div class="chain"><div><b>${N(n)}</b><small>divisores: ${d1.join(' + ')}</small><span>= ${N(s1)}</span></div>
+      ${s1!==n?`<div><b>${N(s1)}</b><small>divisores: ${d2.length>40?d2.slice(0,40).join(' + ')+' …':d2.join(' + ')}</small><span>= ${N(s2)}</span></div>`:''}</div><p class="w-msg">${verdict}</p>`;
+    sfx(s1===n||s2===n?'milestone':'key')};
+  $q(el,'#ago').onclick=run;el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$q(el,'#an').value=b.dataset.v;run()});run();
+},
+gauss(el){
+  el.innerHTML=`<label class="field wide" for="gn">Somar de 1 até <b id="gv">10</b><input id="gn" type="range" min="2" max="40" value="10"></label>
+    <canvas id="gc" width="560" height="260" aria-label="Duas escadas formando um retângulo"></canvas>
+    <p class="w-msg" id="gm"></p>
+    <div class="ff-in"><span id="gq"></span><input id="ga" inputmode="numeric" aria-label="Sua resposta" style="max-width:140px"><button id="gok">Conferir</button></div><p class="w-msg" id="gr" aria-live="polite"></p>`;
+  const cv=$q(el,'#gc'),cx=cv.getContext('2d'),css=getComputedStyle(document.documentElement);
+  const draw=()=>{const n=+$q(el,'#gn').value;$q(el,'#gv').textContent=n;const s=Math.min(240/(n+1),520/n),ox=(560-s*n)/2,oy=10;cx.clearRect(0,0,560,260);
+    for(let r=0;r<n+1;r++)for(let c=0;c<n;c++){const a=c<r?css.getPropertyValue('--accent'):'#f5b84288';cx.fillStyle=c<r?a:'rgba(224,164,0,.55)';cx.fillRect(ox+c*s+1,oy+r*s+1,s-2,s-2)}
+    $q(el,'#gm').innerHTML=`Duas escadas de 1 a ${n} formam um retângulo de ${n} × ${n+1} = ${N(n*(n+1))}. A soma é metade: <b>${N(n*(n+1)/2)}</b>.`};
+  let target=0;const ask=()=>{target=R(20,100);$q(el,'#gq').textContent=`Desafio: 1 + 2 + … + ${target} =`;$q(el,'#ga').value='';$q(el,'#gr').textContent=''};
+  $q(el,'#gn').oninput=draw;$q(el,'#gok').onclick=()=>{const ok=+$q(el,'#ga').value===target*(target+1)/2;$q(el,'#gr').innerHTML=ok?'<b class="good">Certo!</b> Você calculou como o Gauss. Outro:':`Quase: ${target} × ${target+1} ÷ 2 = <b>${N(target*(target+1)/2)}</b>. Tente outro:`;sfx(ok?'ok':'bad',3);setTimeout(ask,1600)};
+  $q(el,'#ga').addEventListener('keydown',e=>{if(e.key==='Enter')$q(el,'#gok').click()});draw();ask();
+},
+kaprekar(el){
+  el.innerHTML=`<div class="ff-in"><input id="kn" inputmode="numeric" maxlength="4" value="3524" aria-label="Número de 4 algarismos"><button class="primary" id="kgo">Rodar</button><button id="krnd">Sortear</button></div><ol class="steps-k" id="ks" aria-live="polite"></ol><p class="w-msg" id="km"></p>`;
+  const run=()=>{const v=$q(el,'#kn').value.replace(/\D/g,'').padStart(4,'0').slice(-4);if(new Set(v).size<2){$q(el,'#km').textContent='Use algarismos que não sejam todos iguais.';return}
+    let n=+v,steps=[];while(n!==6174&&steps.length<10){const d=String(n).padStart(4,'0').split('').sort(),lo=d.join(''),hi=d.slice().reverse().join('');const r=+hi-+lo;steps.push([hi,lo,String(r).padStart(4,'0')]);n=r}
+    const ol=$q(el,'#ks');ol.innerHTML='';$q(el,'#km').textContent='';
+    steps.forEach((s,k)=>setTimeout(()=>{if(!document.body.contains(ol))return;ol.insertAdjacentHTML('beforeend',`<li><span>${s[0]} − ${s[1]} =</span> <b class="${s[2]==='6174'?'good':''}">${s[2]}</b></li>`);sfx('key');
+      if(k===steps.length-1){$q(el,'#km').innerHTML=`Chegou em <b>6174</b> em ${steps.length} passo${steps.length>1?'s':''}. Tente outro número!`;sfx('milestone')}},k*450));
+    if(!steps.length)$q(el,'#km').innerHTML='Você já começou no <b>6174</b>: 7641 − 1467 = 6174.'};
+  $q(el,'#kgo').onclick=run;$q(el,'#krnd').onclick=()=>{let v;do{v=String(R(1000,9999))}while(new Set(v).size<2);$q(el,'#kn').value=v;run()};
+  $q(el,'#kn').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+},
+aniversario(el){
+  el.innerHTML=`<label class="field wide" for="bp">Pessoas na sala: <b id="bv">23</b><input id="bp" type="range" min="2" max="80" value="23"></label>
+    <div class="prob"><div class="prob-bar"><i id="bb"></i></div><b id="bpct"></b></div>
+    <div class="row"><button class="primary" id="bsim">Sortear uma turma</button></div><div class="days" id="bd"></div><p class="w-msg" id="bm" aria-live="polite"></p>`;
+  const P=n=>{let q=1;for(let k=0;k<n;k++)q*=(365-k)/365;return 1-q};
+  const upd=()=>{const n=+$q(el,'#bp').value,p=P(n);$q(el,'#bv').textContent=n;$q(el,'#bb').style.width=(p*100)+'%';$q(el,'#bpct').textContent=(p*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% de chance';};
+  const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+  const fmt=d=>{let m=0;while(d>=ML[m]){d-=ML[m];m++}return`${d+1} ${MES[m]}`};
+  $q(el,'#bsim').onclick=()=>{const n=+$q(el,'#bp').value,ds=Array.from({length:n},()=>R(0,364)),cnt={};ds.forEach(d=>cnt[d]=(cnt[d]||0)+1);
+    const dup=Object.keys(cnt).filter(d=>cnt[d]>1).map(Number);
+    $q(el,'#bd').innerHTML=ds.sort((a,b)=>a-b).map(d=>`<span class="${cnt[d]>1?'dup':''}">${fmt(d)}</span>`).join('');
+    $q(el,'#bm').innerHTML=dup.length?`<b class="good">Coincidência!</b> ${dup.map(d=>fmt(d)).join(', ')}. Sorteie de novo e veja quantas vezes acontece.`:'Nenhuma coincidência desta vez. Sorteie de novo.';sfx(dup.length?'ok':'key',3)};
+  $q(el,'#bp').oninput=upd;upd();
+},
+n1089(el){
+  el.innerHTML=`<div class="ff-in"><input id="tn" inputmode="numeric" maxlength="3" value="732" aria-label="Número de 3 algarismos"><button class="primary" id="tgo">Fazer as contas</button></div><ol class="steps-k" id="ts"></ol><p class="w-msg" id="tm" aria-live="polite"></p>`;
+  $q(el,'#tgo').onclick=()=>{const v=$q(el,'#tn').value.replace(/\D/g,'');if(v.length!==3||v[0]===v[2]){$q(el,'#tm').textContent='Use 3 algarismos, com o primeiro diferente do último.';return}
+    const a=+v,r=+v.split('').reverse().join(''),d=Math.abs(a-r),ds=String(d).padStart(3,'0'),dr=+ds.split('').reverse().join('');
+    const st=[`Número: <b>${v}</b>`,`Invertido: <b>${String(r).padStart(3,'0')}</b>`,`Maior − menor: ${Math.max(a,r)} − ${String(Math.min(a,r)).padStart(3,'0')} = <b>${ds}</b>`,`Invertido: <b>${String(dr).padStart(3,'0')}</b>`,`Soma: ${ds} + ${String(dr).padStart(3,'0')} = <b class="good">${d+dr}</b>`];
+    const ol=$q(el,'#ts');ol.innerHTML='';$q(el,'#tm').textContent='';
+    st.forEach((s,k)=>setTimeout(()=>{if(!document.body.contains(ol))return;ol.insertAdjacentHTML('beforeend',`<li>${s}</li>`);sfx('key');if(k===4){$q(el,'#tm').innerHTML='Deu 1089? Tente com outro número… e descubra por que sempre dá.';sfx('milestone')}},k*500))};
+},
+pi(el){
+  el.innerHTML=`<div class="pi-wrap"><canvas id="pc" width="300" height="300" aria-label="Pontos sorteados num quadrado"></canvas>
+    <div class="pi-stats"><div><span>pontos</span><b id="pt">0</b></div><div><span>dentro do círculo</span><b id="pin">0</b></div><div><span>estimativa de π</span><b id="pe">—</b></div><div><span>π de verdade</span><b>3,14159…</b></div></div></div>
+    <div class="row"><button id="p1">+100 pontos</button><button class="primary" id="p2">+2.000 pontos</button><button class="ghost" id="p0">Limpar</button></div>`;
+  const cv=$q(el,'#pc'),cx=cv.getContext('2d');let tot=0,inn=0;
+  const base=()=>{cx.clearRect(0,0,300,300);cx.strokeStyle='#888';cx.lineWidth=1;cx.strokeRect(.5,.5,299,299);cx.beginPath();cx.arc(0,300,300,-Math.PI/2,0);cx.stroke()};
+  const add=k=>{for(let i=0;i<k;i++){const x=Math.random(),y=Math.random(),ins=x*x+y*y<=1;tot++;if(ins)inn++;cx.fillStyle=ins?'#3b7cf0':'#f08a3b';cx.fillRect(x*300-1,300-y*300-1,2,2)}
+    $q(el,'#pt').textContent=N(tot);$q(el,'#pin').textContent=N(inn);$q(el,'#pe').textContent=(4*inn/tot).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4});sfx('key')};
+  $q(el,'#p1').onclick=()=>add(100);$q(el,'#p2').onclick=()=>add(2000);$q(el,'#p0').onclick=()=>{tot=inn=0;base();['pt','pin'].forEach(i=>$q(el,'#'+i).textContent='0');$q(el,'#pe').textContent='—'};base();
+},
+fibonacci(el){
+  el.innerHTML=`<div class="fib-wrap"><canvas id="fc" width="340" height="220" aria-label="Espiral de quadrados de Fibonacci"></canvas><ol class="fib" id="fl"></ol></div>
+    <div class="row"><button class="primary" id="fn">Próximo termo</button><button class="ghost" id="fr">Recomeçar</button></div><p class="w-msg" id="fm" aria-live="polite"></p>`;
+  let seq=[1,1];const cv=$q(el,'#fc'),cx=cv.getContext('2d'),cols=['#3b7cf0','#f08a3b','#25a1a1','#c0479f','#7fa35c','#7a5cf0','#d98a45','#1b2c63'];
+  const draw=()=>{const n=Math.min(seq.length,11);let x=0,y=0,minx=0,miny=0,maxx=1,maxy=1;const sq=[[0,0,1]];
+    for(let k=1;k<n;k++){const s=seq[k],d=k%4;let nx,ny;if(d===1){nx=maxx;ny=miny}else if(d===2){nx=minx;ny=maxy}else if(d===3){nx=minx-s;ny=miny}else{nx=minx;ny=miny-s}
+      sq.push([nx,ny,s]);minx=Math.min(minx,nx);miny=Math.min(miny,ny);maxx=Math.max(maxx,nx+s);maxy=Math.max(maxy,ny+s)}
+    const sc=Math.min(320/(maxx-minx),200/(maxy-miny)),ox=(340-(maxx-minx)*sc)/2-minx*sc,oy=(220-(maxy-miny)*sc)/2-miny*sc;cx.clearRect(0,0,340,220);
+    sq.forEach(([a,b,s],k)=>{cx.fillStyle=cols[k%cols.length]+'cc';cx.fillRect(ox+a*sc+1,oy+b*sc+1,s*sc-2,s*sc-2);if(s*sc>18){cx.fillStyle='#fff';cx.font=`700 ${Math.min(16,s*sc/3)}px sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,ox+(a+s/2)*sc,oy+(b+s/2)*sc)}});
+    $q(el,'#fl').innerHTML=seq.slice(-8).map((v,k,arr)=>{const i=seq.length-arr.length+k;return`<li><b>${N(v)}</b>${i>0?`<small>÷ ${N(seq[i-1])} = ${(v/seq[i-1]).toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})}</small>`:''}</li>`}).join('');
+    const r=seq.at(-1)/seq.at(-2);$q(el,'#fm').innerHTML=`Divisão atual: <b>${r.toLocaleString('pt-BR',{minimumFractionDigits:6,maximumFractionDigits:6})}</b> · razão áurea φ = 1,618034…`};
+  $q(el,'#fn').onclick=()=>{if(seq.length<40)seq.push(seq.at(-1)+seq.at(-2));draw();sfx('key')};$q(el,'#fr').onclick=()=>{seq=[1,1];draw()};draw();
+},
+russa(el){
+  el.innerHTML=`<div class="ff-in"><input id="ra" type="number" min="1" max="999" value="13" aria-label="Primeiro número"><span>×</span><input id="rb" type="number" min="1" max="999" value="21" aria-label="Segundo número"><button class="primary" id="rgo">Multiplicar</button></div>
+    <table class="rus" id="rt"></table><p class="w-msg" id="rm" aria-live="polite"></p>`;
+  const run=()=>{let a=Math.floor(+$q(el,'#ra').value),b=Math.floor(+$q(el,'#rb').value);if(!(a>=1&&a<=999&&b>=1&&b<=999)){$q(el,'#rm').textContent='Use números de 1 a 999.';return}
+    const A=a,B=b,rows=[];while(a>=1){rows.push([a,b]);a=Math.floor(a/2);b*=2}
+    const keep=rows.filter(r=>r[0]%2);const sum=keep.reduce((s,r)=>s+r[1],0);
+    $q(el,'#rt').innerHTML=`<tr><th>÷ 2</th><th>× 2</th><th>binário</th></tr>`+rows.map((r,k)=>`<tr class="${r[0]%2?'keep':'cut'}" style="animation-delay:${k*90}ms"><td>${r[0]}</td><td>${N(r[1])}</td><td>${r[0]%2?'1':'0'} · ${N(2**k)}</td></tr>`).join('');
+    $q(el,'#rm').innerHTML=`Soma das linhas com a esquerda ímpar: ${keep.map(r=>N(r[1])).join(' + ')} = <b class="good">${N(sum)}</b> = ${A} × ${B}. Em binário, ${A} = ${keep.map(r=>N(r[1]/B)).join(' + ')}.`;sfx('ok',3)};
+  $q(el,'#rgo').onclick=run;run();
+},
+crivo(el){
+  el.innerHTML=`<div class="sieve" id="sv">${Array.from({length:99},(_,k)=>`<i data-n="${k+2}">${k+2}</i>`).join('')}</div>
+    <div class="row"><button class="primary" id="sgo">Riscar múltiplos do próximo primo</button><button class="ghost" id="sr">Recomeçar</button></div><p class="w-msg" id="sm" aria-live="polite">Comece pelo 2.</p>`;
+  const cells=[...el.querySelectorAll('.sieve i')],cell=n=>cells[n-2];let gone=new Set(),p=1,done=false;
+  const next=()=>{if(done)return;do{p++}while(gone.has(p));if(p*p>100){done=true;cells.forEach(c=>{if(!gone.has(+c.dataset.n))c.classList.add('prime')});
+      $q(el,'#sm').innerHTML=`Pronto: ${p}² = ${p*p} passa de 100, então todos os que sobraram são primos. São <b>25 primos</b>.`;sfx('finish',3);return}
+    cell(p).classList.add('prime','cur');let k=0;for(let m=p*p;m<=100;m+=p){if(!gone.has(m)){gone.add(m);const c=cell(m);setTimeout(()=>c.classList.add('out'),k*25);k++}}
+    $q(el,'#sm').innerHTML=`<b>${p}</b> é primo. Riscados ${k} múltiplos novos de ${p} (a partir de ${p}² = ${p*p}).`;sfx('ok',p,false);setTimeout(()=>cell(p).classList.remove('cur'),900)};
+  $q(el,'#sgo').onclick=next;$q(el,'#sr').onclick=()=>{gone=new Set();p=1;done=false;cells.forEach(c=>c.className='');$q(el,'#sm').textContent='Comece pelo 2.'};
+},
+noves(el){
+  el.innerHTML=`<div class="nine"><span>0,999999999999…</span></div><div class="row opts"><button data-v="menor">É um pouco menor que 1</button><button data-v="igual">É exatamente 1</button></div><p class="w-msg" id="nm" aria-live="polite"></p>`;
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-v]').forEach(x=>x.classList.remove('right','wrong'));const ok=b.dataset.v==='igual';b.classList.add(ok?'right':'wrong');
+    $q(el,'#nm').innerHTML=ok?'Isso mesmo, e muita gente se surpreende. Revele o porquê para ver três provas diferentes.':'É o que a maioria pensa! Mas pense: que número estaria entre 0,999… e 1? Revele o porquê.';sfx(ok?'ok':'bad',3)});
+},
+};
+/* Avaliador seguro (sem eval) para os quatro quatros: + − × ÷ ^ ( ) √ ! e números formados só por 4. */
+function evalFours(src){
+  const s=src.replace(/\s+/g,'').replace(/[x*]/g,'×').replace(/\//g,'÷').replace(/-/g,'−').replace(/,/g,'.').replace(/sqrt/gi,'√');
+  if(!s)return{err:'Digite uma expressão.'};
+  if(/[0-35-9]/.test(s))return{err:'Só vale o algarismo 4.'};
+  const fours=(s.match(/4/g)||[]).length;if(fours!==4)return{err:`Você usou ${fours} quatro${fours===1?'':'s'}. Precisam ser exatamente 4.`};
+  if(/[^4.+−×÷^()√!]/.test(s))return{err:'Use só 4, + − × ÷ ^ ( ) √ e !.'};
+  let i=0;const peek=()=>s[i],eat=c=>{if(s[i]===c){i++;return true}return false};
+  const fact=n=>{if(!Number.isInteger(n)||n<0||n>12)throw'Fatorial só de inteiros de 0 a 12.';let f=1;for(let k=2;k<=n;k++)f*=k;return f};
+  function expr(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('−'))v-=term();else return v}}
+  function term(){let v=power();for(;;){if(eat('×'))v*=power();else if(eat('÷')){const d=power();if(d===0)throw'Divisão por zero.';v/=d}else return v}}
+  function power(){const b=unary();if(eat('^')){const e=power();if(Math.abs(e)>20)throw'Expoente grande demais.';return b**e}return b}
+  function unary(){if(eat('−'))return -unary();if(eat('√')){const v=unary();if(v<0)throw'Não existe raiz de número negativo aqui.';return Math.sqrt(v)}return post()}
+  function post(){let v=prim();while(eat('!'))v=fact(Math.round(v*1e9)/1e9);return v}
+  function prim(){if(eat('(')){const v=expr();if(!eat(')'))throw'Falta fechar um parêntese.';return v}
+    const m=s.slice(i).match(/^(4+(\.4+)?|\.4+)/);if(!m)throw'Expressão incompleta perto de "'+(s.slice(i,i+3)||'fim')+'".';i+=m[0].length;return parseFloat(m[0])}
+  try{const v=expr();if(i<s.length)throw'Sobrou algo no fim: "'+s.slice(i)+'".';if(!Number.isFinite(v))throw'O resultado não é um número.';
+    const r=Math.round(v*1e9)/1e9;if(!Number.isInteger(r))return{err:`Dá ${v.toLocaleString('pt-BR',{maximumFractionDigits:4})}, que não é inteiro.`};return{v:r}}
+  catch(e){return{err:typeof e==='string'?e:'Expressão inválida.'}}
 }
 
 /* ======================= ajustes ======================= */
