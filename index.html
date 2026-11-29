@@ -501,7 +501,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 nav.tabsnav .ni{display:none;font-style:normal}
 nav.tabsnav button.on{background:var(--nav-on);color:var(--nav-on-ink)}
 @media (max-width:1320px){header .stat{display:none}}
-@media (max-width:1060px){header .hbtn .lbl{display:none}}
+@media (max-width:1180px){header .hbtn .lbl{display:none}}
 @media (max-width:900px){header h1 .name{display:none}}
 @media (max-width:820px){nav.tabsnav button{padding:6px 10px;font-size:15px}}
 .skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700}
@@ -708,6 +708,63 @@ button.sm{padding:4px 10px;font-size:13px}
   .stars3 span{font-size:46px}.stars3 span:nth-child(2){font-size:56px}
 }
 @media (max-width:380px){.parts{grid-template-columns:repeat(4,1fr)}.pchip b{font-size:11px}.ring{width:40px;height:40px}}
+/* ---------- avatar e aba Perfil ---------- */
+.avt{--s:44px;flex:none;width:var(--s);height:var(--s);border-radius:50%;display:inline-grid;place-items:center;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,var(--c1,#3b7cf0),var(--c2,#0b2a6b));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.avt b{font:700 calc(var(--s)*.46)/1 var(--f-display);text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.avt.g2 b{font-size:calc(var(--s)*.36)}.avt.g3 b{font-size:calc(var(--s)*.28)}
+.avt img{width:100%;height:100%;object-fit:cover;display:block}
+.avt.xs{--s:26px}.avt.sm{--s:34px}.avt.md{--s:44px}.avt.lg{--s:56px}.avt.xl{--s:72px}.avt.xxl{--s:132px}
+.avt.fr-ring{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--accent)}
+.avt.fr-gold{box-shadow:0 0 0 3px var(--paper),0 0 0 6px #f5c542,0 4px 14px rgba(224,164,0,.35)}
+.avt.fr-neon{box-shadow:0 0 0 2px #fff,0 0 12px 3px #60f0ff,0 0 24px 6px rgba(192,71,159,.55)}
+.avt.xs.fr-ring,.avt.xs.fr-gold,.avt.xs.fr-neon{box-shadow:0 0 0 2px #f5c542}
+.rk-row .avt,.pod .avt{justify-self:center}
+.pod .avt{margin:2px 0}
+.mecard .avt{box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.pf-hero{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;border-radius:20px;padding:26px;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gi);position:relative;overflow:hidden}
+.pf-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% -10%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
+.pf-av{position:relative;z-index:1;display:grid;place-items:center}
+.pf-av .avt{box-shadow:0 0 0 4px rgba(255,255,255,.35),0 14px 30px rgba(0,0,0,.25)}
+.pf-av .avt.fr-gold{box-shadow:0 0 0 4px rgba(255,255,255,.4),0 0 0 9px #f5c542,0 14px 30px rgba(0,0,0,.25)}
+.pf-av .avt.fr-ring{box-shadow:0 0 0 4px rgba(255,255,255,.4),0 0 0 9px #60a5fa,0 14px 30px rgba(0,0,0,.25)}
+.pf-av .avt.fr-neon{box-shadow:0 0 0 3px #fff,0 0 22px 6px #60f0ff,0 0 40px 12px rgba(192,71,159,.55)}
+.pf-main{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pf-main h2{margin:0;font-size:clamp(26px,5vw,38px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.pf-status{font-size:14px;opacity:.9;overflow-wrap:anywhere}
+.pf-actions{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+.pf-btn{background:rgba(255,255,255,.16);color:var(--gi);border:1px solid rgba(255,255,255,.25);font-weight:600}
+.pf-actions .pf-btn.ghost{background:transparent;color:var(--gi);border-color:rgba(255,255,255,.35)}
+.pf-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.pf-edit{display:flex;flex-direction:column;gap:18px}
+.pf-edit-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pf-edit-head h3{margin:0}
+.pf-row{display:flex;flex-direction:column;gap:8px}
+.pf-lab{font:700 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pf-glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.pf-glyphs button{height:46px;padding:0;font:700 22px var(--f-display);border-radius:12px}
+.pf-glyphs button.on,.pf-colors button.on{outline:3px solid var(--accent);outline-offset:2px}
+.pf-custom{max-width:340px}.pf-custom input{font:700 18px var(--f-display)}
+.pf-colors{display:flex;gap:8px;flex-wrap:wrap}
+.pf-colors button{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--paper);background:linear-gradient(135deg,var(--c1),var(--c2))}
+.pf-pick{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.pf-pick label{display:flex;align-items:center;gap:8px}
+.pf-pick input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px;cursor:pointer}
+.pf-photo{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.pf-crop{position:relative;width:280px;max-width:100%;aspect-ratio:1}
+.pf-crop canvas{width:100%;height:100%;border-radius:50%;margin:0;background:var(--bg);border:2px dashed var(--line);touch-action:none;cursor:grab}
+.pf-crop-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;pointer-events:none}
+.pf-photo-ctl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pf-photo-ctl .field{width:100%;max-width:320px}
+.pf-file{display:inline-flex;align-items:center;gap:8px;background:var(--accent-2);color:var(--accent);font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer}
+.pf-file input{position:absolute;width:1px;height:1px;opacity:0}
+.pf-file:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.pf-need{background:var(--bg);border-radius:12px;padding:14px 16px}.pf-need p{margin:0 0 10px}
+.pf-save{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.adm-who{display:flex;align-items:center;gap:8px}
+@media (max-width:700px){.pf-hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px}.pf-main{align-items:center}.pf-main .xpbar{width:100%}
+  .pf-actions{flex-direction:row;flex-wrap:wrap;justify-content:center}.pf-stats{grid-template-columns:1fr 1fr}.pf-photo{grid-template-columns:1fr;justify-items:center}.avt.xxl{--s:116px}}
+@media (max-width:700px){.pf-stats>div:last-child{grid-column:1/-1}nav.tabsnav button{font-size:10px;letter-spacing:-.01em}nav.tabsnav .ni{font-size:19px}}
 /* ---------- conta e login ---------- */
 header .hbtn.acct{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px}
 header .hbtn.acct .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font:700 13px var(--f-display)}
@@ -732,7 +789,7 @@ button.danger,.ghost.danger{color:var(--warn)}button.danger:hover{border-color:v
 button.danger-bg{background:var(--warn);border-color:var(--warn);color:#fff}
 .ask-dlg{width:min(420px,calc(100vw - 32px))}
 .ask-form h3{margin:0 0 6px}.ask-form p{margin:0 0 12px;color:var(--muted)}.ask-form .field{max-width:none;margin-bottom:12px}.ask-form .field input{width:100%}
-@media (max-width:1060px){header .hbtn.acct .lbl{display:none}header .hbtn.acct{padding:5px}}
+@media (max-width:1180px){header .hbtn.acct .lbl{display:none}header .hbtn.acct{padding:5px}}
 /* ---------- painel de administração ---------- */
 .adm-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
 .adm-hero h2{margin:4px 0;font-size:clamp(24px,4.5vw,32px)}.adm-hero p{margin:0;color:var(--muted);max-width:62ch}
@@ -784,6 +841,7 @@ body.has-pad .ans input{caret-color:var(--accent)}
     <button id="navDuelo" onclick="duelo()"><i class="ni" aria-hidden="true">⇄</i><span>Duelo</span></button>
     <button id="navRanking" onclick="ranking()"><i class="ni" aria-hidden="true">♛</i><span>Ranking</span></button>
     <button id="navCur" onclick="curiosidades()"><i class="ni" aria-hidden="true">π</i><span>Curiosidades</span></button>
+    <button id="navPerfil" onclick="perfil()"><i class="ni" aria-hidden="true">☺</i><span>Perfil</span></button>
   </nav>
   <div class="sp"></div>
   <div class="stat" id="hstat"></div>
@@ -810,7 +868,7 @@ body.has-pad .ans input{caret-color:var(--accent)}
     <dt><kbd>Enter</kbd></dt><dd>Responder e continuar</dd>
     <dt><kbd>P</kbd> ou <kbd>Esc</kbd></dt><dd>Pausar e continuar a rodada</dd>
     <dt><kbd>R</kbd></dt><dd>Reiniciar a rodada (com o campo de resposta vazio)</dd>
-    <dt><kbd>1</kbd> a <kbd>5</kbd></dt><dd>Ir para Etapas, Treino, Duelo, Ranking e Curiosidades (fora de uma rodada)</dd>
+    <dt><kbd>1</kbd> a <kbd>6</kbd></dt><dd>Ir para Etapas, Treino, Duelo, Ranking, Curiosidades e Perfil (fora de uma rodada)</dd>
     <dt><kbd>T</kbd></dt><dd>Trocar o tema (do sistema, claro, escuro)</dd>
     <dt><kbd>?</kbd></dt><dd>Mostrar estes atalhos</dd>
   </dl>
@@ -1219,7 +1277,7 @@ const app=document.getElementById('app');
 const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
 function hstat(){const t=Object.values(DB.stars).reduce((a,b)=>a+b,0);document.getElementById('hstat').textContent=`★ ${t} / ${STAGES.length*3}`}
 function applyTheme(){if(DB.opt.theme)document.documentElement.dataset.theme=DB.opt.theme;else delete document.documentElement.dataset.theme}
-function setNav(w){document.body.classList.remove('in-game');unmountPad();[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking'],['navCur','curiosidades']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
+function setNav(w){document.body.classList.remove('in-game');unmountPad();[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking'],['navCur','curiosidades'],['navPerfil','perfil']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
 
 /* ======================= bipes ======================= */
 let actx;
@@ -1371,6 +1429,7 @@ function route(){
     else if(h==='ranking'||h==='ranking-semana')ranking(h==='ranking'?'all':'week');
     else if(h==='curiosidades')curiosidades();
     else if(h==='admin')adminPanel();
+    else if(h==='perfil')perfil();
     else if((m=/^curiosidade-([a-z0-9]+)$/.exec(h))&&CUR.some(c=>c.id===m[1]))curiosidades(m[1]);
     else{home();history.replaceState(null,'','#etapas')}
   }finally{ROUTING=false}
@@ -1403,7 +1462,7 @@ document.addEventListener('keydown',e=>{
   if(document.getElementById('qbox'))return; // dentro de uma rodada valem os atalhos do jogo
   if(e.key==='?'){e.preventDefault();openKeys();return}
   if(e.key==='t'||e.key==='T'){e.preventDefault();cycleTheme();return}
-  if(/^[1-5]$/.test(e.key)){e.preventDefault();[home,treino,duelo,()=>ranking(),()=>curiosidades()][+e.key-1]()}
+  if(/^[1-6]$/.test(e.key)){e.preventDefault();[home,treino,duelo,()=>ranking(),()=>curiosidades(),perfil][+e.key-1]()}
 });
 
 /* ---------- dias seguidos de treino ---------- */
@@ -2122,7 +2181,7 @@ async function ranking(scope){
     if(!document.getElementById('rkList'))return;
     renderMe();renderTiers();
     const col=wk?'xp_week':'xp';
-    const query=()=>{let q=sb.from('players').select('id,name,xp,xp_week,week_start,wins,losses,draws').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(RK.limit);
+    const query=()=>{let q=sb.from('players').select('id,name,xp,xp_week,week_start,wins,losses,draws,avatar').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(RK.limit);
       return wk?q.eq('week_start',weekStart()).gt('xp_week',0):q};
     const {data,error}=await sbTry(query);if(error)throw error;
     RK.rows=data;RK.at=new Date();RK.myPos=null;
@@ -2145,7 +2204,7 @@ function renderMe(){
   const p=ME?{name:ME.name,w:ME.wins,l:ME.losses,d:ME.draws,week:ME.week_start===weekStart()?ME.xp_week:0}:{name:myName(),w:DB.xp.w,l:DB.xp.l,d:DB.xp.d,week:null};
   const pos=RK.myPos?`#${RK.myPos}`:'—';
   el.innerHTML=`<div class="mecard ${t.cls}">
-    ${emblem(t,true)}
+    ${avatarHTML(myAvatar(),p.name,t,'xl')}
     <div class="me-main"><span class="me-tier">${t.name}</span><b class="me-name">${esc(p.name)}</b>
       <div class="xpbar light" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso até o nível ${L+1}"><i style="width:${pct}%"></i></div>
       <span class="me-sub">Nível ${L} · ${N(xp)} XP · faltam ${N(hi-xp)} para o nível ${L+1}${nt?` · ${N(xpFor(nt.min)-xp)} para ${nt.short}`:''}</span></div>
@@ -2159,7 +2218,7 @@ function renderMe(){
 }
 function rowHTML(r,pos){
   const wk=RK.scope==='week',L=levelOf(r.xp),t=tierOf(L),mine=ME&&r.id===ME.id;
-  return`<li class="rk-row${mine?' me':''}"><span class="pos p${pos}">${pos}</span>${emblem(t)}
+  return`<li class="rk-row${mine?' me':''}"><span class="pos p${pos}">${pos}</span>${avatarHTML(r.avatar,r.name,t,'sm')}
     <span class="rk-who"><b>${esc(r.name)}${mine?' <span class="you">você</span>':''}</b><small>${t.name} · Nv ${L}</small></span>
     <span class="rk-xp"><b>${N(wk?r.xp_week:r.xp)}</b><small>${r.wins}V · ${r.losses}D · ${r.draws}E</small></span></li>`}
 function renderBoard(){
@@ -2171,7 +2230,7 @@ function renderBoard(){
   info.textContent=RK.at?`${term?`${shown.length} de ${RK.rows.length}`:`${RK.rows.length} jogador${RK.rows.length===1?'':'es'}`} · atualizado às ${RK.at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'';
   if(!term&&ranked.length){const top=ranked.slice(0,3),order=[top[1],top[0],top[2]];
     pod.innerHTML=`<div class="podium">${order.map(x=>{if(!x)return'<div class="pod empty"></div>';const L=levelOf(x.r.xp),t=tierOf(L),mine=ME&&x.r.id===ME.id;
-      return`<div class="pod p${x.pos}${mine?' me':''}"><span class="medal">${x.pos}º</span>${emblem(t,true)}<b class="pod-name">${esc(x.r.name)}</b><small>${t.short} · Nv ${L}</small><span class="pod-xp">${N(wk?x.r.xp_week:x.r.xp)} XP</span><i class="step"></i></div>`}).join('')}</div>`}
+      return`<div class="pod p${x.pos}${mine?' me':''}"><span class="medal">${x.pos}º</span>${avatarHTML(x.r.avatar,x.r.name,t,'lg')}<b class="pod-name">${esc(x.r.name)}</b><small>${t.short} · Nv ${L}</small><span class="pod-xp">${N(wk?x.r.xp_week:x.r.xp)} XP</span><i class="step"></i></div>`}).join('')}</div>`}
   else pod.innerHTML='';
   const rest=term?shown:shown.slice(3);
   list.innerHTML=rest.length?rest.map(x=>rowHTML(x.r,x.pos)).join('')
@@ -2742,7 +2801,7 @@ let syncTimer=null;
 function queueSync(){if(!isEmailUser(AUTH_USER))return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncProgress().then(()=>acctUI()).catch(()=>{}),1200)}
 /* ---------- botão e janela da conta ---------- */
 function acctUI(){const b=document.getElementById('acctBtn');if(!b)return;
-  if(isEmailUser(AUTH_USER)){const nm=(ME&&ME.name)||AUTH_USER.email;b.innerHTML=`<span class="av">${esc(nm.trim()[0]||'?').toUpperCase()}</span><span class="lbl">${esc(ME?ME.name:'Conta')}</span>`;b.classList.add('in');b.setAttribute('aria-label','Sua conta: '+(ME?ME.name:AUTH_USER.email))}
+  if(isEmailUser(AUTH_USER)){const nm=(ME&&ME.name)||AUTH_USER.email;b.innerHTML=`${myAvatar()?avatarHTML(myAvatar(),nm,null,'xs'):`<span class="av">${esc(nm.trim()[0]||'?').toUpperCase()}</span>`}<span class="lbl">${esc(ME?ME.name:'Conta')}</span>`;b.classList.add('in');b.setAttribute('aria-label','Sua conta: '+(ME?ME.name:AUTH_USER.email))}
   else{b.innerHTML='<span class="av" aria-hidden="true">◉</span><span class="lbl">Entrar</span>';b.classList.remove('in');b.setAttribute('aria-label','Entrar ou criar conta')}}
 let ACCT_TAB='login';
 async function openAccount(tab){
@@ -2812,7 +2871,7 @@ async function bootAccount(){ // só carrega o Supabase na abertura se este nave
   let has=false;try{has=!!localStorage.getItem('calcrap-auth')}catch(e){}
   if(!rankingOn()||!has){acctUI();return}
   try{await currentUser();if(!AUTH_USER){acctUI();return}await loadMe().catch(()=>{});
-    if(isEmailUser(AUTH_USER)){await checkAdmin();const before=JSON.stringify(DB.stars);await syncProgress().catch(()=>{});if(JSON.stringify(DB.stars)!==before&&!document.getElementById('qbox'))route()}}
+    if(isEmailUser(AUTH_USER)){await checkAdmin();if(ME&&ME.avatar){DB.avatar=ME.avatar;save()}const before=JSON.stringify(DB.stars);await syncProgress().catch(()=>{});if(JSON.stringify(DB.stars)!==before&&!document.getElementById('qbox'))route()}}
   catch(e){}
   acctUI()}
 
@@ -2836,7 +2895,7 @@ async function adminPanel(){
         <button onclick="admCleanup()">🧹 Limpar contas anônimas sem nome</button>
         <p class="muted small">Para tornar outra pessoa administradora, use o SQL Editor do Supabase (comando no fim de <code>supabase/contas-e-admin.sql</code>).</p></section></div>
     <section class="panel"><div class="adm-bar"><h3>Contas</h3>
-        <div class="chips" role="tablist">${[['all','Todas'],['email','Com e-mail'],['anon','Anônimas'],['ranking','No ranking']].map(([k,n])=>`<button role="tab" aria-selected="${ADM.filter===k}" class="${ADM.filter===k?'on':''}" onclick="ADM.filter='${k}';ADM.limit=50;admLoadUsers()">${n}</button>`).join('')}</div>
+        <div class="chips" role="tablist">${[['all','Todas'],['email','Com e-mail'],['anon','Anônimas'],['ranking','No ranking'],['foto','Com foto']].map(([k,n])=>`<button role="tab" aria-selected="${ADM.filter===k}" class="${ADM.filter===k?'on':''}" onclick="ADM.filter='${k}';ADM.limit=50;admLoadUsers()">${n}</button>`).join('')}</div>
         <input id="admQ" type="search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar conta" value="${esc(ADM.q)}"></div>
       <div class="adm-table" id="admUsers"><p class="muted">Carregando…</p></div><div class="row" id="admMore"></div></section>`;
   markRoute('admin');window.scrollTo(0,0);
@@ -2860,10 +2919,10 @@ async function admLoadUsers(){
   try{const {data,error}=await sbTry(()=>SB.rpc('admin_users',{p_search:ADM.q,p_filter:ADM.filter,p_limit:ADM.limit,p_offset:0}));if(error)throw error;
     ADM.rows=data||[];const fmt=x=>x?new Date(x).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—';
     box.innerHTML=ADM.rows.length?`<table><thead><tr><th>Jogador</th><th>Conta</th><th class="num">XP</th><th class="num">V · D · E</th><th>Criada</th><th>Último acesso</th><th>Ações</th></tr></thead><tbody>
-      ${ADM.rows.map((u,i)=>`<tr><td><b>${u.nome?esc(u.nome):'<span class="muted">sem nome</span>'}</b>${u.admin?' <span class="you">admin</span>':''}</td>
+      ${ADM.rows.map((u,i)=>`<tr><td class="adm-who">${avatarHTML(u.avatar,u.nome||u.email,null,'sm')}<b>${u.nome?esc(u.nome):'<span class="muted">sem nome</span>'}</b>${u.admin?' <span class="you">admin</span>':''}</td>
         <td>${u.anonimo?'<span class="pill">anônima</span>':esc(u.email||'')}</td><td class="num">${N(u.xp)}</td><td class="num">${u.vitorias} · ${u.derrotas} · ${u.empates}</td>
         <td>${fmt(u.criado)}</td><td>${fmt(u.ultimo_login||u.ultima_partida)}</td>
-        <td class="acts">${u.nome?`<button class="sm" onclick="admAct(${i},'nome')">Renomear</button><button class="sm" onclick="admAct(${i},'xp')">XP</button><button class="sm" onclick="admAct(${i},'tirar')">Tirar do ranking</button>`:''}${!u.anonimo?`<button class="sm" onclick="admAct(${i},'senha')">Nova senha</button>`:''}${u.admin?'':`<button class="sm danger" onclick="admAct(${i},'apagar')">Apagar</button>`}</td></tr>`).join('')}</tbody></table>`
+        <td class="acts">${u.avatar&&u.avatar.k==='photo'?`<button class="sm danger" onclick="admAct(${i},'foto')">Tirar foto</button>`:''}${u.nome?`<button class="sm" onclick="admAct(${i},'nome')">Renomear</button><button class="sm" onclick="admAct(${i},'xp')">XP</button><button class="sm" onclick="admAct(${i},'tirar')">Tirar do ranking</button>`:''}${!u.anonimo?`<button class="sm" onclick="admAct(${i},'senha')">Nova senha</button>`:''}${u.admin?'':`<button class="sm danger" onclick="admAct(${i},'apagar')">Apagar</button>`}</td></tr>`).join('')}</tbody></table>`
       :'<p class="muted">Nenhuma conta encontrada.</p>';
     document.getElementById('admMore').innerHTML=ADM.rows.length===ADM.limit&&ADM.limit<200?'<button onclick="ADM.limit+=50;admLoadUsers()">Mostrar mais 50</button>':'';
   }catch(e){box.innerHTML=`<p>${esc(errMsg(e))}</p>`}
@@ -2874,6 +2933,8 @@ async function admAct(i,act){
   if(act==='xp'){const v=await ask({title:'Alterar XP',text:`XP de <b>${esc(who)}</b> (hoje ${N(u.xp)}). Use 0 para zerar.`,ok:'Salvar',input:{label:'XP',type:'number',value:u.xp,attrs:'min="0" step="1"'}});if(v==null)return;call=['admin_set_xp',{p_id:u.id,p_xp:Math.max(0,parseInt(v,10)||0)}];done='XP alterado.'}
   if(act==='tirar'){if(!await ask({title:'Tirar do ranking',text:`<b>${esc(who)}</b> sai do ranking e perde XP, vitórias e nome. A conta continua existindo.`,ok:'Tirar do ranking',danger:true}))return;call=['admin_remove_player',{p_id:u.id}];done='Jogador retirado do ranking.'}
   if(act==='senha'){const v=await ask({title:'Definir senha nova',text:`Senha nova para <b>${esc(u.email)}</b>. Combine com a pessoa por fora do site.`,ok:'Definir senha',input:{label:'Senha nova (mínimo 6)',value:'',attrs:'minlength="6" autocomplete="new-password"'}});if(v==null)return;call=['admin_set_password',{p_id:u.id,p_pass:v}];done='Senha alterada.'}
+  if(act==='foto'){if(!await ask({title:'Tirar foto',text:`Remove a foto de <b>${esc(who)}</b> do ranking e apaga o arquivo. A pessoa pode montar um avatar ou enviar outra foto.`,ok:'Tirar foto',danger:true}))return;
+    try{await SB.storage.from('avatars').remove([u.id+'.webp',u.id+'.jpg'])}catch(e){}call=['admin_clear_avatar',{p_id:u.id}];done='Foto removida.'}
   if(act==='apagar'){if(!await ask({title:'Apagar conta',text:`Apagar de vez a conta de <b>${esc(who)}</b>${u.email?` (${esc(u.email)})`:''}, com nome, XP e progresso salvo. <b>Não dá para desfazer.</b>`,ok:'Apagar de vez',danger:true}))return;call=['admin_delete_user',{p_id:u.id}];done='Conta apagada.'}
   try{const {error}=await sbTry(()=>SB.rpc(call[0],call[1]));if(error)throw error;toast(done,'good');
     const {data}=await SB.rpc('admin_stats');if(data)admRenderStats(data);admLoadUsers()}
@@ -2883,6 +2944,108 @@ async function admCleanup(){
   if(!await ask({title:'Limpar contas anônimas',text:'Apaga contas anônimas com mais de 7 dias que nunca escolheram um nome. Quem está no ranking não é afetado.',ok:'Limpar'}))return;
   try{const {data,error}=await sbTry(()=>SB.rpc('admin_cleanup_anon',{p_days:7}));if(error)throw error;toast(`${N(data||0)} conta${data===1?'':'s'} removida${data===1?'':'s'}.`,'good');adminPanel()}
   catch(e){toast('Não deu certo: '+esc(errMsg(e)))}
+}
+
+/* ======================= aba Perfil: imagem personalizada ======================= */
+/* Avatar montado (símbolo ou emoji + degradê + moldura) para todos, ou foto para contas com e-mail.
+   Fica em players.avatar (aparece no ranking) e em DB.avatar (neste aparelho). */
+const safeHex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#1d4ed8';
+const myAvatar=()=>(ME&&ME.avatar)||DB.avatar||null;
+function avatarHTML(av,name,t,size='md'){
+  const fr=av&&av.fr&&av.fr!=='none'?' fr-'+av.fr:'';
+  if(av&&av.k==='photo'&&/^https:\/\/[a-z0-9.-]+\/storage\/v1\/object\/public\/avatars\//.test(av.url||''))
+    return`<span class="avt ${size}${fr}" aria-hidden="true"><img src="${esc(av.url)}" alt="" loading="lazy" decoding="async"></span>`;
+  if(av&&av.k==='b'&&av.g){const n=[...av.g].length;return`<span class="avt ${size}${fr} g${Math.min(n,3)}" style="--c1:${safeHex(av.c1)};--c2:${safeHex(av.c2)}" aria-hidden="true"><b>${esc(av.g)}</b></span>`}
+  if(t)return emblem(t,size==='lg'||size==='xl');
+  return`<span class="avt ${size}" aria-hidden="true"><b>${esc(((name||'?').trim()[0]||'?').toUpperCase())}</b></span>`}
+const AV_GLYPHS=['∑','π','√','∞','φ','÷','×','Δ','λ','θ','∫','★','⚡','🦉','🦊','🐼','🐉','🚀','🧠','🎯','🔥','🌟','🐱','👾'];
+const AV_COLORS=[['#3b7cf0','#0b2a6b'],['#f5b84a','#d9761f'],['#34c08f','#0e7c66'],['#c0479f','#5c1957'],['#7a5cf0','#3a2596'],['#f08a3b','#b02a58'],['#25a1a1','#0d5656'],['#1b2c63','#05070f'],['#ef4444','#7f1d1d'],['#9ca3af','#374151']];
+const AV_FRAMES=[['none','Sem moldura'],['ring','Anel azul'],['gold','Dourada'],['neon','Neon']];
+let AVD=null,PFTAB='avatar',PH=null;
+function defaultAvatar(){const n=((ME&&ME.name)||DB.opt.nick||'').trim();return{k:'b',g:n?n[0].toUpperCase():'∑',c1:'#3b7cf0',c2:'#0b2a6b',fr:'none'}}
+async function perfil(){
+  duelCleanup();clearInterval(timerId);setNav('perfil');
+  const cur=myAvatar();AVD=cur&&(cur.k==='b'||cur.k==='photo')?JSON.parse(JSON.stringify(cur)):defaultAvatar();PH=null;
+  renderPerfil();markRoute('perfil');window.scrollTo(0,0);
+  if(rankingOn()&&!ME){let has=false;try{has=!!localStorage.getItem('calcrap-auth')}catch(e){}
+    if(has)try{await currentUser();await loadMe();if(ME&&ME.avatar&&!PH){DB.avatar=ME.avatar;save();AVD=JSON.parse(JSON.stringify(ME.avatar))}if(document.getElementById('pfPrev'))renderPerfil()}catch(e){}}
+}
+function renderPerfil(){
+  const xp=myXp(),L=levelOf(xp),t=tierOf(L),lo=xpFor(L),hi=xpFor(L+1),pct=Math.round((xp-lo)/(hi-lo)*100),name=(ME&&ME.name)||(DB.opt.nick||'').trim()||'Calculista';
+  const done=STAGES.filter(s=>DB.stars[s.id]).length,stars=Object.values(DB.stars).reduce((a,b)=>a+b,0),seen=Object.keys(DB.cur.seen||{}).length;
+  const emailAcc=isEmailUser(AUTH_USER),status=emailAcc?`Conta: ${esc(AUTH_USER.email)}`:ME?'Jogador no ranking, sem conta com e-mail':'Sem conta: o progresso fica só neste aparelho';
+  app.innerHTML=`<section class="pf-hero ${t.cls}">
+      <div class="pf-av" id="pfPrev">${avatarHTML(AVD,name,null,'xxl')}</div>
+      <div class="pf-main"><span class="me-tier">${t.name}</span><h2>${esc(name)}</h2><span class="pf-status">${status}</span>
+        <div class="xpbar light" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso até o nível ${L+1}"><i style="width:${pct}%"></i></div>
+        <span class="me-sub">Nível ${L} · ${N(xp)} XP · faltam ${N(hi-xp)} para o nível ${L+1}</span></div>
+      <div class="pf-actions">${emailAcc?'<button class="pf-btn" onclick="openAccount()">Minha conta</button>':'<button class="pf-btn" onclick="openAccount(\'signup\')">Criar conta</button><button class="pf-btn ghost" onclick="openAccount(\'login\')">Entrar</button>'}${ISADMIN?'<button class="pf-btn" onclick="adminPanel()">⚙ Admin</button>':''}</div>
+    </section>
+    <div class="pf-stats">${[[`${done}/${STAGES.length}`,'etapas concluídas'],[`★ ${stars}`,`de ${STAGES.length*3} estrelas`],[dayStreak(),'dias seguidos'],[`${ME?ME.wins:DB.xp.w}`,'vitórias no duelo'],[`${seen}/${CUR.length}`,'curiosidades descobertas']].map(([b,s])=>`<div class="adm-tile"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+    <section class="panel pf-edit">
+      <div class="pf-edit-head"><h3>Personalizar imagem</h3>
+        <div class="seg" role="tablist"><button role="tab" aria-selected="${PFTAB==='avatar'}" class="${PFTAB==='avatar'?'on':''}" onclick="PFTAB='avatar';renderPerfil()">Avatar</button><button role="tab" aria-selected="${PFTAB==='foto'}" class="${PFTAB==='foto'?'on':''}" onclick="PFTAB='foto';renderPerfil()">Foto</button></div></div>
+      ${PFTAB==='avatar'?`
+        <div class="pf-row"><span class="pf-lab">Símbolo</span><div class="pf-glyphs">${AV_GLYPHS.map(g=>`<button class="${AVD.k==='b'&&AVD.g===g?'on':''}" onclick="avSet({k:'b',g:'${g}'})" aria-label="Usar ${g}">${g}</button>`).join('')}</div>
+          <label class="field pf-custom" for="avTxt">Ou escreva até 3 caracteres (ex.: suas iniciais) <input id="avTxt" maxlength="3" value="${AVD.k==='b'&&!AV_GLYPHS.includes(AVD.g)?esc(AVD.g):''}" placeholder="AB" oninput="if(this.value.trim())avSet({k:'b',g:this.value.trim()})"></label></div>
+        <div class="pf-row"><span class="pf-lab">Cores</span><div class="pf-colors">${AV_COLORS.map(([a,b])=>`<button class="${AVD.c1===a&&AVD.c2===b?'on':''}" style="--c1:${a};--c2:${b}" onclick="avSet({k:'b',c1:'${a}',c2:'${b}'})" aria-label="Degradê ${a} para ${b}"></button>`).join('')}</div>
+          <div class="pf-pick"><label for="avC1">Cor 1 <input type="color" id="avC1" value="${safeHex(AVD.c1)}" oninput="avSet({k:'b',c1:this.value})"></label><label for="avC2">Cor 2 <input type="color" id="avC2" value="${safeHex(AVD.c2)}" oninput="avSet({k:'b',c2:this.value})"></label></div></div>`
+      :emailAcc?`
+        <div class="pf-photo"><div class="pf-crop"><canvas id="phCv" width="280" height="280" aria-label="Pré-visualização da foto. Arraste para posicionar."></canvas>${PH?'':'<span class="pf-crop-empty">Nenhuma foto escolhida</span>'}</div>
+          <div class="pf-photo-ctl"><label class="pf-file"><input type="file" id="phFile" accept="image/*" onchange="pickPhoto(this.files[0])">📷 Escolher foto</label>
+            <label class="field" for="phZoom">Zoom <input type="range" id="phZoom" min="1" max="3" step="0.01" value="${PH?PH.zoom:1}" ${PH?'':'disabled'} oninput="if(PH){PH.zoom=+this.value;drawCrop()}"></label>
+            <p class="muted small">Arraste a foto para posicionar o rosto no círculo. Ela é reduzida para 256 × 256 antes de enviar.</p>
+            <button class="primary" id="phSave" ${PH?'':'disabled'} onclick="savePhoto()">Usar esta foto</button>
+            <p class="muted small">A foto aparece para todos no ranking. Fotos impróprias são removidas pelo administrador.</p></div></div>`
+      :`<div class="pf-need"><p>Fotos são só para contas com e-mail, para manter o ranking seguro. Crie sua conta (você mantém o seu progresso) ou monte um avatar na aba ao lado.</p><div class="row left"><button class="primary" onclick="openAccount('signup')">Criar conta</button><button onclick="openAccount('login')">Entrar</button></div></div>`}
+      <div class="pf-row"><span class="pf-lab">Moldura</span><div class="chips">${AV_FRAMES.map(([k,n])=>`<button class="${(AVD.fr||'none')===k?'on':''}" onclick="avSet({fr:'${k}'})">${n}</button>`).join('')}</div></div>
+      <div class="pf-save"><button class="primary big" onclick="saveAvatar(this)">Salvar imagem</button><button class="ghost" onclick="AVD=defaultAvatar();PH=null;renderPerfil()">Voltar ao padrão</button>
+        <span class="muted small">${ME?'Ao salvar, a imagem aparece no ranking para todos.':rankingOn()?'Por enquanto salva neste aparelho. Entre no ranking para que todos vejam.':'Salva neste aparelho.'}</span></div>
+    </section>`;
+  if(PFTAB==='foto'&&PH)setTimeout(drawCrop);
+  if(PFTAB==='foto')bindCropDrag();
+}
+function avSet(p){
+  if(p.k==='b'&&AVD.k!=='b')AVD=Object.assign(defaultAvatar(),{fr:AVD.fr||'none'});
+  Object.assign(AVD,p);if(p.k==='b'){delete AVD.url}
+  const prev=document.getElementById('pfPrev');if(prev)prev.innerHTML=avatarHTML(AVD,(ME&&ME.name)||DB.opt.nick,null,'xxl');
+  document.querySelectorAll('.pf-glyphs button').forEach(b=>b.classList.toggle('on',AVD.k==='b'&&b.textContent===AVD.g));
+  document.querySelectorAll('.pf-colors button').forEach(b=>b.classList.toggle('on',b.style.getPropertyValue('--c1')===AVD.c1&&b.style.getPropertyValue('--c2')===AVD.c2));
+  document.querySelectorAll('.pf-edit .chips button').forEach((b,i)=>b.classList.toggle('on',AV_FRAMES[i][0]===(AVD.fr||'none')));
+  const c1=document.getElementById('avC1'),c2=document.getElementById('avC2');if(c1&&p.c1&&c1!==document.activeElement)c1.value=safeHex(AVD.c1);if(c2&&p.c2&&c2!==document.activeElement)c2.value=safeHex(AVD.c2);
+  sfx('key');
+}
+async function saveAvatar(btn){
+  if(btn){btn.disabled=true;btn.textContent='Salvando…'}
+  DB.avatar=JSON.parse(JSON.stringify(AVD));save();let msg='Imagem salva neste aparelho.',kind='good';
+  if(rankingOn()&&ME){try{const {data,error}=await sbTry(()=>SB.rpc('set_avatar',{p:AVD}));if(error)throw error;ME=data;msg='Imagem salva! Ela já aparece no ranking.'}
+    catch(e){msg='Salvei neste aparelho, mas não no ranking: '+errMsg(e);kind=''}}
+  toast(esc(msg),kind);acctUI();if(document.getElementById('pfPrev'))renderPerfil();
+}
+/* ---------- foto: recorte quadrado, zoom e arrastar ---------- */
+function pickPhoto(file){
+  if(!file)return;if(!/^image\//.test(file.type))return toast('Escolha um arquivo de imagem.');if(file.size>15e6)return toast('Essa imagem é grande demais (máximo de 15 MB).');
+  const img=new Image();img.onload=()=>{PH={img,zoom:1,ox:0,oy:0};renderPerfil()};img.onerror=()=>toast('Não consegui abrir essa imagem.');img.src=URL.createObjectURL(file)}
+function cropBox(S){const {img,zoom}=PH,base=Math.max(S/img.width,S/img.height)*zoom,w=img.width*base,h=img.height*base;
+  PH.ox=Math.min((w-S)/2,Math.max(-(w-S)/2,PH.ox));PH.oy=Math.min((h-S)/2,Math.max(-(h-S)/2,PH.oy));
+  return{x:(S-w)/2+PH.ox,y:(S-h)/2+PH.oy,w,h}}
+function drawCrop(){const cv=document.getElementById('phCv');if(!cv||!PH)return;const c=cv.getContext('2d'),S=cv.width,b=cropBox(S);c.clearRect(0,0,S,S);c.drawImage(PH.img,b.x,b.y,b.w,b.h)}
+function bindCropDrag(){const cv=document.getElementById('phCv');if(!cv)return;let drag=null;
+  cv.addEventListener('pointerdown',e=>{if(!PH)return;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag||!PH)return;const k=cv.width/cv.clientWidth;PH.ox+=(e.clientX-drag.x)*k;PH.oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};drawCrop()});
+  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>drag=null));
+  cv.addEventListener('wheel',e=>{if(!PH)return;e.preventDefault();PH.zoom=Math.min(3,Math.max(1,PH.zoom-e.deltaY*.0015));const z=document.getElementById('phZoom');if(z)z.value=PH.zoom;drawCrop()},{passive:false})}
+function exportPhoto(){return new Promise(res=>{const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;const c=cv.getContext('2d'),b=cropBox(280),k=S/280;
+  c.drawImage(PH.img,b.x*k,b.y*k,b.w*k,b.h*k);
+  cv.toBlob(bl=>{if(bl&&bl.type==='image/webp'&&bl.size<250000)return res(bl);cv.toBlob(j=>res(j),'image/jpeg',.85)},'image/webp',.85)})}
+async function savePhoto(){
+  const btn=document.getElementById('phSave');btn.disabled=true;btn.textContent='Enviando…';
+  try{const u=await currentUser();if(!isEmailUser(u))throw new Error('Fotos são só para contas com e-mail.');if(!ME)throw new Error('Escolha um nome no ranking primeiro (aba Ranking).');
+    const blob=await exportPhoto(),ext=blob.type==='image/webp'?'webp':'jpg',path=`${u.id}.${ext}`;
+    const {error}=await SB.storage.from('avatars').upload(path,blob,{upsert:true,contentType:blob.type,cacheControl:'3600'});if(error)throw error;
+    const url=SB.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+    AVD={k:'photo',url,fr:AVD.fr||'none'};PH=null;await saveAvatar();
+  }catch(e){toast('Não consegui enviar a foto: '+esc(errMsg(e)));btn.disabled=false;btn.textContent='Usar esta foto'}
 }
 
 /* ======================= ajustes ======================= */
