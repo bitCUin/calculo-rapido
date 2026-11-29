@@ -340,6 +340,17 @@ dialog h3{margin-top:0}
 .cur-card.seen .cur-go{color:var(--ok)}
 .cur-tags{display:flex;gap:5px;flex-wrap:wrap}
 .cur-tags em{font:700 11px var(--f-mono);font-style:normal;border-radius:99px;padding:2px 8px;color:#fff}
+.c-geometria{--c1:#2fa36b;--c2:#0d5a37}
+.c-algebra{--c1:#c0479f;--c2:#561650}
+.tg-geometria{background:#1f8a57}.tg-algebra{background:#a33586}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.two .field,.three .field{max-width:100%}
+.poly-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.poly-wrap canvas{width:320px}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rus.alg td:last-child{color:var(--accent);font-weight:700}
+@media (max-width:600px){.two,.three{grid-template-columns:1fr}}
 .tg-tahan{background:#b45f22}.tg-enigma{background:#5b44d6}.tg-truque{background:#178080}.tg-historia{background:#2a5fd0}
 .cur-credit{margin-top:18px}
 .cur-detail{display:flex;flex-direction:column;gap:16px;max-width:860px}
@@ -398,7 +409,7 @@ dialog h3{margin-top:0}
 .chain b{font:700 20px var(--f-mono)}.chain small{color:var(--muted);overflow-wrap:anywhere}.chain span{font:700 18px var(--f-mono);color:var(--accent)}
 .field.wide{max-width:100%}
 .field input[type=range]{width:100%}
-canvas{max-width:100%;height:auto;display:block;margin:10px 0;border-radius:10px;background:var(--bg)}
+canvas{max-width:100%;height:auto;display:block;margin:10px 0;border-radius:10px;background:#f7f9fd;border:1px solid var(--line)} /* folha clara nos dois temas: os desenhos usam tinta escura */
 .steps-k{font:600 18px var(--f-mono);padding-left:24px}
 .steps-k li{margin:4px 0;animation:pop .3s}
 .prob{display:flex;align-items:center;gap:12px;margin:10px 0}
@@ -1691,40 +1702,40 @@ function renderTiers(){
 /* Problemas de O Homem que Calculava (Malba Tahan, 1938) recontados com palavras próprias, mais histórias e truques
    clássicos da matemática. Cada um tem um desafio interativo, a explicação do porquê e a história. */
 DB.cur=DB.cur||{seen:{},ff:[]};
-const CUR_CATS=[['all','Todas'],['tahan','O Homem que Calculava'],['enigma','Enigmas'],['truque','Truques'],['historia','História']];
+const CUR_CATS=[['all','Todas'],['geometria','Geometria'],['algebra','Álgebra'],['enigma','Enigmas'],['truque','Truques'],['historia','História']];
 const BIG=n=>BigInt(n).toLocaleString('pt-BR');
 const CUR=[
-{id:'camelos',tags:['tahan','enigma'],glyph:'35',title:'A herança dos 35 camelos',
+{id:'camelos',tags:['enigma'],glyph:'35',title:'A herança dos 35 camelos',
  hook:'Um pai deixou 35 camelos: metade para o filho mais velho, um terço para o do meio e um nono para o caçula. Como dividir sem cortar nenhum camelo?',
  why:`<p>Some as frações do testamento: <b>½ + ⅓ + ⅑ = 17/18</b>. O pai nunca repartiu a herança inteira: sobrava 1/18 sem dono.</p>
   <p>Com 36 camelos as contas fecham (18, 12 e 4) e somam só 34. Cada irmão recebe <b>mais</b> do que receberia com 35, e ainda sobram 2: um volta para quem emprestou e o outro fica como pagamento pela solução.</p>`,
  hist:`<p>É o problema mais famoso de <i>O Homem que Calculava</i>, do brasileiro Malba Tahan (pseudônimo do professor Júlio César de Mello e Souza). No livro, o calculista Beremiz resolve a briga dos irmãos no deserto. Versões antigas do enigma, com 17 camelos, circulavam havia séculos.</p>`},
-{id:'paes',tags:['tahan','enigma'],glyph:'5+3',title:'Os oito pães',
+{id:'paes',tags:['enigma'],glyph:'5+3',title:'Os oito pães',
  hook:'Dois viajantes dividem igualmente sua comida com um terceiro: um tinha 5 pães, o outro 3. O terceiro paga 8 moedas. Qual é a divisão justa das moedas?',
  why:`<p>Corte cada pão em 3 pedaços: são 24 pedaços, e cada um dos três comeu <b>8</b>.</p>
   <p>Quem tinha 5 pães (15 pedaços) comeu 8 e deu <b>7</b> ao viajante. Quem tinha 3 pães (9 pedaços) comeu 8 e deu só <b>1</b>. Por isso o justo é 7 moedas para um e 1 para o outro, não 5 e 3.</p>`,
  hist:`<p>Outro clássico de <i>O Homem que Calculava</i>: Beremiz recusa a divisão "óbvia" de 5 e 3 e mostra a justa. Problemas de partilha como este aparecem em livros de aritmética desde a Idade Média.</p>`},
-{id:'quatro4',tags:['tahan','enigma'],glyph:'4444',title:'Os quatro quatros',
+{id:'quatro4',tags:['enigma'],glyph:'4444',title:'Os quatro quatros',
  hook:'Usando exatamente quatro algarismos 4 e operações (+ − × ÷, raiz, fatorial, potência, parênteses), quantos números de 0 a 20 você consegue formar?',
  why:`<p>Não existe uma fórmula única: é um quebra-cabeça de criatividade. Alguns caminhos: <b>44 − 44 = 0</b>, <b>44 ÷ 44 = 1</b>, <b>4 ÷ 4 + 4 ÷ 4 = 2</b>, <b>√4 + √4 + 4 − 4 = 4</b>, <b>4! − 4 + 4 ÷ 4 = 21</b>.</p>
   <p>O truque é misturar as ferramentas: juntar algarismos (44), usar √4 = 2 e 4! = 24 para alcançar números que as quatro operações sozinhas não alcançam.</p>`,
  hist:`<p>Em <i>O Homem que Calculava</i>, Beremiz encanta os ouvintes formando números com quatro quatros. O desafio é anterior ao livro: já aparecia em revistas de passatempos do fim do século XIX e até hoje é usado em aulas de matemática.</p>`},
-{id:'xadrez',tags:['tahan','historia'],glyph:'2⁶⁴',title:'Os grãos de trigo no tabuleiro',
+{id:'xadrez',tags:['algebra','historia'],glyph:'2⁶⁴',title:'Os grãos de trigo no tabuleiro',
  hook:'O inventor do xadrez pediu como prêmio: 1 grão na primeira casa, 2 na segunda, 4 na terceira, sempre dobrando até a 64ª. O rei achou o pedido modesto. Era?',
  why:`<p>Cada casa tem o dobro da anterior, então a casa <i>n</i> tem 2<sup>n−1</sup> grãos e o total é <b>2<sup>64</sup> − 1</b> = 18.446.744.073.709.551.615 grãos.</p>
   <p>Por que "menos 1"? A soma de todas as casas anteriores é sempre uma a menos do que a casa seguinte (1 + 2 + 4 = 7 = 8 − 1). Com cerca de 0,04 g por grão, seriam uns 740 bilhões de toneladas, perto de <b>mil anos</b> da produção mundial de trigo atual.</p>`,
  hist:`<p>A lenda vem da Índia e da Pérsia e é contada em <i>O Homem que Calculava</i>, onde o sábio Lahur Sessa inventa o xadrez para alegrar um rei. É a forma mais famosa de mostrar o crescimento exponencial.</p>`},
-{id:'amigos',tags:['tahan','historia'],glyph:'220',title:'Números amigos',
+{id:'amigos',tags:['historia','enigma'],glyph:'220',title:'Números amigos',
  hook:'Some os divisores de 220 (sem contar o próprio 220). Depois faça o mesmo com o resultado. O que acontece?',
  why:`<p>Os divisores de 220 somam <b>284</b>, e os de 284 somam <b>220</b>. Um "aponta" para o outro: por isso são chamados de amigos.</p>
   <p>Se a soma dá o próprio número, ele é <b>perfeito</b> (6 = 1 + 2 + 3; 28 = 1 + 2 + 4 + 7 + 14). Pares amigos são raros: o seguinte é 1184 e 1210.</p>`,
  hist:`<p>Os pitagóricos já conheciam o par 220 e 284, e o livro de Malba Tahan fala dele. Fermat e Descartes acharam pares gigantes no século XVII, Euler encontrou dezenas, mas o par 1184 e 1210, bem pequeno, passou despercebido por todos até 1866, quando foi achado pelo italiano Niccolò Paganini, de 16 anos.</p>`},
-{id:'gauss',tags:['historia','truque'],glyph:'Σ',title:'A soma do pequeno Gauss',
+{id:'gauss',tags:['algebra','historia'],glyph:'Σ',title:'A soma do pequeno Gauss',
  hook:'Quanto dá 1 + 2 + 3 + … + 100? Dá para responder em poucos segundos, sem somar um por um.',
  why:`<p>Junte o primeiro com o último: 1 + 100 = 101. Depois 2 + 99 = 101, 3 + 98 = 101… São <b>50 pares</b> de 101: <b>5.050</b>.</p>
   <p>Em geral, 1 + 2 + … + <i>n</i> = <b><i>n</i>(<i>n</i> + 1) ÷ 2</b>. No desenho, duas escadas iguais formam um retângulo de <i>n</i> por <i>n</i> + 1: a soma é metade dele.</p>`,
  hist:`<p>Conta-se que, por volta de 1786, o professor de Carl Friedrich Gauss mandou a turma somar de 1 a 100 para ter sossego. Gauss, com uns 9 anos, entregou o 5.050 quase na hora. Ele se tornaria um dos maiores matemáticos da história.</p>`},
-{id:'kaprekar',tags:['enigma','historia'],glyph:'6174',title:'O número mágico 6174',
+{id:'kaprekar',tags:['enigma'],glyph:'6174',title:'O número mágico 6174',
  hook:'Escolha um número de 4 algarismos (não todos iguais). Ordene os algarismos do maior para o menor e do menor para o maior e subtraia. Repita. Aonde você chega?',
  why:`<p>Qualquer número de 4 algarismos que não sejam todos iguais chega em <b>6174</b> em no máximo <b>7 passos</b>, e de lá não sai: 7641 − 1467 = 6174.</p>
   <p>Ordenar e subtrair sempre gera um múltiplo de 9 com uma estrutura bem restrita, e há poucos números assim. Todos os caminhos acabam desaguando no mesmo ponto, que os matemáticos chamam de ponto fixo.</p>`,
@@ -1734,17 +1745,17 @@ const CUR=[
  why:`<p>Só <b>23</b>: a chance passa de 50%. Com 50 pessoas já é 97%, e com 70, 99,9%.</p>
   <p>A intuição falha porque pensamos "alguém com o <i>meu</i> aniversário". Mas contam <b>todos os pares</b>: com 23 pessoas existem 253 pares possíveis, e basta um coincidir. O cálculo é feito pelo contrário: a chance de todos serem diferentes é 365/365 × 364/365 × 363/365 × …</p>`,
  hist:`<p>O problema ficou famoso no século XX como exemplo de que a probabilidade engana a intuição. Ele é usado em segurança digital, no chamado "ataque do aniversário" contra códigos curtos.</p>`},
-{id:'n1089',tags:['truque'],glyph:'1089',title:'O truque do 1089',
+{id:'n1089',tags:['truque','algebra'],glyph:'1089',title:'O truque do 1089',
  hook:'Pense num número de 3 algarismos com o primeiro e o último diferentes. Inverta e subtraia o menor do maior. Inverta o resultado e some. Eu já sei a resposta.',
  why:`<p>Sempre dá <b>1089</b>. Chame o número de <i>abc</i> = 100a + 10b + c. Invertido e subtraído, sobra <b>99 × (a − c)</b>: o meio sempre vira 9, e os extremos somam 9.</p>
   <p>Os resultados possíveis são 099, 198, 297, … 891. Somando cada um com seu inverso: 099 + 990, 198 + 891, 297 + 792… todos dão 1089.</p>`,
  hist:`<p>Um truque de mágica com números conhecido pelo menos desde o século XIX e usado até hoje em apresentações de "leitura de mente".</p>`},
-{id:'pi',tags:['historia'],glyph:'π',title:'Caçando o π com pontos ao acaso',
+{id:'pi',tags:['geometria','historia'],glyph:'π',title:'Caçando o π com pontos ao acaso',
  hook:'Jogue pontos ao acaso num quadrado. Se você contar quantos caem dentro de um quarto de círculo, consegue descobrir o valor de π. Como?',
  why:`<p>O quarto de círculo de raio 1 tem área <b>π ÷ 4</b>, e o quadrado tem área 1. Com pontos ao acaso, a fração que cai dentro do círculo se aproxima de π ÷ 4. Multiplique por 4 e aparece o π.</p>
   <p>Esse método se chama <b>Monte Carlo</b>: usar o acaso para calcular coisas exatas. Ele é lento, mas funciona para problemas difíceis demais para fórmulas.</p>`,
  hist:`<p>Por volta de 250 a.C., Arquimedes cercou o círculo com polígonos de 96 lados e provou que π fica entre <b>223/71 ≈ 3,1408</b> e <b>22/7 ≈ 3,1429</b>. O método Monte Carlo nasceu bem depois, nos anos 1940, nos primeiros computadores.</p>`},
-{id:'fibonacci',tags:['historia'],glyph:'φ',title:'Fibonacci e a razão áurea',
+{id:'fibonacci',tags:['algebra','historia'],glyph:'φ',title:'Fibonacci e a razão áurea',
  hook:'Comece com 1 e 1. Cada número novo é a soma dos dois anteriores. Divida um número pelo anterior. Para onde vai essa divisão?',
  why:`<p>As divisões se aproximam de <b>φ = 1,6180339…</b>, a razão áurea. Ela é o número que satisfaz φ = 1 + 1/φ, a mesma regra "soma dos dois anteriores" escrita como proporção.</p>
   <p>Quadrados com lados de Fibonacci se encaixam perfeitamente lado a lado e formam uma espiral parecida com a de conchas e girassóis.</p>`,
@@ -1759,7 +1770,7 @@ const CUR=[
  why:`<p>Todo número composto tem um divisor primo pequeno. Riscando os múltiplos de 2, 3, 5 e 7, todos os compostos até 100 somem, e restam os <b>25 primos</b>.</p>
   <p>Por que parar no 7? O próximo primo é 11, e 11 × 11 = 121 já passa de 100: qualquer múltiplo de 11 menor que 100 já foi riscado por um primo menor.</p>`,
  hist:`<p>Eratóstenes de Cirene (cerca de 276–194 a.C.), bibliotecário de Alexandria, criou o método. Ele também mediu a circunferência da Terra usando sombras de varetas, com erro pequeno para a época.</p>`},
-{id:'noves',tags:['enigma'],glyph:'0,9̅',title:'0,999… é igual a 1?',
+{id:'noves',tags:['algebra','enigma'],glyph:'0,9̅',title:'0,999… é igual a 1?',
  hook:'O número 0,999… com noves infinitos: é um pouquinho menor que 1 ou é exatamente 1? Vote antes de ver a resposta.',
  why:`<p>É <b>exatamente 1</b>. Três jeitos de ver:</p>
   <p><b>Frações:</b> ⅓ = 0,333…; multiplicando por 3, 3/3 = 0,999… e 3/3 = 1.</p>
@@ -1775,7 +1786,7 @@ function curiosidades(id){
   const seen=Object.keys(DB.cur.seen).length,list=CUR.filter(c=>CUR_FILTER==='all'||c.tags.includes(CUR_FILTER));
   app.innerHTML=`<section class="cur-hero"><div><span class="cur-kicker">Curiosidades matemáticas</span>
       <h2>Por que isso dá certo?</h2>
-      <p>Enigmas, truques e histórias por trás de números famosos, incluindo problemas de <i>O Homem que Calculava</i>, de Malba Tahan. Tente resolver antes de ver o porquê.</p></div>
+      <p>Enigmas, provas que cabem num desenho e as histórias por trás de fórmulas famosas da aritmética, da geometria e da álgebra. Mexa, tente descobrir e só depois revele o porquê.</p></div>
       <div class="cur-prog"><b>${seen}/${CUR.length}</b><span>descobertas</span><div class="xpbar light"><i style="width:${seen/CUR.length*100}%"></i></div></div></section>
     <div class="chips" role="tablist" aria-label="Filtrar curiosidades">${CUR_CATS.map(([k,n])=>`<button role="tab" aria-selected="${CUR_FILTER===k}" class="${CUR_FILTER===k?'on':''}" onclick="CUR_FILTER='${k}';curiosidades()">${n}</button>`).join('')}</div>
     <div class="cur-grid">${list.map(c=>`<button class="cur-card ${DB.cur.seen[c.id]?'seen':''}" onclick="curiosidades('${c.id}')">
@@ -1783,7 +1794,7 @@ function curiosidades(id){
       <span class="cur-body"><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span>
       <b>${c.title}</b><small>${c.hook}</small>
       <span class="cur-go">${DB.cur.seen[c.id]?'✓ Descoberto · rever':'Investigar →'}</span></span></button>`).join('')}</div>
-    <p class="muted small cur-credit">Os problemas marcados como "O Homem que Calculava" foram recontados com palavras próprias a partir do livro de Malba Tahan (1938), que recomendamos ler inteiro.</p>`;
+    <p class="muted small cur-credit">Os enigmas dos camelos, dos pães, dos quatro quatros, do tabuleiro de xadrez e dos números amigos foram recontados com palavras próprias a partir de <i>O Homem que Calculava</i>, de Malba Tahan (1938), um livro que vale a pena ler inteiro.</p>`;
   window.scrollTo(0,0);
 }
 function curOpen(id){
@@ -1990,6 +2001,208 @@ function evalFours(src){
     const r=Math.round(v*1e9)/1e9;if(!Number.isInteger(r))return{err:`Dá ${v.toLocaleString('pt-BR',{maximumFractionDigits:4})}, que não é inteiro.`};return{v:r}}
   catch(e){return{err:typeof e==='string'?e:'Expressão inválida.'}}
 }
+
+/* ---------- curiosidades de geometria e álgebra ---------- */
+CUR.push(
+{id:'pitagoras',tags:['geometria','historia'],glyph:'a²+b²',title:'Pitágoras sem fórmula',
+ hook:'Dá para provar que a² + b² = c² sem fazer nenhuma conta, só mudando triângulos de lugar. Mexa nos lados e compare os dois quadrados.',
+ why:`<p>Os dois quadrados grandes têm o mesmo lado (a + b), então a mesma área. Os dois contêm os <b>mesmos 4 triângulos</b>.</p>
+  <p>Tirando os triângulos, o que sobra também tem que ter a mesma área: à esquerda sobra o quadrado <b>c²</b>, à direita sobram <b>a²</b> e <b>b²</b>. Logo, a² + b² = c².</p>`,
+ hist:`<p>Os babilônios já usavam a relação por volta de 1800 a.C., mais de mil anos antes de Pitágoras. Existem centenas de provas diferentes: um livro de 1927 reuniu 367, e até um presidente dos Estados Unidos, James Garfield, publicou a sua em 1876.</p>`},
+{id:'angulos',tags:['geometria'],glyph:'180°',title:'Por que os ângulos somam 180°?',
+ hook:'Desenhe qualquer triângulo, de qualquer formato. Some os três ângulos. Sorteie outros triângulos: a soma muda?',
+ why:`<p>Recorte os três cantos e encoste um no outro: eles formam sempre uma <b>linha reta</b>, que mede 180°.</p>
+  <p>O motivo é uma reta paralela a um dos lados passando pelo vértice de cima: os ângulos de baixo "reaparecem" lá em cima (ângulos alternos), completando a meia-volta. E qualquer polígono de <i>n</i> lados pode ser cortado em <i>n</i> − 2 triângulos, por isso seus ângulos somam (<i>n</i> − 2) × 180°.</p>`,
+ hist:`<p>O resultado está nos <i>Elementos</i> de Euclides (por volta de 300 a.C.). Só vale numa superfície plana: num globo dá para desenhar um triângulo com três ângulos retos (270°), e foi estudando isso que surgiram as geometrias não euclidianas no século XIX.</p>`},
+{id:'poliedros',tags:['geometria','historia'],glyph:'V−A+F',title:'A fórmula dos poliedros',
+ hook:'Conte os vértices (V), as arestas (A) e as faces (F) de um sólido e calcule V − A + F. Troque de sólido. O que você nota?',
+ why:`<p>Sempre dá <b>2</b>, em qualquer poliedro "sem buracos": cubo 8 − 12 + 6, tetraedro 4 − 6 + 4, icosaedro 12 − 30 + 20.</p>
+  <p>Ideia da prova: achate o sólido no plano e vá apagando arestas. Cada aresta apagada some junto com uma face ou com um vértice, então V − A + F não muda. No fim sobra um único ponto e a face de fora: 1 − 0 + 1 = 2.</p>`,
+ hist:`<p>Leonhard Euler publicou a fórmula em 1758 (Descartes chegou perto um século antes). Ela inaugurou a topologia, a parte da matemática que estuda formas que podem ser esticadas sem rasgar. Num sólido com um furo, como uma rosquinha, a conta dá 0.</p>`},
+{id:'circulo',tags:['geometria','historia'],glyph:'πr²',title:'A área do círculo fatiada',
+ hook:'Por que a área do círculo é π × r²? Corte o círculo em fatias de pizza e rearrume. Aumente o número de fatias.',
+ why:`<p>Alternando as fatias para cima e para baixo, elas formam quase um retângulo. A altura é o <b>raio r</b>, e a base é metade da circunferência, <b>π × r</b>.</p>
+  <p>Quanto mais fatias, mais reto fica: no limite é um retângulo de área <b>π × r × r = πr²</b>.</p>`,
+ hist:`<p>Arquimedes provou essa relação por volta de 250 a.C. com um argumento parecido, comparando o círculo com polígonos cada vez mais finos. É uma das primeiras ideias do que, 1.900 anos depois, Newton e Leibniz chamariam de cálculo integral.</p>`},
+{id:'terra',tags:['geometria','historia'],glyph:'7,2°',title:'Medindo a Terra com uma sombra',
+ hook:'Ao meio-dia, numa cidade o Sol não fazia sombra; em outra, 800 km ao norte, a sombra mostrava um ângulo de 7,2°. Só com isso dá para medir a Terra inteira. Como?',
+ why:`<p>Os raios do Sol chegam paralelos. Então o ângulo da sombra é o mesmo ângulo entre as duas cidades, visto do centro da Terra.</p>
+  <p>7,2° é 1/50 de uma volta (360°). Se 800 km correspondem a 1/50 da volta, a volta inteira tem <b>800 × 50 = 40.000 km</b>. O valor medido hoje é cerca de 40.075 km.</p>`,
+ hist:`<p>Eratóstenes fez essa medida por volta de 240 a.C., comparando Siene (hoje Assuã, no Egito) e Alexandria. Ele usou "estádios", uma medida da época, e o resultado ficou perto do real.</p>`},
+{id:'sierpinski',tags:['geometria'],glyph:'△△△',title:'O jogo do caos',
+ hook:'Marque três cantos de um triângulo. Comece num ponto qualquer, sorteie um canto e pule até a metade do caminho. Repita milhares de vezes. Que desenho aparece?',
+ why:`<p>Aparece o <b>triângulo de Sierpinski</b>, um fractal: cada pedaço é uma cópia menor do todo. O acaso não atrapalha, porque pular até a metade em direção a um canto é exatamente a regra que encolhe o triângulo inteiro numa das três cópias.</p>
+  <p>Ele tem dimensão <b>log 3 ÷ log 2 ≈ 1,585</b>: mais que uma linha, menos que uma superfície.</p>`,
+ hist:`<p>O polonês Wacław Sierpiński descreveu o triângulo em 1915. O "jogo do caos" foi popularizado em 1988 por Michael Barnsley, que usou regras parecidas para desenhar folhas de samambaia realistas no computador.</p>`},
+{id:'bhaskara',tags:['algebra','historia'],glyph:'Δ',title:'As raízes da parábola',
+ hook:'Mexa nos coeficientes de y = ax² + bx + c e veja a curva se mover. Quando ela cruza o eixo duas vezes? E quando não cruza nenhuma?',
+ why:`<p>As raízes são os pontos onde a curva toca o eixo: <b>x = (−b ± √Δ) ÷ 2a</b>, com <b>Δ = b² − 4ac</b>.</p>
+  <p>O Δ decide tudo: positivo, a parábola corta o eixo em <b>dois pontos</b>; zero, ela só encosta em <b>um</b>; negativo, ela passa por cima ou por baixo sem tocar, e não há raiz real. A fórmula vem de "completar o quadrado": transformar ax² + bx + c num quadrado perfeito mais uma sobra.</p>`,
+ hist:`<p>Os babilônios resolviam essas equações há quase 4.000 anos, e al-Khwarizmi explicou o método de completar o quadrado com desenhos de verdade no século IX. O nome "fórmula de Bhaskara" só é usado no Brasil: o indiano Bhaskara II (século XII) estudou essas equações, mas não foi quem criou a fórmula.</p>`},
+{id:'quadrado',tags:['algebra','truque'],glyph:'(a+b)²',title:'O quadrado da soma em desenho',
+ hook:'Por que (a + b)² não é a² + b²? Monte o quadrado de lado a + b e veja o que sobra.',
+ why:`<p>O quadrado de lado a + b se divide em quatro partes: <b>a²</b>, <b>b²</b> e dois retângulos <b>a × b</b>. Por isso (a + b)² = a² + 2ab + b².</p>
+  <p>É o mesmo segredo do atalho de quadrados das etapas: 23² = 20² + 2 × 20 × 3 + 3² = 400 + 120 + 9 = <b>529</b>.</p>`,
+ hist:`<p>Euclides demonstra essa identidade com figuras, sem nenhuma letra, no Livro II dos <i>Elementos</i>. Durante quase dois mil anos a álgebra foi feita assim, com desenhos, até François Viète popularizar o uso de letras no século XVI.</p>`},
+{id:'pense',tags:['algebra','truque'],glyph:'x',title:'Pense num número',
+ hook:'Pense num número. Dobre, some 10, divida por 2 e tire o número que você pensou. Eu sei o resultado sem saber o seu número.',
+ why:`<p>Sempre dá <b>5</b>. Chame o número de <b>x</b>: dobrar dá 2x; somar 10 dá 2x + 10; dividir por 2 dá x + 5; tirar x deixa <b>5</b>.</p>
+  <p>O número pensado some no último passo: a resposta só depende do 10 que mandei somar (metade dele). Troque o 10 por 14 e o resultado vira 7. Essa é a força da álgebra: provar algo para <b>todos</b> os números de uma vez.</p>`,
+ hist:`<p>Truques de "adivinhar" números aparecem em livros de recreação matemática desde o século XVII, como os de Claude-Gaspard Bachet, de 1612. Eles são um ótimo primeiro contato com o uso de letras no lugar de números.</p>`},
+{id:'zenao',tags:['algebra','historia'],glyph:'½+¼+…',title:'Aquiles e a tartaruga',
+ hook:'Para atravessar uma sala você anda metade, depois metade do que falta, depois metade do que falta… São infinitos passos. Você chega do outro lado?',
+ why:`<p>Chega. Os pedaços somam <b>½ + ¼ + ⅛ + … = 1</b>. Depois de n passos falta exatamente 1/2<sup>n</sup>, um valor que fica tão pequeno quanto se queira.</p>
+  <p>Uma soma infinita pode ter resultado finito quando os termos encolhem rápido o bastante. No desenho, cada passo preenche metade do que restou do quadrado, que nunca transborda e acaba todo pintado.</p>`,
+ hist:`<p>O filósofo grego Zenão de Eleia (século V a.C.) argumentava que o veloz Aquiles nunca alcançaria uma tartaruga, porque teria sempre de chegar primeiro aonde ela estava. O paradoxo só foi desfeito de vez com a teoria de limites dos séculos XVIII e XIX.</p>`}
+);
+Object.assign(CURW,{
+pitagoras(el){
+  el.innerHTML=`<div class="two"><label class="field" for="pa">a = <b id="pav">3</b><input id="pa" type="range" min="1" max="9" value="3"></label><label class="field" for="pb">b = <b id="pbv">4</b><input id="pb" type="range" min="1" max="9" value="4"></label></div>
+    <canvas id="pc" width="600" height="300" aria-label="Dois quadrados com os mesmos quatro triângulos"></canvas><p class="w-msg" id="pm"></p>`;
+  const cv=$q(el,'#pc'),cx=cv.getContext('2d');
+  const draw=()=>{const a=+$q(el,'#pa').value,b=+$q(el,'#pb').value,s=a+b,k=260/s;$q(el,'#pav').textContent=a;$q(el,'#pbv').textContent=b;cx.clearRect(0,0,600,300);
+    const P=(ox,pts,fill)=>{cx.beginPath();pts.forEach(([x,y],i)=>i?cx.lineTo(ox+x*k,20+y*k):cx.moveTo(ox+x*k,20+y*k));cx.closePath();cx.fillStyle=fill;cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke()};
+    const tri='#3b7cf0',L=20,Rt=320;
+    P(L,[[0,0],[s,0],[s,s],[0,s]],'#e5e7eb');
+    P(L,[[a,0],[s,a],[b,s],[0,b]],'#f5c542');
+    [[[0,0],[a,0],[0,b]],[[a,0],[s,0],[s,a]],[[s,a],[s,s],[b,s]],[[b,s],[0,s],[0,b]]].forEach(t=>P(L,t,tri));
+    P(Rt,[[0,0],[a,0],[a,a],[0,a]],'#f08a3b');P(Rt,[[a,a],[s,a],[s,s],[a,s]],'#7fa35c');
+    [[[a,0],[s,0],[a,a]],[[s,0],[s,a],[a,a]],[[0,a],[a,a],[0,s]],[[a,a],[a,s],[0,s]]].forEach(t=>P(Rt,t,tri));
+    cx.fillStyle='#1a1a1a';cx.font='700 18px sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+    cx.fillText('c²',L+s*k/2,20+s*k/2);cx.fillText('a²',Rt+a*k/2,20+a*k/2);cx.fillText('b²',Rt+(a+s)*k/2,20+(a+s)*k/2);
+    const c=Math.sqrt(a*a+b*b);$q(el,'#pm').innerHTML=`a² + b² = ${a*a} + ${b*b} = <b>${a*a+b*b}</b> = c², então c = ${Number.isInteger(c)?`<b class="good">${c}</b> (um trio pitagórico!)`:c.toLocaleString('pt-BR',{maximumFractionDigits:3})}`};
+  $q(el,'#pa').oninput=draw;$q(el,'#pb').oninput=draw;draw();
+},
+angulos(el){
+  el.innerHTML=`<canvas id="ac" width="600" height="320" aria-label="Triângulo e seus ângulos juntos numa linha"></canvas>
+    <div class="row"><button class="primary" id="anew">Sortear outro triângulo</button></div><p class="w-msg" id="am"></p>
+    <label class="field wide" for="an">Polígono de <b id="anv">5</b> lados<input id="an" type="range" min="3" max="12" value="5"></label><p class="w-msg" id="apm"></p>`;
+  const cv=$q(el,'#ac'),cx=cv.getContext('2d'),cols=['#f08a3b','#3b7cf0','#7fa35c'];
+  const ang=(p,q,r)=>{const a=Math.atan2(q[1]-p[1],q[0]-p[0]),b=Math.atan2(r[1]-p[1],r[0]-p[0]);let d=Math.abs(a-b);if(d>Math.PI)d=2*Math.PI-d;return d};
+  const draw=()=>{let P;do{P=[[R(30,270),R(150,200)],[R(330,570),R(150,200)],[R(60,540),R(15,90)]]}while(Math.min(ang(P[0],P[1],P[2]),ang(P[1],P[2],P[0]),ang(P[2],P[0],P[1]))<.35);
+    cx.clearRect(0,0,600,320);const A=[ang(P[0],P[1],P[2]),ang(P[1],P[2],P[0]),ang(P[2],P[0],P[1])];
+    P.forEach((p,i)=>{const q=P[(i+1)%3],r=P[(i+2)%3],a1=Math.atan2(q[1]-p[1],q[0]-p[0]),a2=Math.atan2(r[1]-p[1],r[0]-p[0]);let s=a1,e=a2;if(((e-s+2*Math.PI)%(2*Math.PI))>Math.PI)[s,e]=[e,s];
+      cx.beginPath();cx.moveTo(p[0],p[1]);cx.arc(p[0],p[1],34,s,e);cx.closePath();cx.fillStyle=cols[i];cx.fill()});
+    cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.strokeStyle='#888';cx.lineWidth=2;cx.stroke();
+    const cxp=300,cyp=290;let st=Math.PI;cx.strokeStyle='#888';cx.beginPath();cx.moveTo(150,cyp);cx.lineTo(450,cyp);cx.stroke();
+    A.forEach((a,i)=>{cx.beginPath();cx.moveTo(cxp,cyp);cx.arc(cxp,cyp,60,st,st+a);cx.closePath();cx.fillStyle=cols[i];cx.fill();st+=a});
+    const deg=A.map(a=>a*180/Math.PI);$q(el,'#am').innerHTML=`${deg.map((d,i)=>`<span style="color:${cols[i]};font-weight:700">${d.toFixed(1).replace(".",",")}°</span>`).join(' + ')} = <b>${deg.reduce((x,y)=>x+y,0).toFixed(1).replace(".",",")}°</b>. Embaixo, os três cantos juntos formam uma linha reta.`};
+  const poly=()=>{const n=+$q(el,'#an').value;$q(el,'#anv').textContent=n;$q(el,'#apm').innerHTML=`Corta em ${n-2} triângulo${n-2>1?'s':''}: (${n} − 2) × 180° = <b>${(n-2)*180}°</b>${n>3?`; se for regular, cada ângulo mede ${((n-2)*180/n).toLocaleString('pt-BR',{maximumFractionDigits:1})}°`:''}.`};
+  $q(el,'#anew').onclick=()=>{draw();sfx('key')};$q(el,'#an').oninput=poly;draw();poly();
+},
+poliedros(el){
+  const f=(1+Math.sqrt(5))/2,g=1/f,pm=[1,-1];
+  const S={
+    Tetraedro:{F:4,V:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]]},
+    Cubo:{F:6,V:pm.flatMap(x=>pm.flatMap(y=>pm.map(z=>[x,y,z])))},
+    Octaedro:{F:8,V:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]},
+    Dodecaedro:{F:12,V:[...pm.flatMap(x=>pm.flatMap(y=>pm.map(z=>[x,y,z]))),...pm.flatMap(a=>pm.flatMap(b=>[[0,a*g,b*f],[a*g,b*f,0],[a*f,0,b*g]]))]},
+    Icosaedro:{F:20,V:pm.flatMap(a=>pm.flatMap(b=>[[0,a,b*f],[a,b*f,0],[a*f,0,b]]))}};
+  Object.values(S).forEach(s=>{const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);let m=1e9;s.V.forEach((p,i)=>s.V.forEach((q,j)=>{if(j>i)m=Math.min(m,d(p,q))}));
+    s.E=[];s.V.forEach((p,i)=>s.V.forEach((q,j)=>{if(j>i&&Math.abs(d(p,q)-m)<1e-6)s.E.push([i,j])}))});
+  el.innerHTML=`<div class="row">${Object.keys(S).map(k=>`<button class="chip" data-s="${k}">${k}</button>`).join('')}</div>
+    <div class="poly-wrap"><canvas id="pc" width="320" height="260" aria-label="Sólido girando"></canvas><div class="pi-stats" id="ps"></div></div>`;
+  const cv=$q(el,'#pc'),cx=cv.getContext('2d');let cur='Cubo',t=0;
+  const show=k=>{cur=k;const s=S[k];el.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
+    $q(el,'#ps').innerHTML=`<div><span>vértices (V)</span><b>${s.V.length}</b></div><div><span>arestas (A)</span><b>${s.E.length}</b></div><div><span>faces (F)</span><b>${s.F}</b></div><div><span>V − A + F</span><b class="good">${s.V.length-s.E.length+s.F}</b></div>`;sfx('key')};
+  const frame=()=>{if(!document.body.contains(cv))return;t+=.012;const s=S[cur],sc=70,ca=Math.cos(t),sa=Math.sin(t),cb=Math.cos(t*.7),sb=Math.sin(t*.7);
+    const P=s.V.map(([x,y,z])=>{let X=x*ca-z*sa,Z=x*sa+z*ca,Y=y*cb-Z*sb;Z=y*sb+Z*cb;const p=4/(4+Z*.6);return[160+X*sc*p,130+Y*sc*p,Z]});
+    cx.clearRect(0,0,320,260);cx.lineWidth=2;
+    s.E.forEach(([i,j])=>{const z=(P[i][2]+P[j][2])/2;cx.strokeStyle=z>0?'rgba(59,124,240,.35)':'#3b7cf0';cx.beginPath();cx.moveTo(P[i][0],P[i][1]);cx.lineTo(P[j][0],P[j][1]);cx.stroke()});
+    P.forEach(p=>{cx.fillStyle='#f08a3b';cx.beginPath();cx.arc(p[0],p[1],3.5,0,7);cx.fill()});requestAnimationFrame(frame)};
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(b.dataset.s));show('Cubo');frame();
+},
+circulo(el){
+  el.innerHTML=`<label class="field wide" for="cn">Fatias: <b id="cnv">8</b><input id="cn" type="range" min="4" max="60" step="2" value="8"></label>
+    <canvas id="cc" width="600" height="300" aria-label="Círculo fatiado e rearrumado"></canvas><p class="w-msg" id="cm"></p>`;
+  const cv=$q(el,'#cc'),cx=cv.getContext('2d');
+  const draw=()=>{const n=+$q(el,'#cn').value,r=90,da=2*Math.PI/n;$q(el,'#cnv').textContent=n;cx.clearRect(0,0,600,300);
+    for(let i=0;i<n;i++){cx.beginPath();cx.moveTo(110,150);cx.arc(110,150,r,i*da,(i+1)*da);cx.closePath();cx.fillStyle=i%2?'#3b7cf0':'#f5c542';cx.fill();cx.strokeStyle='#fff';cx.stroke()}
+    const w=Math.PI*r/(n/2),x0=240,base=150+r/2;
+    for(let i=0;i<n;i++){const up=i%2===0,cxp=x0+(i/2)*w+(up?0:w/2),cyp=up?base:base-r,start=up?-Math.PI/2-da/2:Math.PI/2-da/2;
+      cx.beginPath();cx.moveTo(cxp+(up?w/2:0),cyp);cx.arc(cxp+(up?w/2:0),cyp,r,start,start+da);cx.closePath();cx.fillStyle=i%2?'#3b7cf0':'#f5c542';cx.fill();cx.strokeStyle='#fff';cx.stroke()}
+    cx.fillStyle='#888';cx.font='600 13px sans-serif';cx.textAlign='center';cx.fillText('base ≈ π × r (meia volta)',x0+Math.PI*r/2+w/4,base+22);
+    $q(el,'#cm').innerHTML=n<16?'Com poucas fatias, a forma ainda é ondulada. Aumente as fatias.':`Com ${n} fatias já parece um retângulo de <b>π r</b> por <b>r</b>: área <b>π r²</b>.`};
+  $q(el,'#cn').oninput=draw;draw();
+},
+terra(el){
+  el.innerHTML=`<div class="two"><label class="field" for="ta">Ângulo da sombra: <b id="tav">7,2°</b><input id="ta" type="range" min="2" max="20" step="0.1" value="7.2"></label><label class="field" for="td">Distância entre as cidades: <b id="tdv">800 km</b><input id="td" type="range" min="200" max="2000" step="50" value="800"></label></div>
+    <canvas id="tc" width="600" height="280" aria-label="Raios de Sol paralelos e o ângulo no centro da Terra"></canvas><p class="w-msg" id="tm"></p>`;
+  const cv=$q(el,'#tc'),cx=cv.getContext('2d');
+  const draw=()=>{const a=+$q(el,'#ta').value,d=+$q(el,'#td').value;$q(el,'#tav').textContent=a.toLocaleString('pt-BR')+'°';$q(el,'#tdv').textContent=N(d)+' km';
+    const C=d*360/a;cx.clearRect(0,0,600,280);const ox=300,oy=250,R=200,ex=a*2.2*Math.PI/180;
+    cx.beginPath();cx.arc(ox,oy,R,Math.PI,2*Math.PI);cx.fillStyle='#d8e6ff';cx.fill();cx.strokeStyle='#3b7cf0';cx.lineWidth=2;cx.stroke();
+    const p1=[ox,oy-R],p2=[ox+R*Math.sin(ex),oy-R*Math.cos(ex)];
+    cx.strokeStyle='#f5b400';cx.lineWidth=2;for(let k=-3;k<=3;k++){cx.beginPath();cx.moveTo(p1[0]+k*55,0);cx.lineTo(p1[0]+k*55,p1[1]-4+(k?40:0));cx.stroke()}
+    cx.strokeStyle='#888';cx.setLineDash([5,4]);[p1,p2].forEach(p=>{cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p[0],p[1]);cx.stroke()});cx.setLineDash([]);
+    cx.beginPath();cx.moveTo(ox,oy);cx.arc(ox,oy,46,-Math.PI/2,-Math.PI/2+ex);cx.closePath();cx.fillStyle='#f08a3b';cx.fill();
+    [[p1,'Cidade A: sem sombra'],[p2,'Cidade B: sombra de '+a.toLocaleString('pt-BR')+'°']].forEach(([p,t],i)=>{cx.fillStyle='#1a1a1a';cx.beginPath();cx.arc(p[0],p[1],5,0,7);cx.fill();cx.font='600 13px sans-serif';cx.textAlign=i?'left':'right';cx.fillText(t,p[0]+(i?10:-10),p[1]-8)});
+    cx.fillStyle='#555';cx.textAlign='center';cx.fillText('ângulo no centro = ângulo da sombra (desenho exagerado)',ox,oy-20);
+    $q(el,'#tm').innerHTML=`${a.toLocaleString('pt-BR')}° é 1/${(360/a).toLocaleString('pt-BR',{maximumFractionDigits:1})} da volta. Volta da Terra: ${N(d)} × ${(360/a).toLocaleString('pt-BR',{maximumFractionDigits:1})} = <b>${N(Math.round(C))} km</b>${Math.abs(C-40075)<1500?' <span class="good">(bem perto dos 40.075 km reais!)</span>':''}`};
+  $q(el,'#ta').oninput=draw;$q(el,'#td').oninput=draw;draw();
+},
+sierpinski(el){
+  el.innerHTML=`<canvas id="sc" width="420" height="370" aria-label="Pontos formando o triângulo de Sierpinski"></canvas>
+    <div class="row"><button id="s1">+10 pontos (devagar)</button><button class="primary" id="s2">+5.000 pontos</button><button class="ghost" id="s0">Limpar</button></div><p class="w-msg" id="sm">0 pontos. Comece devagar para ver os pulos.</p>`;
+  const cv=$q(el,'#sc'),cx=cv.getContext('2d'),V=[[210,15],[15,355],[405,355]],cols=['#f08a3b','#3b7cf0','#7fa35c'];let p=[R(50,370),R(100,340)],n=0;
+  const base=()=>{cx.clearRect(0,0,420,370);V.forEach((v,i)=>{cx.fillStyle=cols[i];cx.beginPath();cx.arc(v[0],v[1],7,0,7);cx.fill()})};
+  const jump=(slow)=>{const i=R(0,2),q=[(p[0]+V[i][0])/2,(p[1]+V[i][1])/2];if(slow){cx.strokeStyle=cols[i]+'88';cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke()}
+    p=q;n++;if(n>5){cx.fillStyle=cols[i];cx.fillRect(p[0],p[1],1.6,1.6)}};
+  $q(el,'#s1').onclick=()=>{let k=0;const iv=setInterval(()=>{if(!document.body.contains(cv)||k++>=10)return clearInterval(iv);jump(true);sfx('key');$q(el,'#sm').textContent=`${N(n)} pontos. Cada pulo vai até a metade do caminho para um canto sorteado.`},180)};
+  $q(el,'#s2').onclick=()=>{for(let k=0;k<5000;k++)jump(false);$q(el,'#sm').innerHTML=`${N(n)} pontos. ${n>3000?'Viu os triângulos dentro de triângulos? É o <b>triângulo de Sierpinski</b>.':'Continue…'}`;sfx('ok',3)};
+  $q(el,'#s0').onclick=()=>{n=0;base();$q(el,'#sm').textContent='0 pontos.'};base();
+},
+bhaskara(el){
+  el.innerHTML=`<div class="three"><label class="field" for="qa">a = <b id="qav">1</b><input id="qa" type="range" min="-3" max="3" step="0.5" value="1"></label><label class="field" for="qb">b = <b id="qbv">-2</b><input id="qb" type="range" min="-10" max="10" step="1" value="-2"></label><label class="field" for="qc">c = <b id="qcv">-3</b><input id="qc" type="range" min="-10" max="10" step="1" value="-3"></label></div>
+    <canvas id="qcv2" width="600" height="320" aria-label="Gráfico da parábola"></canvas><p class="w-msg" id="qm"></p>`;
+  const cv=$q(el,'#qcv2'),cx=cv.getContext('2d'),f=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
+  const draw=()=>{let a=+$q(el,'#qa').value;const b=+$q(el,'#qb').value,c=+$q(el,'#qc').value;if(a===0){a=.5;$q(el,'#qa').value=.5}
+    $q(el,'#qav').textContent=f(a);$q(el,'#qbv').textContent=b;$q(el,'#qcv').textContent=c;
+    const X=x=>300+x*30,Y=y=>160-y*10;cx.clearRect(0,0,600,320);cx.strokeStyle='#bbb';cx.lineWidth=1;
+    for(let x=-10;x<=10;x++){cx.beginPath();cx.moveTo(X(x),0);cx.lineTo(X(x),320);cx.strokeStyle=x?'rgba(150,150,150,.15)':'#999';cx.stroke()}
+    cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(600,Y(0));cx.strokeStyle='#999';cx.stroke();
+    cx.beginPath();for(let px=0;px<=600;px+=2){const x=(px-300)/30,y=a*x*x+b*x+c;px?cx.lineTo(px,Y(y)):cx.moveTo(px,Y(y))}cx.strokeStyle='#3b7cf0';cx.lineWidth=3;cx.stroke();
+    const D=b*b-4*a*c;const nf=v=>v<0?`(−${f(-v)})`:f(v);let txt=`Δ = b² − 4ac = ${b*b} − 4 × ${nf(a)} × ${nf(c)} = <b>${D<0?"−"+f(-D):f(D)}</b>. `;
+    if(D>0){const r1=(-b-Math.sqrt(D))/(2*a),r2=(-b+Math.sqrt(D))/(2*a);[r1,r2].forEach(r=>{cx.fillStyle='#f08a3b';cx.beginPath();cx.arc(X(r),Y(0),7,0,7);cx.fill()});txt+=`Δ positivo: <b>duas raízes</b>, x = ${f(Math.min(r1,r2))} e x = ${f(Math.max(r1,r2))}.`}
+    else if(Math.abs(D)<1e-9){const r=-b/(2*a);cx.fillStyle='#f08a3b';cx.beginPath();cx.arc(X(r),Y(0),7,0,7);cx.fill();txt+=`Δ zero: a parábola só encosta no eixo, <b>uma raiz</b>, x = ${f(r)}.`}
+    else txt+='Δ negativo: a parábola não toca o eixo, <b>nenhuma raiz real</b>.';
+    const vx=-b/(2*a),vy=a*vx*vx+b*vx+c;cx.fillStyle='#7fa35c';cx.beginPath();cx.arc(X(vx),Y(vy),5,0,7);cx.fill();
+    $q(el,'#qm').innerHTML=txt+` Vértice em (${f(vx)}; ${f(vy)}).`};
+  ['qa','qb','qc'].forEach(i=>$q(el,'#'+i).oninput=draw);draw();
+},
+quadrado(el){
+  el.innerHTML=`<div class="two"><label class="field" for="sa">a = <b id="sav">20</b><input id="sa" type="range" min="1" max="30" value="20"></label><label class="field" for="sb">b = <b id="sbv">3</b><input id="sb" type="range" min="1" max="30" value="3"></label></div>
+    <canvas id="sq" width="360" height="360" aria-label="Quadrado de lado a mais b dividido em quatro partes"></canvas><p class="w-msg" id="sm"></p>`;
+  const cv=$q(el,'#sq'),cx=cv.getContext('2d');
+  const draw=()=>{const a=+$q(el,'#sa').value,b=+$q(el,'#sb').value,k=340/(a+b);$q(el,'#sav').textContent=a;$q(el,'#sbv').textContent=b;cx.clearRect(0,0,360,360);
+    const rect=(x,y,w,h,c,t)=>{cx.fillStyle=c;cx.fillRect(10+x*k,10+y*k,w*k,h*k);cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(10+x*k,10+y*k,w*k,h*k);
+      if(w*k>34&&h*k>18){cx.fillStyle='#fff';cx.font='700 15px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,10+(x+w/2)*k,10+(y+h/2)*k)}};
+    rect(0,0,a,a,'#3b7cf0',`a² = ${a*a}`);rect(a,0,b,a,'#f08a3b',`ab = ${a*b}`);rect(0,a,a,b,'#f08a3b',`ab = ${a*b}`);rect(a,a,b,b,'#7fa35c',`b² = ${b*b}`);
+    $q(el,'#sm').innerHTML=`(${a} + ${b})² = ${a*a} + 2 × ${a*b} + ${b*b} = <b>${N((a+b)**2)}</b>. Se fosse só a² + b², faltariam os dois retângulos laranja (${N(2*a*b)}).`};
+  $q(el,'#sa').oninput=draw;$q(el,'#sb').oninput=draw;draw();
+},
+pense(el){
+  el.innerHTML=`<div class="ff-in"><input id="xn" type="number" value="37" aria-label="Seu número"><label class="field" for="xs" style="flex-direction:row;align-items:center;gap:6px">Somar <input id="xs" type="number" value="10" min="2" max="100" step="2" style="max-width:80px"></label><button class="primary" id="xgo">Fazer as contas</button></div>
+    <table class="rus alg" id="xt"></table><p class="w-msg" id="xm" aria-live="polite"></p>`;
+  $q(el,'#xgo').onclick=()=>{const x=+$q(el,'#xn').value,s=Math.round(+$q(el,'#xs').value/2)*2;if(!Number.isFinite(x)||!s){$q(el,'#xm').textContent='Digite um número.';return}
+    const st=[['Pensou',x,'x'],['Dobrou',2*x,'2x'],[`Somou ${s}`,2*x+s,`2x + ${s}`],['Dividiu por 2',x+s/2,`x + ${s/2}`],['Tirou o seu número',s/2,`${s/2}`]];
+    const t=$q(el,'#xt');t.innerHTML='<tr><th>passo</th><th>seu número</th><th>com letra</th></tr>';$q(el,'#xm').textContent='';
+    st.forEach((r,k)=>setTimeout(()=>{if(!document.body.contains(t))return;t.insertAdjacentHTML('beforeend',`<tr class="keep"><td>${r[0]}</td><td>${N(r[1])}</td><td>${r[2]}</td></tr>`);sfx('key');
+      if(k===4){$q(el,'#xm').innerHTML=`Deu <b class="good">${s/2}</b>. Na coluna da direita o x some no último passo. Troque o número pensado ou o valor somado.`;sfx('milestone')}},k*450))};
+},
+zenao(el){
+  el.innerHTML=`<canvas id="zc" width="320" height="320" aria-label="Quadrado sendo preenchido pela metade a cada passo"></canvas>
+    <div class="row"><button class="primary" id="z1">Mais um passo</button><button id="z10">+10 passos</button><button class="ghost" id="z0">Recomeçar</button></div><p class="w-msg" id="zm"></p>`;
+  const cv=$q(el,'#zc'),cx=cv.getContext('2d'),cols=['#3b7cf0','#f08a3b','#7fa35c','#c0479f','#25a1a1','#d98a45'];let n=0;
+  const draw=()=>{cx.clearRect(0,0,320,320);cx.strokeStyle='#888';cx.strokeRect(.5,.5,319,319);let x=0,y=0,w=320,h=320;
+    for(let k=0;k<n;k++){cx.fillStyle=cols[k%cols.length];if(k%2===0){cx.fillRect(x,y,w/2,h);x+=w/2;w/=2}else{cx.fillRect(x,y,w,h/2);y+=h/2;h/=2}}
+    const frac=n?`1 − 1/${N(2**n)}`:'0';$q(el,'#zm').innerHTML=n?`Depois de ${n} passo${n>1?'s':''}: ${n<=6?Array.from({length:n},(_,k)=>`1/${2**(k+1)}`).join(' + ')+' = ':''}<b>${frac}</b> = ${(1-1/2**n).toLocaleString('pt-BR',{maximumFractionDigits:10})}. Falta só 1/${N(2**n)}.`:'Cada passo pinta metade do que falta.'};
+  $q(el,'#z1').onclick=()=>{if(n<40)n++;draw();sfx('key')};$q(el,'#z10').onclick=()=>{n=Math.min(40,n+10);draw();sfx('ok',3)};$q(el,'#z0').onclick=()=>{n=0;draw()};draw();
+},
+});
+
+const CUR_ORDER=['pitagoras','camelos','gauss','circulo','quatro4','bhaskara','terra','paes','quadrado','xadrez','angulos','kaprekar','pense','pi','amigos','poliedros','aniversario','zenao','fibonacci','n1089','sierpinski','russa','crivo','noves'];
+CUR.sort((a,b)=>CUR_ORDER.indexOf(a.id)-CUR_ORDER.indexOf(b.id));
 
 /* ======================= ajustes ======================= */
 function openSettings(){const $=id=>document.getElementById(id);$('optUnlock').checked=DB.opt.unlock;$('optSound').checked=DB.opt.sound;$('optKeys').checked=DB.opt.keys;$('optN').value=DB.opt.n;$('optTheme').value=DB.opt.theme;$('settings').showModal()}
