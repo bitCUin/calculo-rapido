@@ -193,6 +193,40 @@ dialog h3{margin-top:0}
 .qbox.paused .timer>i{opacity:.4}
 #pauseBtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:600px){.play-top .lbl{display:none}}
+/* ---------- duelo ---------- */
+.mod.bot .ico{background:var(--band);color:var(--band-ink)}
+.mod.bot.won .ico{background:var(--ok);color:var(--paper)}
+.mod.bot.locked{opacity:.55;cursor:not-allowed}
+.online{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);max-width:320px}
+.field input{font:600 16px var(--f-body);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.codein{font-family:var(--f-mono)!important;letter-spacing:.3em;text-transform:uppercase}
+.onrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.onbox{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.onbox .field{max-width:100%;width:100%}
+.small{font-size:13px;margin:0}
+.code{font:700 clamp(40px,10vw,64px) var(--f-mono);letter-spacing:.18em;color:var(--accent);margin:8px 0}
+.countdown{min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.countdown b{font:700 clamp(80px,22vw,140px)/1 var(--f-display);color:var(--accent);animation:pop .4s}
+.duelbar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-bottom:14px}
+.pl{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;min-width:0}
+.pl.me{border-color:var(--accent)}
+.pl .nm{font-weight:700;font-family:var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .sc{grid-row:1/3;grid-column:2;font:700 36px/1 var(--f-mono);align-self:center}
+.pl .sc.bump{animation:pop .35s;color:var(--accent)}
+.pl .st{font-size:13px;color:var(--muted);min-height:1.2em}
+.pl .st.good{color:var(--ok);font-weight:600}
+.pl .st.bad{color:var(--warn);font-weight:600}
+.pl .st.thinking::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.vs{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.vs b{font:700 20px var(--f-mono);color:var(--ink);letter-spacing:0}
+.vs button{padding:2px 8px;font-size:13px;text-transform:none;letter-spacing:0}
+.final{display:flex;justify-content:center;align-items:center;gap:18px;margin:10px 0;color:var(--muted);flex-wrap:wrap}
+.final b{font:700 48px var(--f-mono);color:var(--ink)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+@media (max-width:600px){.duelbar{grid-template-columns:1fr 1fr}.vs{grid-column:1/3;grid-row:1;flex-direction:row;gap:10px}.pl .sc{font-size:28px}}
 .shake{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .pop{animation:pop .25s}
@@ -209,6 +243,7 @@ dialog h3{margin-top:0}
   <nav class="tabsnav" aria-label="Seções">
     <button id="navEtapas" onclick="home()">Etapas</button>
     <button id="navTreino" onclick="treino()">Treino</button>
+    <button id="navDuelo" onclick="duelo()">Duelo</button>
   </nav>
   <div class="sp"></div>
   <div class="stat" id="hstat"></div>
@@ -618,7 +653,7 @@ const app=document.getElementById('app');
 const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
 function hstat(){const t=Object.values(DB.stars).reduce((a,b)=>a+b,0);document.getElementById('hstat').textContent=`★ ${t} / ${STAGES.length*3}`}
 function applyTheme(){if(DB.opt.theme)document.documentElement.dataset.theme=DB.opt.theme;else delete document.documentElement.dataset.theme}
-function setNav(w){document.getElementById('navEtapas').classList.toggle('on',w==='etapas');document.getElementById('navTreino').classList.toggle('on',w==='treino')}
+function setNav(w){[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
 
 /* ======================= bipes ======================= */
 let actx;
@@ -739,7 +774,7 @@ function openSound(){document.getElementById('sVol').value=DB.opt.vol;soundUI();
 
 /* ======================= telas ======================= */
 function home(){
-  clearInterval(timerId);hstat();setNav('etapas');
+  duelCleanup();clearInterval(timerId);hstat();setNav('etapas');
   const done=STAGES.filter(s=>DB.stars[s.id]).length;
   let h=`<section class="hero"><div><h2>Cálculo mental, etapa por etapa</h2>
   <p>${STAGES.length} etapas em 7 partes, na ordem do livro. Leia a explicação, resolva ${DB.opt.n} questões e acerte pelo menos 80% dentro do tempo-limite da etapa para liberar a próxima. Cada etapa mostra o nível: Fácil, Médio, Difícil ou Desafio. Para praticar sem ordem, use a aba Treino.</p>
@@ -774,7 +809,7 @@ function lesson(i){
 const PART_ICO={add:'+',sub:'−',mul:'×',div:'÷',fra:'½',dec:',5',cut:'↯'};
 function bestTxt(k){const b=DB.train[k];return b?`Melhor: ${b.pct}% · ${b.avg.toFixed(1)} s por questão`:'Ainda não treinado'}
 function treino(){
-  clearInterval(timerId);hstat();setNav('treino');
+  duelCleanup();clearInterval(timerId);hstat();setNav('treino');
   app.innerHTML=`<div class="trainhead"><div><h2>Treino livre</h2>
     <p>Pratique sem precisar desbloquear nada. As questões são sorteadas entre as etapas do módulo escolhido, e errar mostra o passo a passo.</p></div>
     <label for="tN">Questões por treino <select id="tN" onchange="DB.opt.tn=+this.value;save()">${[10,20,30,50].map(v=>`<option ${v===DB.opt.tn?'selected':''}>${v}</option>`).join('')}</select></label></div>
@@ -857,8 +892,8 @@ function parseFrac(s){
   if((m=s.match(/^(\d+)\/(\d+)$/)))return[+m[1],+m[2]];
   const v=parseNum(s,'dec');if(isNaN(v))return null;return[Math.round(v*1e6),1e6];
 }
-function check(){
-  const q=G.cur,v1=document.getElementById('in1').value;
+function check(q=G.cur){
+  const v1=document.getElementById('in1').value;
   if(q.kind==='qr'){const a=parseNum(v1,'int'),b=parseNum(document.getElementById('in2').value,'int');if(isNaN(a)||isNaN(b))return null;return{ok:a===q.ans[0]&&b===q.ans[1],given:`${a} r ${b}`}}
   if(q.kind==='frac'){const f=parseFrac(v1);if(!f||!f[1])return null;return{ok:f[0]*q.ans[1]===q.ans[0]*f[1]||Math.abs(f[0]/f[1]-q.ans[0]/q.ans[1])<1e-6&&f[1]===1e6,given:v1}}
   const v=parseNum(v1,q.kind);if(isNaN(v))return null;
@@ -939,10 +974,269 @@ function finish(){
   window.scrollTo(0,0);
 }
 
+/* ======================= duelo ======================= */
+/* Regra: a mesma conta aparece para os dois. Quem acerta primeiro leva a rodada; quem erra fica de fora até a próxima.
+   Contra o robô tudo roda aqui. Online, os navegadores se ligam direto (PeerJS / WebRTC); quem cria a sala é o juiz:
+   sorteia as contas, recebe os tempos e decide cada rodada. */
+const DUEL_N=10;
+const BOTS=[
+  {name:'Aprendiz',  lv:[1,1],f:2.2, acc:.70},
+  {name:'Estudante', lv:[1,2],f:1.8, acc:.78},
+  {name:'Calculista',lv:[1,2],f:1.5, acc:.84},
+  {name:'Contador',  lv:[2,3],f:1.3, acc:.88},
+  {name:'Ábaco',     lv:[2,3],f:1.1, acc:.91},
+  {name:'Mestre',    lv:[2,4],f:.95, acc:.94},
+  {name:'Prodígio',  lv:[3,4],f:.8,  acc:.96},
+  {name:'Lenda',     lv:[3,4],f:.65, acc:.98}];
+const PEER_SRC='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const PEER_SRI='sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';
+DB.duel=DB.duel||{unlocked:1,best:{}};
+let D=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+SFX.count=last=>{const t=ctx().currentTime;tone(last?hz(12):hz(7),t,last?.35:.15,{vol:.07,type:last?'sine':'triangle'})};
+SFX.opPoint=()=>{const t=ctx().currentTime;tone(hz(4),t,.14,{vol:.05,type:'triangle'});tone(hz(-1),t+.09,.22,{vol:.05,type:'triangle'})};
+
+function duelPool(lv,mod){return STAGES.filter(s=>s.tgt<=20&&(!lv||(s.lvl>=lv[0]&&s.lvl<=lv[1]))&&(!mod||mod==='all'||s.part===mod))}
+function duelGen(pool){const s=pick(pool),q=s.gen();q.tgt=s.tgt;q.from=s.title;return q}
+function lvRange(lv){return lv[0]===lv[1]?LEVELS[lv[0]].name:`${LEVELS[lv[0]].name} a ${LEVELS[lv[1]].name}`}
+function newDuel(mode,extra){duelCleanup();D=Object.assign({mode,n:DUEL_N,i:0,me:0,op:0,opName:'',q:null,mine:null,theirs:null,resolved:false,timers:[],log:[],streak:0,ended:false},extra||{})}
+function dTimer(fn,ms){const id=setTimeout(fn,ms);D.timers.push(id);return id}
+function clearRoundTimers(){if(!D)return;D.timers.forEach(clearTimeout);D.timers=[];D.grace=null;clearInterval(timerId)}
+function duelCleanup(){if(!D)return;const d=D;clearRoundTimers();D=null;try{d.conn&&d.conn.close()}catch(e){}try{d.peer&&d.peer.destroy()}catch(e){}}
+function myName(){return (DB.opt.nick||'').trim().slice(0,16)||'Jogador'}
+function send(m){try{if(D&&D.conn&&D.conn.open)D.conn.send(m)}catch(e){}}
+
+/* ---------- tela inicial do duelo ---------- */
+function duelo(){
+  duelCleanup();clearInterval(timerId);hstat();setNav('duelo');
+  const u=DB.opt.unlock?BOTS.length:DB.duel.unlocked;
+  app.innerHTML=`<div class="trainhead"><div><h2>Duelo</h2>
+    <p>A mesma conta aparece para os dois. Quem acerta primeiro leva a rodada; quem erra fica de fora até a próxima. ${DUEL_N} rodadas por partida.</p></div></div>
+  <div class="sect">Contra o robô</div>
+  <p class="muted" style="margin:4px 0 0">Vença um robô para liberar o próximo. Cada um responde mais rápido, erra menos e usa etapas mais difíceis.</p>
+  <div class="mods">${BOTS.map((b,i)=>{const ok=i<u,r=DB.duel.best[i];
+    return`<button class="mod bot ${ok?'':'locked'} ${r&&r.w?'won':''}" ${ok?`onclick="duelAI(${i})"`:'disabled'}>
+      <span class="ico">${i+1}</span><b>${b.name}</b>
+      <small>Etapas: ${lvRange(b.lv)} · responde em ~${dec(b.f,1)}× a meta · acerta ~${Math.round(b.acc*100)}%</small>
+      <span class="best">${ok?(r?`${r.w} vitória${r.w===1?'':'s'} · ${r.l} derrota${r.l===1?'':'s'}`:'Ainda não enfrentado'):'🔒 vença o robô anterior'}</span></button>`}).join('')}</div>
+  <div class="sect">Online com outra pessoa</div>
+  <div class="panel online">
+    <label class="field" for="nick">Seu nome no duelo <input id="nick" maxlength="16" autocomplete="nickname" value="${esc(DB.opt.nick||'')}" placeholder="ex.: Ana"></label>
+    <div class="onrow">
+      <div class="onbox"><b>Criar sala</b><span class="muted">Você escolhe o módulo e recebe um código para enviar.</span>
+        <label class="field" for="dMod">Módulo <select id="dMod"><option value="all">Geral (todas as operações)</option>${PARTS.map(p=>`<option value="${p.key}">${p.name}</option>`).join('')}</select></label>
+        <button class="primary" onclick="hostRoom()">Criar sala</button></div>
+      <div class="onbox"><b>Entrar numa sala</b><span class="muted">Digite o código de 5 letras que recebeu.</span>
+        <label class="field" for="dCode">Código <input id="dCode" class="codein" maxlength="5" autocomplete="off" placeholder="ABCDE"></label>
+        <button onclick="joinRoom()">Entrar</button></div>
+    </div>
+    <p class="muted small">Como funciona: os dois navegadores se conectam diretamente. Um servidor público e gratuito do PeerJS só apresenta um ao outro pelo código da sala; as contas e respostas não passam por ele. Como em toda conexão direta, cada jogador pode descobrir o endereço IP do outro, então jogue com quem você conhece.</p>
+  </div>`;
+  const ci=document.getElementById('dCode');ci.addEventListener('input',()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+  ci.addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
+  window.scrollTo(0,0);
+}
+
+/* ---------- contagem e rodada ---------- */
+function countdown(cb){
+  let k=3;const draw=()=>{app.innerHTML=`<div class="countdown"><span class="muted">Você × ${esc(D.opName)}</span><b>${k||'Já!'}</b><span class="muted">${D.n} rodadas · acerte primeiro</span></div>`;sfx('count',k===0)};
+  draw();const step=()=>{if(!D)return;k--;if(k<0)return cb();draw();dTimer(step,k===0?550:800)};dTimer(step,800);
+}
+function inputsFor(q){return q.kind==='qr'
+  ?`<label>Quociente<input id="in1" class="small" inputmode="numeric" autocomplete="off"></label><label>Resto<input id="in2" class="small" inputmode="numeric" autocomplete="off"></label>`
+  :`<input id="in1" aria-label="Sua resposta" autocomplete="off" inputmode="${q.kind==='int'?'numeric':'text'}" placeholder="${q.kind==='frac'?'ex.: 1 3/8':q.kind==='dec'?'ex.: 0,375':''}">`}
+function beginRound(q){
+  D.q=q;D.mine=null;D.theirs=null;D.resolved=false;D.limit=Math.max(8,q.tgt*3);D.t0=performance.now();
+  app.innerHTML=`<div class="duel">
+    <div class="duelbar">
+      <div class="pl me"><span class="nm">Você</span><b class="sc" id="scMe">${D.me}</b><span class="st" id="stMe"></span></div>
+      <div class="vs"><span>Rodada</span><b>${D.i}/${D.n}</b><button class="ghost" onclick="duelQuit()">Sair</button></div>
+      <div class="pl op"><span class="nm">${esc(D.opName)}</span><b class="sc" id="scOp">${D.op}</b><span class="st thinking" id="stOp">pensando</span></div>
+    </div>
+    <div class="qbox" id="qbox"><div class="qsub"><span class="from">${esc(q.from)}</span>${D.streak>=2?`<span class="streak">Sequência ×${D.streak}</span>`:''}</div>
+      ${q.html}
+      <div class="ans">${inputsFor(q)}<button class="primary" id="send" onclick="duelAnswer()">Responder ↵</button></div>
+      <div class="timer" title="Tempo da rodada: ${Math.round(D.limit)} s"><i id="tbar"></i></div>
+      <div class="fb" id="fb" aria-live="polite"></div></div></div>`;
+  const in1=document.getElementById('in1');in1.focus();
+  app.querySelectorAll('.qbox input').forEach(el=>el.addEventListener('keydown',e=>{
+    if(e.key.length===1&&/[\d,./ ]/.test(e.key))sfx('key');
+    if(e.key==='Enter'){e.preventDefault();if(q.kind==='qr'&&el.id==='in1'&&!document.getElementById('in2').value){document.getElementById('in2').focus();return}duelAnswer()}}));
+  clearInterval(timerId);
+  timerId=setInterval(()=>{const el=document.getElementById('tbar');if(!el||!D||D.resolved)return;const s=(performance.now()-D.t0)/1000;
+    el.style.width=Math.min(100,s/D.limit*100)+'%';el.style.background=s>D.limit*.66?'var(--warn)':'var(--accent)'},100);
+}
+function lockInputs(){app.querySelectorAll('.qbox input,#send').forEach(el=>el.disabled=true)}
+function setSt(id,html,cls){const el=document.getElementById(id);if(el){el.className='st '+(cls||'');el.innerHTML=html}}
+function duelAnswer(){
+  if(!D||!D.q||D.resolved||D.mine)return;
+  const r=check(D.q);const box=document.getElementById('qbox');
+  if(!r){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');return}
+  const t=(performance.now()-D.t0)/1000;D.mine={ok:r.ok,t,given:r.given};lockInputs();
+  setSt('stMe',r.ok?`✔ ${dec(t,1)} s`:'✘ errou',r.ok?'good':'bad');if(!r.ok)sfx('bad');
+  if(D.mode==='guest'){send({t:'ans',i:D.i,ok:r.ok,time:t});if(r.ok)setSt('stMe',`✔ ${dec(t,1)} s · aguardando`,'good');return}
+  if(D.mode==='host')send({t:'peer',i:D.i,ok:r.ok});
+  hostCheck();
+}
+function opAnswered(ok,t){
+  if(!D||D.resolved||D.theirs)return;D.theirs={ok,t};
+  setSt('stOp',ok?'✔ acertou':'✘ errou',ok?'good':'bad');hostCheck();
+}
+function decideAuto(){const m=D.mine,o=D.theirs;
+  if(m&&m.ok&&(!o||!o.ok||m.t<=o.t))return'me';if(o&&o.ok)return'op';return null}
+function hostCheck(){
+  const m=D.mine,o=D.theirs;
+  if(D.mode==='ai'){ // tempo real: quem acerta primeiro leva na hora
+    if(m&&m.ok)return hostResolve('me');
+    if(o&&o.ok)return hostResolve('op');
+    if(m&&o)return hostResolve(null);return}
+  if(m&&o)return hostResolve(decideAuto()); // online: decide pelos tempos medidos em cada aparelho
+  if(((m&&m.ok)||(o&&o.ok))&&!D.grace)D.grace=dTimer(()=>hostResolve(decideAuto()),900); // margem para a resposta do outro chegar pela rede
+}
+function scheduleBot(){
+  const b=BOTS[D.bot],t=D.q.tgt*b.f*(.65+Math.random()*.7),ok=Math.random()<b.acc;
+  dTimer(()=>opAnswered(ok,t),t*1000);
+}
+function hostNextRound(){
+  if(!D)return;if(D.i>=D.n)return hostEnd();
+  D.i++;const q=duelGen(D.pool);beginRound(q);
+  if(D.mode==='host')send({t:'q',i:D.i,q:{html:q.html,steps:q.steps,kind:q.kind,ans:q.ans,alts:q.alts,cents:q.cents,tgt:q.tgt,from:q.from}});
+  if(D.mode==='ai')scheduleBot();
+  dTimer(()=>hostResolve(decideAuto()),D.limit*1000+(D.mode==='host'?900:0));
+}
+function hostResolve(w){
+  if(!D||D.resolved)return;D.resolved=true;clearRoundTimers();
+  if(w==='me')D.me++;if(w==='op')D.op++;
+  if(D.mode==='host')send({t:'round',i:D.i,w:w==='me'?'host':w==='op'?'guest':null,score:[D.me,D.op],ht:D.mine&&D.mine.t,gt:D.theirs&&D.theirs.t});
+  showRoundResult(w,D.theirs&&D.theirs.t);
+  dTimer(hostNextRound,2300);
+}
+function showRoundResult(w,opT){
+  D.log.push({q:D.q,w,mt:D.mine&&D.mine.ok?D.mine.t:null,ot:opT??null,given:D.mine&&D.mine.given});
+  lockInputs();const fb=document.getElementById('fb');if(!fb)return;
+  document.getElementById('scMe').textContent=D.me;document.getElementById('scOp').textContent=D.op;
+  if(!D.theirs)setSt('stOp','—','');
+  const ans=ansText(D.q);
+  if(w==='me'){D.streak++;sfx('ok',D.streak,D.mine&&D.mine.t<=D.q.tgt/2);if(D.streak%5===0)sfx('milestone');
+    fb.className='fb ok';fb.innerHTML=`<b class="big">Ponto seu!</b> <span class="muted">${dec(D.mine.t,1)} s${opT!=null&&D.theirs&&D.theirs.ok?` contra ${dec(opT,1)} s`:''}</span>`;
+    document.getElementById('scMe').classList.add('bump')}
+  else{D.streak=0;
+    if(w==='op'){sfx('opPoint');document.getElementById('scOp').classList.add('bump')}
+    fb.className=w==='op'?'fb bad':'fb tip';
+    fb.innerHTML=`<b class="big">${w==='op'?`Ponto de ${esc(D.opName)}${opT!=null?` (${dec(opT,1)} s)`:''}`:'Ninguém pontuou'}</b> <span class="muted">Resposta: ${ans}</span>
+      <details><summary>Ver passo a passo</summary><ol class="steps">${D.q.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>`}
+}
+function hostEnd(){if(D.mode==='host')send({t:'end',score:[D.me,D.op]});showDuelEnd()}
+function showDuelEnd(){
+  clearRoundTimers();D.ended=true;
+  const res=D.me>D.op?'win':D.me<D.op?'lose':'draw';let extra='';
+  if(D.mode==='ai'){const b=DB.duel.best[D.bot]||{w:0,l:0,d:0};if(res==='win')b.w++;else if(res==='lose')b.l++;else b.d=(b.d||0)+1;DB.duel.best[D.bot]=b;
+    if(res==='win'&&D.bot+1<BOTS.length&&DB.duel.unlocked<D.bot+2){DB.duel.unlocked=D.bot+2;extra=`<br><b>Novo adversário liberado: robô ${BOTS[D.bot+1].name}.</b>`;sfx('unlock')}save()}
+  sfx('finish',res==='win'?3:res==='draw'?1:0);
+  const nextBot=D.mode==='ai'&&res==='win'&&D.bot+1<BOTS.length;
+  app.innerHTML=`<div class="panel result">
+    <h2>${res==='win'?'Vitória!':res==='lose'?'Derrota':'Empate'}</h2>
+    <div class="final"><span>Você</span><b>${D.me} × ${D.op}</b><span>${esc(D.opName)}</span></div>
+    <p>${res==='win'?'Você acertou primeiro mais vezes.':res==='lose'?'Desta vez o adversário foi mais rápido. Reveja o passo a passo das rodadas perdidas.':'Mesma pontuação. Que tal desempatar?'}${extra}</p>
+    <div class="row"><button onclick="duelo()">← Duelo</button>
+      <button onclick="rematch()">↻ Revanche</button>
+      ${nextBot?`<button class="primary" onclick="duelAI(${D.bot+1})">Próximo robô ▶</button>`:''}</div>
+    <div id="onStatus" class="muted" aria-live="polite"></div>
+    <div class="review">${D.log.map((r,k)=>`<div class="${r.w==='me'?'':'x'}">${k+1}. ${r.w==='me'?'✔ seu':r.w==='op'?'✘ dele':'— ninguém'} · ${r.q.html.replace(/<span class="frac"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<\/div><div>(?!−)/g,' + ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/↓.*|↑.*|qual número falta\?|em decimal.*/,'').trim().replace(/ \?$/,'')} → ${ansText(r.q)}${r.mt!=null?` · você ${dec(r.mt,1)} s`:''}${r.ot!=null?` · ${esc(D.opName)} ${dec(r.ot,1)} s`:''}</div>`).join('')}</div></div>`;
+  window.scrollTo(0,0);
+}
+function rematch(){
+  if(!D)return duelo();
+  if(D.mode==='ai')return duelAI(D.bot);
+  if(!D.conn||!D.conn.open)return onlineError('A conexão com a outra pessoa caiu. Crie uma sala nova.');
+  if(D.mode==='host')return startOnlineMatch();
+  send({t:'rematch'});const s=document.getElementById('onStatus');if(s)s.textContent='Pedido de revanche enviado. Esperando a outra pessoa…';
+}
+function duelQuit(){
+  if(D&&(D.mode!=='ai')&&!D.ended&&!confirm('Sair da partida? A outra pessoa vai ver que você saiu.'))return;
+  duelCleanup();duelo();
+}
+function duelAI(i){const b=BOTS[i];newDuel('ai',{bot:i,opName:'Robô '+b.name,pool:duelPool(b.lv)});countdown(hostNextRound)}
+
+/* ---------- online (PeerJS) ---------- */
+function loadPeer(){return new Promise((res,rej)=>{
+  if(window.Peer)return res();
+  const s=document.createElement('script');s.src=PEER_SRC;s.integrity=PEER_SRI;s.crossOrigin='anonymous';
+  s.onload=()=>res();s.onerror=()=>rej(new Error('Não consegui carregar o módulo online. Confira a internet.'));document.head.appendChild(s)})}
+const CODE_CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from({length:5},()=>CODE_CH[R(0,CODE_CH.length-1)]).join('');
+function saveNick(){const el=document.getElementById('nick');if(el){DB.opt.nick=el.value.trim().slice(0,16);save()}}
+function onlineScreen(title,body,code){
+  app.innerHTML=`<div class="panel result online-wait"><h2>${title}</h2>${code?`<div class="code" aria-label="Código da sala">${code}</div>
+    <div class="row"><button onclick="copyCode('${code}')">Copiar código</button></div>`:''}<p id="onStatus" aria-live="polite">${body}</p>
+    <div class="row"><button onclick="duelCleanup();duelo()">Cancelar</button></div></div>`}
+function copyCode(c){navigator.clipboard&&navigator.clipboard.writeText(c).then(()=>{const s=document.getElementById('onStatus');if(s)s.textContent='Código copiado. Envie para a outra pessoa.'},()=>{})}
+function onlineError(msg){duelCleanup();app.innerHTML=`<div class="panel result"><h2>Duelo online</h2><p>${esc(msg)}</p><div class="row"><button class="primary" onclick="duelo()">← Voltar ao Duelo</button></div></div>`}
+function wire(c){
+  c.on('data',m=>{try{onMsg(m)}catch(e){}});
+  c.on('close',()=>{if(!D||D.conn!==c)return;if(D.ended){const s=document.getElementById('onStatus');if(s)s.textContent='A outra pessoa saiu da sala.';D.conn=null}else onlineError('A outra pessoa saiu da partida.')});
+  c.on('error',()=>{if(D&&D.conn===c&&!D.ended)onlineError('A conexão caiu no meio da partida.')});
+}
+async function hostRoom(){
+  saveNick();const mod=document.getElementById('dMod').value;
+  newDuel('host',{mod,pool:duelPool(null,mod)});const d=D;
+  onlineScreen('Sala criada','Preparando a sala…');
+  try{await loadPeer()}catch(e){return onlineError(e.message)}
+  if(D!==d)return;
+  const open=()=>{const code=newCode();const peer=new Peer('calcrap-'+code,{debug:0});d.peer=peer;
+    peer.on('open',()=>{if(D!==d)return;onlineScreen('Sala criada',`Envie este código para a outra pessoa. Módulo: <b>${mod==='all'?'Geral':esc(PARTS.find(p=>p.key===mod).name)}</b>. Esperando ela entrar…`,code)});
+    peer.on('connection',c=>{if(D!==d||d.conn){c.on('open',()=>c.close());return}d.conn=c;wire(c)});
+    peer.on('error',e=>{if(D!==d)return;if(e.type==='unavailable-id'){peer.destroy();open()}else if(!d.conn)onlineError('Não foi possível criar a sala ('+e.type+'). Tente de novo.')});};
+  open();
+}
+async function joinRoom(){
+  saveNick();const code=(document.getElementById('dCode').value||'').toUpperCase().trim();
+  if(!/^[A-Z0-9]{5}$/.test(code)){const ci=document.getElementById('dCode');ci.focus();ci.classList.add('shake');setTimeout(()=>ci.classList.remove('shake'),300);return}
+  newDuel('guest',{});const d=D;onlineScreen('Entrando na sala',`Conectando à sala <b>${code}</b>…`);
+  try{await loadPeer()}catch(e){return onlineError(e.message)}
+  if(D!==d)return;
+  const peer=new Peer({debug:0});d.peer=peer;
+  dTimer(()=>{if(D===d&&!d.opName)onlineError('Não consegui encontrar a sala a tempo. Confira o código e se a outra pessoa ainda está com a sala aberta.')},20000);
+  peer.on('open',()=>{if(D!==d)return;const c=peer.connect('calcrap-'+code,{reliable:true});d.conn=c;wire(c);c.on('open',()=>send({t:'hello',name:myName()}))});
+  peer.on('error',e=>{if(D!==d)return;onlineError(e.type==='peer-unavailable'?'Sala não encontrada. Confira o código.':'Não foi possível conectar ('+e.type+').')});
+}
+function startOnlineMatch(){
+  Object.assign(D,{i:0,me:0,op:0,log:[],q:null,streak:0,ended:false});clearRoundTimers();
+  send({t:'start',n:D.n});countdown(hostNextRound);
+}
+/* Tudo o que chega da outra pessoa é tratado como dado: o HTML das contas passa por uma lista de tags permitidas. */
+const ALLOWED=new Set(['DIV','SPAN','B','I','SUP','SUB','OL','LI','BR','CODE']);
+function cleanHTML(h){const t=document.createElement('template');t.innerHTML=String(h??'');
+  const walk=n=>{[...n.children].forEach(el=>{if(!ALLOWED.has(el.tagName)){el.replaceWith(document.createTextNode(el.textContent));return}
+    [...el.attributes].forEach(a=>{if(a.name!=='class')el.removeAttribute(a.name)});walk(el)})};walk(t.content);return t.innerHTML}
+const num=x=>{const v=Number(x);return Number.isFinite(v)?v:0};
+function sanitizeQ(q){q=q||{};const kind=['int','dec','frac','qr'].includes(q.kind)?q.kind:'int';
+  return{html:cleanHTML(q.html),steps:(Array.isArray(q.steps)?q.steps:[]).slice(0,12).map(cleanHTML),kind,
+    ans:kind==='frac'||kind==='qr'?[num(q.ans&&q.ans[0]),num(q.ans&&q.ans[1])||(kind==='frac'?1:0)]:num(q.ans),
+    alts:Array.isArray(q.alts)?q.alts.slice(0,4).map(num):undefined,cents:!!q.cents,tgt:Math.min(40,Math.max(3,num(q.tgt)||8)),from:String(q.from||'').slice(0,60)}}
+function onMsg(m){
+  if(!D||!m||typeof m!=='object')return;
+  switch(m.t){
+    case'hello':D.opName=String(m.name||'').slice(0,16)||'Oponente';
+      if(D.mode==='host'){send({t:'hello',name:myName()});startOnlineMatch()}
+      else{const s=document.getElementById('onStatus');if(s)s.innerHTML=`Conectado com <b>${esc(D.opName)}</b>. Começando…`}break;
+    case'start':if(D.mode!=='guest')break;Object.assign(D,{i:0,me:0,op:0,log:[],q:null,streak:0,ended:false,n:Math.min(30,Math.max(1,num(m.n)||DUEL_N))});clearRoundTimers();
+      countdown(()=>{if(D&&!D.q)app.innerHTML='<div class="countdown"><span class="muted">Sorteando a primeira conta…</span></div>'});break;
+    case'q':if(D.mode!=='guest')break;clearRoundTimers();D.i=num(m.i);beginRound(sanitizeQ(m.q));break;
+    case'ans':if(D.mode==='host'&&num(m.i)===D.i&&D.q)opAnswered(!!m.ok,Math.min(D.limit,Math.max(.3,num(m.time))));break;
+    case'peer':if(D.mode==='guest'&&num(m.i)===D.i&&!D.resolved){D.theirs={ok:!!m.ok};setSt('stOp',m.ok?'✔ acertou':'✘ errou',m.ok?'good':'bad')}break;
+    case'round':if(D.mode!=='guest'||num(m.i)!==D.i||D.resolved)break;D.resolved=true;clearRoundTimers();
+      D.me=num(m.score&&m.score[1]);D.op=num(m.score&&m.score[0]);
+      showRoundResult(m.w==='guest'?'me':m.w==='host'?'op':null,m.ht!=null?num(m.ht):null);break;
+    case'end':if(D.mode!=='guest')break;D.me=num(m.score&&m.score[1]);D.op=num(m.score&&m.score[0]);showDuelEnd();break;
+    case'rematch':if(D.mode==='host'&&D.ended)startOnlineMatch();break;
+  }
+}
+
 /* ======================= ajustes ======================= */
 function openSettings(){const $=id=>document.getElementById(id);$('optUnlock').checked=DB.opt.unlock;$('optSound').checked=DB.opt.sound;$('optKeys').checked=DB.opt.keys;$('optN').value=DB.opt.n;$('optTheme').value=DB.opt.theme;$('settings').showModal()}
 function saveSettings(){const $=id=>document.getElementById(id);DB.opt.unlock=$('optUnlock').checked;DB.opt.sound=$('optSound').checked;DB.opt.keys=$('optKeys').checked;DB.opt.n=+$('optN').value;DB.opt.theme=$('optTheme').value;save();applyTheme();$('settings').close();home()}
-function resetAll(){if(confirm('Apagar todas as estrelas, recordes e o progresso?')){DB.stars={};DB.best={};DB.train={};save();document.getElementById('settings').close();home()}}
+function resetAll(){if(confirm('Apagar todas as estrelas, recordes e o progresso?')){DB.stars={};DB.best={};DB.train={};DB.duel={unlocked:1,best:{}};save();document.getElementById('settings').close();home()}}
 
 applyTheme();soundUI();home();
 </script>
