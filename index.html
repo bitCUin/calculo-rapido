@@ -193,6 +193,42 @@ dialog h3{margin-top:0}
 .qbox.paused .timer>i{opacity:.4}
 #pauseBtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:600px){.play-top .lbl{display:none}}
+/* ---------- XP, patentes e ranking ---------- */
+.profile{margin-bottom:6px}
+.prof{display:flex;flex-direction:column;gap:8px}
+.prof-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prof-name{font:700 20px var(--f-display)}
+.prof-sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.prof-sub b{color:var(--ink);font-family:var(--f-mono)}
+.xpbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .5s}
+.claim{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.tier{display:inline-block;font:700 12px var(--f-mono);border-radius:99px;padding:2px 10px;white-space:nowrap;border:1px solid transparent}
+.tier.t1{background:#f3e3d3;color:#7a4317;border-color:#e2c3a2}
+.tier.t2{background:#eceff3;color:#4a5566;border-color:#cfd6df}
+.tier.t3{background:#fbf0c9;color:#7a5a00;border-color:#ecd47e}
+.tier.t4{background:#dff4f1;color:#0f6b62;border-color:#a6dfd6}
+.tier.t5{background:#e3ecfd;color:#1d4ed8;border-color:#b3c9f7}
+.tier.t6{background:#0b2a6b;color:#ffd75e;border-color:#0b2a6b}
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.tiers>div{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.tiers small{color:var(--muted)}
+.xprules p{margin:6px 0}
+.xpgain{margin:10px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.xpplus{font:700 28px var(--f-mono);color:var(--accent);animation:pop .4s}
+.seg{display:flex;gap:4px;background:var(--accent-2);border-radius:11px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--accent);font-weight:600;padding:6px 14px}
+.seg button.on{background:var(--paper);color:var(--ink)}
+.rktable{overflow-x:auto}
+.rk table{width:100%;border-collapse:collapse;font-size:15px}
+.rk th{text-align:left;font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rk td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rk .num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk td.nm{font-weight:700;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk tr.me td{background:var(--accent-2)}
+.pos{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;font:700 13px var(--f-mono);color:var(--muted)}
+.pos.p1{background:#f5c542;color:#3b2a00}.pos.p2{background:#cfd6df;color:#2b3442}.pos.p3{background:#e2a774;color:#3b1d05}
+.you{font:600 11px var(--f-mono);background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:1px 7px;margin-left:4px}
 /* ---------- duelo ---------- */
 .mod.bot .ico{background:var(--band);color:var(--band-ink)}
 .mod.bot.won .ico{background:var(--ok);color:var(--paper)}
@@ -999,7 +1035,7 @@ SFX.opPoint=()=>{const t=ctx().currentTime;tone(hz(4),t,.14,{vol:.05,type:'trian
 function duelPool(lv,mod){return STAGES.filter(s=>s.tgt<=20&&(!lv||(s.lvl>=lv[0]&&s.lvl<=lv[1]))&&(!mod||mod==='all'||s.part===mod))}
 function duelGen(pool){const s=pick(pool),q=s.gen();q.tgt=s.tgt;q.from=s.title;return q}
 function lvRange(lv){return lv[0]===lv[1]?LEVELS[lv[0]].name:`${LEVELS[lv[0]].name} a ${LEVELS[lv[1]].name}`}
-function newDuel(mode,extra){duelCleanup();D=Object.assign({mode,n:DUEL_N,i:0,me:0,op:0,opName:'',q:null,mine:null,theirs:null,resolved:false,timers:[],log:[],streak:0,ended:false},extra||{})}
+function newDuel(mode,extra){duelCleanup();D=Object.assign({mode,n:DUEL_N,i:0,me:0,op:0,opName:'',q:null,mine:null,theirs:null,resolved:false,timers:[],log:[],streak:0,best:0,ended:false},extra||{})}
 function dTimer(fn,ms){const id=setTimeout(fn,ms);D.timers.push(id);return id}
 function clearRoundTimers(){if(!D)return;D.timers.forEach(clearTimeout);D.timers=[];D.grace=null;clearInterval(timerId)}
 function duelCleanup(){if(!D)return;const d=D;clearRoundTimers();D=null;try{d.conn&&d.conn.close()}catch(e){}try{d.peer&&d.peer.destroy()}catch(e){}}
@@ -1011,7 +1047,8 @@ function duelo(){
   duelCleanup();clearInterval(timerId);hstat();setNav('duelo');
   const u=DB.opt.unlock?BOTS.length:DB.duel.unlocked;
   app.innerHTML=`<div class="trainhead"><div><h2>Duelo</h2>
-    <p>A mesma conta aparece para os dois. Quem acerta primeiro leva a rodada; quem erra fica de fora até a próxima. ${DUEL_N} rodadas por partida.</p></div></div>
+    <p>A mesma conta aparece para os dois. Quem acerta primeiro leva a rodada; quem erra fica de fora até a próxima. ${DUEL_N} rodadas por partida. Cada partida rende XP para subir de nível e de patente.</p></div></div>
+  <div id="profile" class="panel profile"></div>
   <div class="sect">Contra o robô</div>
   <p class="muted" style="margin:4px 0 0">Vença um robô para liberar o próximo. Cada um responde mais rápido, erra menos e usa etapas mais difíceis.</p>
   <div class="mods">${BOTS.map((b,i)=>{const ok=i<u,r=DB.duel.best[i];
@@ -1034,7 +1071,7 @@ function duelo(){
   </div>`;
   const ci=document.getElementById('dCode');ci.addEventListener('input',()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
   ci.addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
-  window.scrollTo(0,0);
+  renderProfile();window.scrollTo(0,0);
 }
 
 /* ---------- contagem e rodada ---------- */
@@ -1117,7 +1154,7 @@ function showRoundResult(w,opT){
   document.getElementById('scMe').textContent=D.me;document.getElementById('scOp').textContent=D.op;
   if(!D.theirs)setSt('stOp','—','');
   const ans=ansText(D.q);
-  if(w==='me'){D.streak++;sfx('ok',D.streak,D.mine&&D.mine.t<=D.q.tgt/2);if(D.streak%5===0)sfx('milestone');
+  if(w==='me'){D.streak++;D.best=Math.max(D.best||0,D.streak);sfx('ok',D.streak,D.mine&&D.mine.t<=D.q.tgt/2);if(D.streak%5===0)sfx('milestone');
     fb.className='fb ok';fb.innerHTML=`<b class="big">Ponto seu!</b> <span class="muted">${dec(D.mine.t,1)} s${opT!=null&&D.theirs&&D.theirs.ok?` contra ${dec(opT,1)} s`:''}</span>`;
     document.getElementById('scMe').classList.add('bump')}
   else{D.streak=0;
@@ -1138,11 +1175,12 @@ function showDuelEnd(){
     <h2>${res==='win'?'Vitória!':res==='lose'?'Derrota':'Empate'}</h2>
     <div class="final"><span>Você</span><b>${D.me} × ${D.op}</b><span>${esc(D.opName)}</span></div>
     <p>${res==='win'?'Você acertou primeiro mais vezes.':res==='lose'?'Desta vez o adversário foi mais rápido. Reveja o passo a passo das rodadas perdidas.':'Mesma pontuação. Que tal desempatar?'}${extra}</p>
+    <div id="xpGain" class="xpgain" aria-live="polite"><span class="muted">Calculando XP…</span></div>
     <div class="row"><button onclick="duelo()">← Duelo</button>
       <button onclick="rematch()">↻ Revanche</button>
       ${nextBot?`<button class="primary" onclick="duelAI(${D.bot+1})">Próximo robô ▶</button>`:''}</div>
     <div id="onStatus" class="muted" aria-live="polite"></div>
-    <div class="review">${D.log.map((r,k)=>`<div class="${r.w==='me'?'':'x'}">${k+1}. ${r.w==='me'?'✔ seu':r.w==='op'?'✘ dele':'— ninguém'} · ${r.q.html.replace(/<span class="frac"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<\/div><div>(?!−)/g,' + ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/↓.*|↑.*|qual número falta\?|em decimal.*/,'').trim().replace(/ \?$/,'')} → ${ansText(r.q)}${r.mt!=null?` · você ${dec(r.mt,1)} s`:''}${r.ot!=null?` · ${esc(D.opName)} ${dec(r.ot,1)} s`:''}</div>`).join('')}</div></div>`;
+    <div class="review">${(()=>{const d=D;reportMatch(d.mode==='ai'?'ai':'online',d.bot,res==='lose'?'loss':res,d.me,d.op,d.best||0).then(r=>{if(D===d)showXpResult(r)});return''})()}${D.log.map((r,k)=>`<div class="${r.w==='me'?'':'x'}">${k+1}. ${r.w==='me'?'✔ seu':r.w==='op'?'✘ dele':'— ninguém'} · ${r.q.html.replace(/<span class="frac"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<\/div><div>(?!−)/g,' + ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/↓.*|↑.*|qual número falta\?|em decimal.*/,'').trim().replace(/ \?$/,'')} → ${ansText(r.q)}${r.mt!=null?` · você ${dec(r.mt,1)} s`:''}${r.ot!=null?` · ${esc(D.opName)} ${dec(r.ot,1)} s`:''}</div>`).join('')}</div></div>`;
   window.scrollTo(0,0);
 }
 function rematch(){
@@ -1201,7 +1239,7 @@ async function joinRoom(){
   peer.on('error',e=>{if(D!==d)return;onlineError(e.type==='peer-unavailable'?'Sala não encontrada. Confira o código.':'Não foi possível conectar ('+e.type+').')});
 }
 function startOnlineMatch(){
-  Object.assign(D,{i:0,me:0,op:0,log:[],q:null,streak:0,ended:false});clearRoundTimers();
+  Object.assign(D,{i:0,me:0,op:0,log:[],q:null,streak:0,best:0,ended:false});clearRoundTimers();
   send({t:'start',n:D.n});countdown(hostNextRound);
 }
 /* Tudo o que chega da outra pessoa é tratado como dado: o HTML das contas passa por uma lista de tags permitidas. */
@@ -1220,7 +1258,7 @@ function onMsg(m){
     case'hello':D.opName=String(m.name||'').slice(0,16)||'Oponente';
       if(D.mode==='host'){send({t:'hello',name:myName()});startOnlineMatch()}
       else{const s=document.getElementById('onStatus');if(s)s.innerHTML=`Conectado com <b>${esc(D.opName)}</b>. Começando…`}break;
-    case'start':if(D.mode!=='guest')break;Object.assign(D,{i:0,me:0,op:0,log:[],q:null,streak:0,ended:false,n:Math.min(30,Math.max(1,num(m.n)||DUEL_N))});clearRoundTimers();
+    case'start':if(D.mode!=='guest')break;Object.assign(D,{i:0,me:0,op:0,log:[],q:null,streak:0,best:0,ended:false,n:Math.min(30,Math.max(1,num(m.n)||DUEL_N))});clearRoundTimers();
       countdown(()=>{if(D&&!D.q)app.innerHTML='<div class="countdown"><span class="muted">Sorteando a primeira conta…</span></div>'});break;
     case'q':if(D.mode!=='guest')break;clearRoundTimers();D.i=num(m.i);beginRound(sanitizeQ(m.q));break;
     case'ans':if(D.mode==='host'&&num(m.i)===D.i&&D.q)opAnswered(!!m.ok,Math.min(D.limit,Math.max(.3,num(m.time))));break;
@@ -1233,10 +1271,127 @@ function onMsg(m){
   }
 }
 
+/* ======================= XP, patentes e ranking ======================= */
+/* Ranking global no Supabase (supabase/setup.sql). A chave "anon" é pública por natureza: quem protege os dados
+   são as regras do banco (RLS) e as funções que calculam o XP no servidor. Sem configuração, o XP fica só neste aparelho. */
+const SUPA={url:'',key:''};
+const SUPA_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const SUPA_SRI='sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
+DB.xp=DB.xp||{xp:0,w:0,l:0,d:0};
+/* Nível: nível N exige 50·N·(N−1) XP no total (100 para o 2, 300 para o 3, 1.000 para o 5, 4.500 para o 10…). */
+const xpFor=L=>50*L*(L-1);
+const levelOf=xp=>{let L=1;while(xpFor(L+1)<=xp)L++;return L};
+const TIERS=[[1,'Bronze','t1'],[5,'Prata','t2'],[10,'Ouro','t3'],[15,'Platina','t4'],[20,'Diamante','t5'],[30,'Mestre do Cálculo','t6']];
+const tierOf=L=>TIERS.reduce((a,t)=>L>=t[0]?t:a,TIERS[0]);
+const tierBadge=xp=>{const L=levelOf(xp),t=tierOf(L);return`<span class="tier ${t[2]}">${t[1]} · Nv ${L}</span>`};
+/* Mesmo cálculo da função record_match do servidor (serve para o XP local e para mostrar a previsão). */
+function xpGain(mode,bot,result,me,streak,bestBot){
+  let g;if(mode==='ai'){const b=Math.min(bot,bestBot);g=Math.round({win:20,draw:8,loss:4}[result]*(1+.25*b))+me}
+  else g={win:40,draw:15,loss:8}[result]+2*me;
+  if(streak>=10)g+=10;else if(streak>=5)g+=5;return Math.min(g,80)}
+let SB=null,ME=null;
+function loadScript(src,sri){return new Promise((res,rej)=>{if([...document.scripts].some(s=>s.src===src&&s.dataset.ok))return res();
+  const s=document.createElement('script');s.src=src;s.integrity=sri;s.crossOrigin='anonymous';
+  s.onload=()=>{s.dataset.ok='1';res()};s.onerror=()=>rej(new Error('Não consegui carregar o ranking. Confira a internet.'));document.head.appendChild(s)})}
+const rankingOn=()=>!!(SUPA.url&&SUPA.key);
+async function sbReady(){
+  if(!rankingOn())throw new Error('O ranking global ainda não foi ativado.');
+  if(SB)return SB;await loadScript(SUPA_SRC,SUPA_SRI);
+  const sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'calcrap-auth'}});
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){const {error}=await sb.auth.signInAnonymously();if(error)throw new Error('Não consegui entrar no ranking ('+error.message+').')}
+  return SB=sb;
+}
+async function loadMe(){const sb=await sbReady();const {data:{user}}=await sb.auth.getUser();
+  const {data,error}=await sb.from('players').select('*').eq('id',user.id).maybeSingle();if(error)throw new Error(error.message);
+  ME=data;if(ME){DB.opt.nick=ME.name;save()}return ME}
+function errMsg(e){const m=(e&&e.message)||String(e);
+  if(/nome em uso/.test(m))return'Esse nome já está em uso. Escolha outro.';
+  if(/nome inválido/.test(m))return'Use de 3 a 16 caracteres: letras, números, espaço, ponto, hífen ou sublinhado.';
+  if(/rápida demais/.test(m))return'Esta partida terminou rápido demais depois da anterior e não contou XP.';
+  if(/Failed to fetch|NetworkError/i.test(m))return'Sem conexão com o ranking agora. Tente de novo em instantes.';
+  return m}
+function weekStart(){const d=new Date();d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
+function profileHTML(xp,p,extra){
+  const L=levelOf(xp),lo=xpFor(L),hi=xpFor(L+1),pct=Math.round((xp-lo)/(hi-lo)*100);
+  return`<div class="prof"><div class="prof-top"><b class="prof-name">${esc(p.name)}</b>${tierBadge(xp)}</div>
+    <div class="xpbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso até o próximo nível"><i style="width:${pct}%"></i></div>
+    <div class="prof-sub"><span><b>${N(xp)} XP</b> · faltam ${N(hi-xp)} para o nível ${L+1}</span><span>${p.w} vitória${p.w===1?'':'s'} · ${p.l} derrota${p.l===1?'':'s'} · ${p.d} empate${p.d===1?'':'s'}</span></div>
+    ${extra||''}</div>`}
+async function renderProfile(){
+  const el=document.getElementById('profile');if(!el)return;
+  const local=note=>profileHTML(DB.xp.xp,{name:myName(),w:DB.xp.w,l:DB.xp.l,d:DB.xp.d},`<p class="muted small">${note}</p><div class="row" style="justify-content:flex-start"><button onclick="ranking()">Patentes e ranking</button></div>`);
+  if(!rankingOn()){el.innerHTML=local('O ranking com todos os jogadores ainda está sendo ativado. Seu XP fica salvo neste aparelho por enquanto.');return}
+  el.innerHTML=local('Conectando ao ranking…');
+  try{await loadMe()}catch(e){if(document.getElementById('profile'))el.innerHTML=local(esc(errMsg(e)));return}
+  if(!document.getElementById('profile'))return;
+  if(!ME){el.innerHTML=`<div class="prof"><b class="prof-name">Entre no ranking</b>
+    <p class="muted small" style="margin:4px 0 10px">Escolha o nome que aparece para todos os jogadores. Não use seu nome completo. Você não precisa de e-mail nem senha: o ranking reconhece este navegador.</p>
+    <div class="claim"><label class="field" for="rkName">Nome no ranking <input id="rkName" maxlength="16" autocomplete="nickname" value="${esc(DB.opt.nick||'')}" placeholder="ex.: Ana_Calcula"></label>
+    <button class="primary" onclick="claimName()">Entrar no ranking</button></div><p id="rkMsg" class="muted small" aria-live="polite"></p></div>`;
+    document.getElementById('rkName').addEventListener('keydown',e=>{if(e.key==='Enter')claimName()});return}
+  el.innerHTML=profileHTML(ME.xp,{name:ME.name,w:ME.wins,l:ME.losses,d:ME.draws},
+    `<div class="row" style="justify-content:flex-start"><button class="primary" onclick="ranking()">Ver ranking</button><button onclick="renameForm()">Trocar nome</button></div>`);
+}
+function renameForm(){const el=document.getElementById('profile');el.innerHTML=`<div class="prof"><b class="prof-name">Trocar nome</b>
+  <div class="claim"><label class="field" for="rkName">Novo nome <input id="rkName" maxlength="16" value="${esc(ME?ME.name:'')}"></label>
+  <button class="primary" onclick="claimName()">Salvar</button><button onclick="renderProfile()">Cancelar</button></div><p id="rkMsg" class="muted small" aria-live="polite"></p></div>`}
+async function claimName(){
+  const n=document.getElementById('rkName').value.trim(),st=document.getElementById('rkMsg');st.textContent='Salvando…';
+  try{const sb=await sbReady();const {data,error}=await sb.rpc('set_name',{p_name:n});if(error)throw error;ME=data;DB.opt.nick=data.name;save();renderProfile()}
+  catch(e){st.textContent=errMsg(e)}
+}
+/* Fim de partida: registra o resultado; no ranking o XP vem calculado pelo servidor. */
+async function reportMatch(mode,bot,result,me,op,streak){
+  const local=xpGain(mode,bot||0,result,me,streak,Math.max(0,DB.duel.unlocked-1)),prevLocal=DB.xp.xp;
+  DB.xp.xp+=local;DB.xp[{win:'w',loss:'l',draw:'d'}[result]]++;save();
+  if(!rankingOn()||!ME)return{gained:local,before:prevLocal,after:DB.xp.xp,local:true};
+  try{const before=ME.xp;const {data,error}=await SB.rpc('record_match',{p_mode:mode,p_bot:bot||0,p_result:result,p_me:me,p_op:op,p_streak:streak});
+    if(error)throw error;ME=data;return{gained:data.xp-before,before,after:data.xp}}
+  catch(e){return{gained:0,error:errMsg(e)}}
+}
+function showXpResult(r){
+  const el=document.getElementById('xpGain');if(!el||!r)return;
+  if(r.error){el.innerHTML=`<span class="muted">${esc(r.error)}</span>`;return}
+  const L0=levelOf(r.before),L1=levelOf(r.after),up=L1>L0,t0=tierOf(L0),t1=tierOf(L1);
+  el.innerHTML=`<b class="xpplus">+${r.gained} XP</b> ${tierBadge(r.after)}${up?`<br><b>Subiu para o nível ${L1}!${t1!==t0?` Nova patente: ${t1[1]}.`:''}</b>`:''}${r.local?`<br><span class="muted small">${rankingOn()?'Entre no ranking para esse XP contar para todos.':'XP salvo neste aparelho.'}</span>`:''}`;
+  if(up)setTimeout(()=>{sfx('finish',3);sfx('unlock')},700);
+}
+async function ranking(scope='all'){
+  duelCleanup();clearInterval(timerId);setNav('duelo');
+  const legend=`<div class="sect">Patentes</div><div class="tiers">${TIERS.map((t,k)=>{const nx=TIERS[k+1];return`<div><span class="tier ${t[2]}">${t[1]}</span><small>nível ${t[0]}${nx?`–${nx[0]-1}`:'+'} · a partir de ${N(xpFor(t[0]))} XP</small></div>`}).join('')}</div>
+    <div class="sect">Como ganhar XP</div><div class="panel xprules">
+    <p><b>Contra robô:</b> vitória 20 XP, empate 8, derrota 4, multiplicado pelo nível do robô (Aprendiz ×1 até Lenda ×2,75), mais 1 XP por rodada vencida.</p>
+    <p><b>Online:</b> vitória 40 XP, empate 15, derrota 8, mais 2 XP por rodada vencida.</p>
+    <p><b>Sequência:</b> +5 XP por 5 acertos seguidos na partida e +10 por 10. Máximo de 80 XP por partida e 3.000 por dia.</p></div>`;
+  app.innerHTML=`<div class="trainhead"><div><h2>Ranking do duelo</h2><p>${scope==='week'?'XP ganho desde segunda-feira (horário UTC). Zera toda semana.':'Todo o XP já conquistado nos duelos.'}</p></div>
+    <div class="seg" role="tablist"><button role="tab" aria-selected="${scope==='all'}" class="${scope==='all'?'on':''}" onclick="ranking('all')">Geral</button><button role="tab" aria-selected="${scope==='week'}" class="${scope==='week'?'on':''}" onclick="ranking('week')">Esta semana</button></div></div>
+    <div class="panel rk" id="rk"><p class="muted">Carregando o ranking…</p></div>
+    <div class="row" style="justify-content:flex-start"><button onclick="duelo()">← Duelo</button></div>${legend}`;
+  const box=document.getElementById('rk');
+  if(!rankingOn()){box.innerHTML=`<p>O ranking com todos os jogadores ainda está sendo ativado.</p>${profileHTML(DB.xp.xp,{name:myName(),w:DB.xp.w,l:DB.xp.l,d:DB.xp.d},'<p class="muted small">Seu XP neste aparelho.</p>')}`;return}
+  try{
+    const sb=await sbReady();if(!ME)await loadMe().catch(()=>{});
+    const col=scope==='week'?'xp_week':'xp';
+    let q=sb.from('players').select('id,name,xp,xp_week,wins,losses,draws').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(50);
+    if(scope==='week')q=q.eq('week_start',weekStart()).gt('xp_week',0);
+    const {data,error}=await q;if(error)throw error;
+    if(!document.getElementById('rk'))return;
+    let foot='';
+    if(ME&&!data.some(r=>r.id===ME.id)){const mine=scope==='week'?(ME.week_start===weekStart()?ME.xp_week:0):ME.xp;
+      let c=sb.from('players').select('id',{count:'exact',head:true}).gt(col,mine);if(scope==='week')c=c.eq('week_start',weekStart());
+      const {count}=await c;foot=`<p class="muted">Sua posição: <b>#${(count||0)+1}</b> com ${N(mine)} XP${scope==='week'?' nesta semana':''}.</p>`}
+    if(!ME)foot+=`<p class="muted small">Você ainda não está no ranking. Escolha um nome na aba Duelo.</p>`;
+    box.innerHTML=data.length?`<div class="rktable"><table><thead><tr><th>#</th><th>Jogador</th><th>Patente</th><th class="num">XP${scope==='week'?' na semana':''}</th><th class="num">V · D · E</th></tr></thead><tbody>
+      ${data.map((r,k)=>`<tr class="${ME&&r.id===ME.id?'me':''}"><td><span class="pos p${k+1}">${k+1}</span></td><td class="nm">${esc(r.name)}${ME&&r.id===ME.id?' <span class="you">você</span>':''}</td><td>${tierBadge(r.xp)}</td><td class="num">${N(scope==='week'?r.xp_week:r.xp)}</td><td class="num">${r.wins} · ${r.losses} · ${r.draws}</td></tr>`).join('')}
+      </tbody></table></div>${foot}`:`<p>${scope==='week'?'Ninguém ganhou XP nesta semana ainda. Seja o primeiro.':'Ninguém no ranking ainda. Seja o primeiro.'}</p>${foot}`;
+  }catch(e){const b=document.getElementById('rk');if(b)b.innerHTML=`<p>${esc(errMsg(e))}</p>`}
+}
+
 /* ======================= ajustes ======================= */
 function openSettings(){const $=id=>document.getElementById(id);$('optUnlock').checked=DB.opt.unlock;$('optSound').checked=DB.opt.sound;$('optKeys').checked=DB.opt.keys;$('optN').value=DB.opt.n;$('optTheme').value=DB.opt.theme;$('settings').showModal()}
 function saveSettings(){const $=id=>document.getElementById(id);DB.opt.unlock=$('optUnlock').checked;DB.opt.sound=$('optSound').checked;DB.opt.keys=$('optKeys').checked;DB.opt.n=+$('optN').value;DB.opt.theme=$('optTheme').value;save();applyTheme();$('settings').close();home()}
-function resetAll(){if(confirm('Apagar todas as estrelas, recordes e o progresso?')){DB.stars={};DB.best={};DB.train={};DB.duel={unlocked:1,best:{}};save();document.getElementById('settings').close();home()}}
+function resetAll(){if(confirm('Apagar todas as estrelas, recordes e o progresso?')){DB.stars={};DB.best={};DB.train={};DB.duel={unlocked:1,best:{}};DB.xp={xp:0,w:0,l:0,d:0};save();document.getElementById('settings').close();home()}}
 
 applyTheme();soundUI();home();
 </script>
