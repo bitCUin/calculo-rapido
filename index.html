@@ -376,6 +376,66 @@ dialog h3{margin-top:0}
 .cur-why.open .why-body{display:block}
 .why-body h3{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
 .why-body p{margin:8px 0;max-width:68ch;line-height:1.6}
+/* demonstração por premissas */
+.dm{padding:20px 22px}
+.dm-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dm-head .lab-title{margin-bottom:8px}
+.dm-count{font:700 12px var(--f-mono);color:var(--muted)}
+.dm-how{margin:0 0 14px;color:var(--muted);max-width:70ch;line-height:1.55}
+.dm-claim{border:1.5px dashed var(--accent);background:var(--accent-2);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.dm-claim span{font:700 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.dm-claim p{margin:4px 0 0;font:600 17px/1.45 var(--f-display)}
+.dm-prem{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:6px}
+.dm-g{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dm-g h4{margin:0 0 8px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.dm-g h4>span:last-child{display:flex;flex-direction:column}
+.dm-g h4 small{font-weight:500;color:var(--muted);font-size:12px}
+.dm-g ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.dm-g li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.42;padding:4px 5px;border-radius:8px;scroll-margin:90px}
+.dm-g li.used .pc::after{content:"✓";margin-left:3px}
+.pc{flex:none;display:inline-block;font:700 12px/1.5 var(--f-mono);border-radius:6px;padding:1px 6px;border:1px solid transparent;white-space:nowrap}
+button.pc{cursor:pointer;min-height:0}
+button.pc:hover{border-color:currentColor}
+.t-d{background:var(--accent-2);color:var(--accent)}
+.t-f{background:var(--warn-2);color:var(--warn)}
+.t-v{background:var(--ok-2);color:var(--ok)}
+.t-p{background:var(--paper);color:var(--muted);border-color:var(--line)}
+.flash{animation:dmflash 1.4s ease-out}
+@keyframes dmflash{0%,35%{background:color-mix(in srgb,var(--gold) 38%,transparent);box-shadow:0 0 0 2px var(--gold)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.dm-prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 10px}
+.dm-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .35s}
+.dm-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dm-step{display:grid;grid-template-columns:32px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;animation:dmin .35s ease-out;scroll-margin:90px}
+@keyframes dmin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dm-n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 14px var(--f-mono)}
+.dm-body{min-width:0}
+.dm-body>p{margin:4px 0 8px;line-height:1.5;font-size:15.5px}
+.dm-m{font:600 15px/1.55 var(--f-mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin-bottom:10px;overflow-x:auto}
+.dm-ask{font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.dm-ask.miss{color:var(--warn)}
+.dm-opts{display:flex;flex-direction:column;gap:6px}
+.dm-opts button{text-align:left;display:flex;gap:9px;align-items:flex-start;font-size:14px;padding:9px 11px;line-height:1.4;transition:transform .12s,border-color .12s}
+.dm-opts button:hover:not(:disabled){transform:translateX(3px)}
+.dm-opts button.wrong{opacity:.5;text-decoration:line-through;animation:shake .3s}
+.dm-opts button.right{border-color:var(--ok);background:var(--ok-2)}
+.dm-skip{background:none;border:0;color:var(--accent);font-size:13.5px;padding:6px 0 0;text-decoration:underline;text-underline-offset:3px}
+.dm-just{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--line);padding:2px 0 2px 11px;animation:dmin .3s ease-out}
+.dm-just.got{border-left-color:var(--ok)}
+.dm-just>span{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dm-just.got>span{color:var(--ok)}
+.dm-just div{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.42}
+.dm-ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.dm-ctrl .primary{font-size:16px;padding:11px 20px}
+.dm-mode{display:flex;gap:7px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
+.dm-mode input{width:17px;height:17px;accent-color:var(--accent)}
+.dm-end{margin-top:14px;text-align:center;background:var(--band);color:var(--band-ink);border-radius:var(--radius);padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:dmin .4s ease-out}
+.dm-end p{margin:4px 0 0;max-width:60ch;line-height:1.5}
+.qed{display:inline-block;font:800 30px var(--f-display);letter-spacing:.08em;border:3px solid var(--gold);color:var(--gold);border-radius:10px;padding:2px 14px;transform:rotate(-4deg);animation:stamp .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:rotate(-4deg) scale(2.2);opacity:0}to{transform:rotate(-4deg) scale(1);opacity:1}}
+.dm-qed{font:700 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted)}
+.dm-score{margin-top:6px;font-size:14px;color:var(--band-muted)}
+.dm-score b{color:var(--gold)}
+@media (max-width:600px){.dm{padding:16px 14px}.dm-step{grid-template-columns:1fr;gap:6px;padding:12px}.dm-n{width:26px;height:26px;font-size:13px}.dm-ctrl .primary{width:100%}.dm-claim p{font-size:16px}}
 .cur-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .cur-nav button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* widgets */
@@ -2383,14 +2443,14 @@ function curiosidades(id){
   const seen=Object.keys(DB.cur.seen).length,list=CUR.filter(c=>CUR_FILTER==='all'||c.tags.includes(CUR_FILTER));
   app.innerHTML=`<section class="cur-hero"><div><span class="cur-kicker">Curiosidades matemáticas</span>
       <h2>Por que isso dá certo?</h2>
-      <p>Enigmas, provas que cabem num desenho e as histórias por trás de fórmulas famosas da aritmética, da geometria e da álgebra. Mexa, tente descobrir e só depois revele o porquê.</p></div>
+      <p>Enigmas, provas que cabem num desenho e as histórias por trás de fórmulas famosas. Primeiro mexa e tente descobrir; depois siga a demonstração passo a passo, partindo de premissas simples e adivinhando por que cada passo vale.</p></div>
       <div class="cur-prog"><b>${seen}/${CUR.length}</b><span>descobertas</span><div class="xpbar light"><i style="width:${seen/CUR.length*100}%"></i></div></div></section>
     <div class="chips" role="tablist" aria-label="Filtrar curiosidades">${CUR_CATS.map(([k,n])=>`<button role="tab" aria-selected="${CUR_FILTER===k}" class="${CUR_FILTER===k?'on':''}" onclick="CUR_FILTER='${k}';curiosidades()">${n}</button>`).join('')}</div>
     <div class="cur-grid">${list.map(c=>`<button class="cur-card ${DB.cur.seen[c.id]?'seen':''}" onclick="curiosidades('${c.id}')">
       <span class="cur-art c-${c.tags[0]} ${glyphCls(c.glyph)}"><span>${c.glyph}</span></span>
       <span class="cur-body"><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span>
       <b>${c.title}</b><small>${c.hook}</small>
-      <span class="cur-go">${DB.cur.seen[c.id]?'✓ Descoberto · rever':'Investigar →'}</span></span></button>`).join('')}</div>
+      <span class="cur-go">${DB.cur.seen[c.id]?`✓ Demonstrado${DB.cur.dm&&DB.cur.dm[c.id]?` · ${DB.cur.dm[c.id].r}/${DB.cur.dm[c.id].n} de primeira`:''} · rever`:`Investigar · ${DEM[c.id]?DEM[c.id].s.length+' passos':''} →`}</span></span></button>`).join('')}</div>
     <p class="muted small cur-credit">Os enigmas dos camelos, dos pães, dos quatro quatros, do tabuleiro de xadrez e dos números amigos foram recontados com palavras próprias a partir de <i>O Homem que Calculava</i>, de Malba Tahan (1938), um livro que vale a pena ler inteiro.</p>`;
   markRoute('curiosidades');
   window.scrollTo(0,0);
@@ -2403,18 +2463,20 @@ function curOpen(id){
     <header class="cur-head"><span class="cur-art big c-${c.tags[0]} ${glyphCls(c.glyph)}"><span>${c.glyph}</span></span>
       <div><span class="cur-tags">${c.tags.map(t=>`<em class="tg-${t}">${CUR_CATS.find(x=>x[0]===t)[1]}</em>`).join('')}</span><h2>${c.title}</h2><p class="cur-hook">${c.hook}</p></div></header>
     <section class="panel cur-lab"><div class="lab-title">Experimente</div><div id="curW"></div></section>
+    ${DEM[id]?dmSection(id):''}
     <section class="cur-why ${seen?'open':''}" id="curWhy">
-      <button class="primary why-btn" onclick="curReveal('${id}')">${seen?'Ver de novo o porquê':'Pensou? Revelar o porquê'}</button>
-      <div class="why-body"><h3>Por que funciona</h3>${c.why}<h3>A história</h3>${c.hist}</div></section>
+      ${DEM[id]?'':`<button class="primary why-btn" onclick="curReveal('${id}')">${seen?'Ver de novo o porquê':'Pensou? Revelar o porquê'}</button>`}
+      <div class="why-body"><h3>${DEM[id]?'Em resumo':'Por que funciona'}</h3>${c.why}<h3>A história</h3>${c.hist}</div></section>
     <nav class="cur-nav"><button onclick="curiosidades('${prev.id}')">← ${prev.title}</button><button onclick="curiosidades('${next.id}')">${next.title} →</button></nav>
   </article>`;
+  if(DEM[id])dmStart(id);
   try{CURW[id](document.getElementById('curW'))}catch(e){document.getElementById('curW').textContent='Não foi possível carregar este desafio.'}
   markRoute('curiosidade-'+id);
   window.scrollTo(0,0);
 }
-function curReveal(id){const w=document.getElementById('curWhy');w.classList.add('open');
-  if(!DB.cur.seen[id]){DB.cur.seen[id]=1;save();queueSync();sfx('finish',2)}w.querySelector('.why-btn').textContent='Explicação aberta';
-  w.querySelector('.why-body').scrollIntoView({behavior:'smooth',block:'start'})}
+function curReveal(id,fromDm){const w=document.getElementById('curWhy');if(!w)return;w.classList.add('open');
+  if(!DB.cur.seen[id])DB.cur.seen[id]=1;save();queueSync();sfx('finish',2);if(fromDm)return;
+  const b=w.querySelector('.why-btn');if(b)b.textContent='Explicação aberta';w.querySelector('.why-body').scrollIntoView({behavior:'smooth',block:'start'})}
 const $q=(el,s)=>el.querySelector(s);
 /* ---------- desafios interativos ---------- */
 const CURW={
@@ -2800,6 +2862,337 @@ zenao(el){
 },
 });
 
+/* ---------- demonstrações por premissas ----------
+   Cada curiosidade é explicada como uma demonstração: primeiro as premissas (definições, fatos aceitos do problema
+   e verdades comuns que valem para tudo), depois passos curtos, cada um apoiado só no que já foi aceito ou mostrado.
+   d = definições · f = fatos aceitos · q = o que vamos mostrar · s = passos [texto, conta, justificativas]
+   Justificativas: D1, F2, V3 (premissas) ou p2 (um passo anterior). */
+const DM_V={
+  V1:'Duas coisas iguais a uma terceira são iguais entre si.',
+  V2:'Somando ou multiplicando coisas iguais pela mesma coisa, os resultados continuam iguais.',
+  V3:'Tirando ou dividindo coisas iguais pela mesma coisa, os resultados continuam iguais.',
+  V4:'Figuras que se encaixam perfeitamente uma sobre a outra têm a mesma medida.',
+  V5:'O todo é a soma das suas partes, e é maior que cada uma delas.',
+  V6:'Trocar a ordem ou o agrupamento não muda uma soma nem uma multiplicação.',
+  V7:'Multiplicar ou dividir uma soma é fazer isso com cada parte e somar: a × (b + c) = a × b + a × c.'
+};
+const DEM={
+camelos:{
+  d:['Uma fração como ⅓ quer dizer: dividir em 3 partes iguais e pegar 1.',
+     'Frações com o mesmo número de partes se somam somando as partes: 9/18 + 6/18 = 15/18.'],
+  f:['O pai deixou 35 camelos.','O testamento dá ½ ao mais velho, ⅓ ao do meio e ⅑ ao caçula.',
+     'Camelo não se divide: cada filho precisa receber um número inteiro.','Um viajante empresta 1 camelo, que precisa ser devolvido.'],
+  q:'Com um camelo emprestado, cada filho recebe um número inteiro, todos recebem mais do que receberiam com 35, e o camelo volta ao dono.',
+  s:[['Escrevemos as três frações com 18 partes iguais.','½ = 9/18 · ⅓ = 6/18 · ⅑ = 2/18',['D1']],
+     ['Somamos o que o testamento entrega.','9/18 + 6/18 + 2/18 = 17/18',['D2','F2']],
+     ['Então o testamento deixa um pedaço da herança sem dono.','18/18 − 17/18 = 1/18 sobrando',['V5','V3']],
+     ['Com 35, nenhuma parte dá número inteiro.','35 ÷ 2 = 17,5 · 35 ÷ 3 ≈ 11,67 · 35 ÷ 9 ≈ 3,89',['F1','F3']],
+     ['Com o camelo emprestado são 36, que se divide por 2, por 3 e por 9.','36 ÷ 2 = 18 · 36 ÷ 3 = 12 · 36 ÷ 9 = 4',['F4','D1']],
+     ['Cada filho recebe mais do que com 35.','18 > 17,5 · 12 > 11,67 · 4 > 3,89',['p4','p5']],
+     ['Os filhos levam 34. Sobram 2, que são o 1/18 sem dono: um volta ao viajante e o outro fica de pagamento.','18 + 12 + 4 = 34 · 36 − 34 = 2 = 36 ÷ 18',['V5','F4','p3']]]},
+paes:{
+  d:['Dividir igualmente: cada pessoa fica com a mesma quantidade.','Pagamento justo: cada moeda paga a mesma quantidade de comida entregue ao viajante.'],
+  f:['O viajante A tinha 5 pães e o viajante B tinha 3.','Os três comeram juntos todos os pães, em partes iguais.','Quem chegou pagou 8 moedas pela comida que recebeu.'],
+  q:'A divisão justa é 7 moedas para A e 1 moeda para B.',
+  s:[['Cortamos cada pão em 3 pedaços iguais, um para cada pessoa.','8 pães × 3 = 24 pedaços',['V5','F1']],
+     ['Cada pessoa comeu a mesma quantidade de pedaços.','24 ÷ 3 = 8 pedaços para cada um',['F2','D1']],
+     ['A tinha 15 pedaços e comeu 8: deu o resto ao viajante.','5 × 3 = 15 · 15 − 8 = 7 pedaços dados',['F1','V3']],
+     ['B tinha 9 pedaços e comeu 8.','3 × 3 = 9 · 9 − 8 = 1 pedaço dado',['F1','V3']],
+     ['O viajante recebeu 8 pedaços e pagou 8 moedas: cada pedaço vale 1 moeda.','8 moedas ÷ 8 pedaços = 1 moeda por pedaço',['F3','D2']],
+     ['Quem deu 7 pedaços recebe 7 moedas; quem deu 1 recebe 1.','A: 7 × 1 = 7 moedas · B: 1 × 1 = 1 moeda',['D2','V2']]]},
+quatro4:{
+  d:['Um número dividido por ele mesmo dá 1, e um número menos ele mesmo dá 0.','√4 = 2, porque 2 × 2 = 4.',
+     '4! (fatorial) = 4 × 3 × 2 × 1 = 24.','Juntar dois algarismos 4 forma o número 44.'],
+  f:['Cada expressão usa exatamente quatro algarismos 4, nem mais nem menos.','Valem + − × ÷, parênteses, raiz, fatorial e juntar algarismos.'],
+  q:'Dá para formar todos os números de 0 a 10 com exatamente quatro algarismos 4, e outros mais com raiz e fatorial.',
+  s:[['0, 1 e 2: algo menos ele mesmo e algo dividido por ele mesmo.','44 − 44 = 0 · 44 ÷ 44 = 1 · 4 ÷ 4 + 4 ÷ 4 = 2',['D1','D4']],
+     ['3 e 4: somamos e dividimos, ou fazemos uma parte valer zero.','(4 + 4 + 4) ÷ 4 = 3 · 4 + (4 − 4) × 4 = 4',['F2','D1']],
+     ['5, 6 e 7.','(4 × 4 + 4) ÷ 4 = 5 · 4 + (4 + 4) ÷ 4 = 6 · 44 ÷ 4 − 4 = 7',['F2','D4']],
+     ['8, 9 e 10.','4 + 4 + 4 − 4 = 8 · 4 + 4 + 4 ÷ 4 = 9 · (44 − 4) ÷ 4 = 10',['F2','D4']],
+     ['Com raiz e fatorial dá para ir mais longe.','√4 + √4 + 4 + 4 = 12 · 4! − 4 + 4 ÷ 4 = 21',['D2','D3']],
+     ['Conferindo: cada expressão tem exatamente quatro algarismos 4, então todas valem.',null,['F1']]]},
+xadrez:{
+  d:['Dobrar é multiplicar por 2.','2ⁿ é o 2 multiplicado por ele mesmo n vezes (2³ = 2 × 2 × 2 = 8). Por convenção, 2⁰ = 1.'],
+  f:['A primeira casa tem 1 grão, e cada casa seguinte tem o dobro da anterior.','O tabuleiro tem 64 casas.','Um grão de trigo pesa cerca de 0,04 g.'],
+  q:'O total é 2⁶⁴ − 1 grãos, mais de 18 quintilhões: muito mais trigo do que existe no mundo.',
+  s:[['Casa por casa: 1, 2, 4, 8… A casa número n tem 2ⁿ⁻¹ grãos.','casa 1 = 2⁰ · casa 2 = 2¹ · casa 3 = 2² · … · casa 64 = 2⁶³',['F1','D2']],
+     ['Olhamos as primeiras somas: cada uma é a casa seguinte menos 1.','1 = 2 − 1 · 1 + 2 = 4 − 1 · 1 + 2 + 4 = 8 − 1',['F1']],
+     ['Isso continua para sempre: se a soma até aqui é (casa seguinte − 1), somando essa casa ficamos com o dobro dela menos 1.','(2ⁿ − 1) + 2ⁿ = 2 × 2ⁿ − 1 = 2ⁿ⁺¹ − 1',['V2','D1']],
+     ['A regra passa de cada casa para a próxima, então vale até a casa 64.','1 + 2 + 4 + … + 2⁶³ = 2⁶⁴ − 1',['F2','p3']],
+     ['Fazendo a conta:','2⁶⁴ − 1 = 18.446.744.073.709.551.615 grãos',['D2']],
+     ['Com 0,04 g por grão, são cerca de 740 bilhões de toneladas: perto de mil anos da produção mundial de trigo.','1,8 × 10¹⁹ × 0,04 g ≈ 7,4 × 10¹¹ toneladas',['F3','p5']]]},
+amigos:{
+  d:['Divisor de um número: um número que o divide sem deixar resto.','Divisores próprios: todos os divisores, menos o próprio número.',
+     'Números amigos: os divisores próprios de cada um somam o outro.'],
+  f:['Os números investigados são 220 e 284.','71 é primo: só é dividido por 1 e por 71.'],
+  q:'220 e 284 são números amigos.',
+  s:[['Achamos os divisores de 220 aos pares: se 2 divide, 110 também divide.','220 = 1 × 220 = 2 × 110 = 4 × 55 = 5 × 44 = 10 × 22 = 11 × 20',['F1','D1']],
+     ['Somamos os divisores próprios de 220 (sem o próprio 220).','1 + 2 + 4 + 5 + 10 + 11 + 20 + 22 + 44 + 55 + 110 = 284',['D2','p1']],
+     ['Agora os divisores de 284.','284 = 1 × 284 = 2 × 142 = 4 × 71',['D1','F2']],
+     ['Somamos os divisores próprios de 284.','1 + 2 + 4 + 71 + 142 = 220',['D2','p3']],
+     ['Cada um aponta para o outro: é exatamente o que quer dizer "amigos".',null,['D3','p2','p4']]]},
+gauss:{
+  d:['Par: o primeiro número com o último, o segundo com o penúltimo, e assim por diante.'],
+  f:['Queremos somar todos os números inteiros de 1 a 100.'],
+  q:'1 + 2 + … + 100 = 5.050, e em geral 1 + 2 + … + n = n × (n + 1) ÷ 2.',
+  s:[['Escrevemos a soma duas vezes: uma em ordem e outra de trás para frente. As duas valem o mesmo S.','S = 1 + 2 + … + 100 · S = 100 + 99 + … + 1',['V6','F1']],
+     ['Somamos as duas linhas coluna por coluna: quando um número sobe 1, o outro desce 1, e cada coluna dá 101.','1 + 100 = 2 + 99 = 3 + 98 = … = 101',['D1']],
+     ['São 100 colunas, todas iguais a 101.','S + S = 100 × 101 = 10.100',['V2','V5']],
+     ['Dividimos os dois lados por 2.','S = 10.100 ÷ 2 = 5.050',['V3']],
+     ['Nada usou o 100 em especial: trocando 100 por qualquer n, o raciocínio é o mesmo.','1 + 2 + … + n = n × (n + 1) ÷ 2',['p3','p4']]]},
+kaprekar:{
+  d:['Maior arranjo: os algarismos do maior para o menor. Menor arranjo: do menor para o maior.','Um passo: maior arranjo menos menor arranjo.'],
+  f:['O número tem 4 algarismos que não são todos iguais (zeros à esquerda contam: 0999).','Um computador consegue testar uma lista curta de casos em um instante.'],
+  q:'Depois de no máximo 7 passos chegamos a 6174, e de lá não saímos mais.',
+  s:[['O 6174 se repete: ordenando e subtraindo, ele dá ele mesmo.','7641 − 1467 = 6174',['D1','D2']],
+     ['Chamando os algarismos de a ≥ b ≥ c ≥ d, o passo só depende de duas diferenças.','abcd − dcba = 999 × (a − d) + 90 × (b − c)',['V7','V3']],
+     ['a − d vai de 1 a 9, e b − c vai de 0 até a − d: são só 54 combinações.','2 + 3 + 4 + … + 10 = 54 resultados possíveis',['F1','p2']],
+     ['Testando essas 54 possibilidades, todas chegam a 6174 em no máximo 6 passos a mais.',null,['F2','p3']],
+     ['Somando o primeiro passo: no máximo 7. E quem chega ao 6174 fica nele.',null,['p1','p4']]]},
+aniversario:{
+  d:['Probabilidade: casos favoráveis ÷ casos possíveis, um número entre 0 e 1 (entre 0% e 100%).',
+     'Contrário: "alguém coincide" é o contrário de "todos diferentes", e as duas chances somam 1.'],
+  f:['O ano tem 365 dias, todos com a mesma chance (deixamos o 29 de fevereiro de fora).',
+     'O aniversário de uma pessoa não depende do das outras.','A chance de duas coisas independentes acontecerem é o produto das chances.'],
+  q:'Com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia passa de 50%.',
+  s:[['É mais fácil calcular o contrário: a chance de todos serem diferentes.',null,['D2']],
+     ['A 1ª pessoa nasce em qualquer dia; a 2ª precisa evitar 1 dia; a 3ª, 2 dias; e assim por diante.','365/365 · 364/365 · 363/365 · …',['F1','D1']],
+     ['Como os aniversários são independentes, multiplicamos. Para 23 pessoas:','365/365 × 364/365 × … × 343/365 ≈ 0,493',['F2','F3']],
+     ['A chance de haver coincidência é o que falta para chegar a 1.','1 − 0,493 = 0,507 ≈ 50,7%',['D2','p3']],
+     ['Por que tão poucas? Não é uma pessoa contra as outras: são todos os pares possíveis.','23 × 22 ÷ 2 = 253 pares',['V5']]]},
+n1089:{
+  d:['Um número abc de três algarismos vale 100 × a + 10 × b + c.','Inverter: abc vira cba.'],
+  f:['O primeiro e o último algarismo são diferentes; escrevemos o maior primeiro, então a > c.'],
+  q:'Invertendo, subtraindo, invertendo de novo e somando, o resultado é sempre 1089.',
+  s:[['Subtraímos o número invertido: os algarismos do meio se cancelam.','(100a + 10b + c) − (100c + 10b + a) = 99 × (a − c)',['D1','V3','V7']],
+     ['a − c vai de 1 a 9, então a diferença é um destes nove números.','099 · 198 · 297 · 396 · 495 · 594 · 693 · 792 · 891',['F1','p1']],
+     ['Em todos, o algarismo do meio é 9 e os das pontas somam 9.','99 × k = 100 × (k − 1) + 90 + (10 − k)',['V7']],
+     ['Somando com o invertido: as pontas dão 9 nas centenas e nas unidades, e o meio dá 9 + 9.','100 × 9 + 10 × 18 + 9 = 900 + 180 + 9 = 1089',['D1','D2','V6']]]},
+pi:{
+  d:['π é a área de um círculo de raio 1 (cerca de 3,14).','Ponto ao acaso: qualquer lugar do quadrado tem a mesma chance de ser sorteado.'],
+  f:['O quadrado tem lado 1, e o quarto de círculo tem centro num canto e raio 1.','Um ponto (x, y) cai dentro do círculo quando x² + y² ≤ 1.'],
+  q:'4 × (pontos dentro ÷ pontos jogados) fica cada vez mais perto de π.',
+  s:[['Quatro quartos iguais formam o círculo inteiro, então um quarto tem área π ÷ 4.',null,['D1','V5']],
+     ['O quadrado tem área 1 × 1 = 1.',null,['F1']],
+     ['Com pontos ao acaso, a fração que cai numa região se aproxima da fração da área que ela ocupa.','dentro ÷ total ≈ (π ÷ 4) ÷ 1',['D2','p1','p2']],
+     ['Multiplicamos os dois lados por 4.','π ≈ 4 × dentro ÷ total',['V2']],
+     ['Para saber se um ponto caiu dentro, basta comparar x² + y² com 1.',null,['F2']]]},
+fibonacci:{
+  d:['Sequência de Fibonacci: começa com 1 e 1, e cada termo é a soma dos dois anteriores.','Razão: um termo dividido pelo anterior.'],
+  f:['As razões vão se estabilizando num valor φ (veja no experimento: 1; 2; 1,5; 1,67; 1,6; 1,625…).'],
+  q:'As razões se aproximam de φ = (1 + √5) ÷ 2 ≈ 1,618, a razão áurea.',
+  s:[['Pela regra, o próximo termo é a soma do atual com o anterior.','próximo = atual + anterior',['D1']],
+     ['Dividimos tudo pelo termo atual.','próximo ÷ atual = 1 + anterior ÷ atual',['V3','V7']],
+     ['Lá na frente, as duas razões valem praticamente φ: a da esquerda é φ, e a da direita é 1 ÷ φ.','φ = 1 + 1 ÷ φ',['F1','D2']],
+     ['Multiplicamos os dois lados por φ.','φ² = φ + 1',['V2','V7']],
+     ['A solução positiva dessa equação é a razão áurea.','φ = (1 + √5) ÷ 2 ≈ 1,6180339…',['p4']]]},
+russa:{
+  d:['Par: dividido por 2 não deixa resto. Ímpar: deixa resto 1.'],
+  f:['Na esquerda dividimos por 2 desprezando o resto; na direita dobramos.','Riscamos as linhas com a esquerda par e somamos o que sobra à direita.',
+     'Todo número inteiro é soma de potências de 2 diferentes (1, 2, 4, 8…), de um jeito só.'],
+  q:'A soma que sobra é exatamente o produto. Exemplo: 13 × 21 = 273.',
+  s:[['Dividir 13 por 2 repetidamente e ver quem é ímpar revela as potências de 2 que formam o 13.','13 ímpar (1) · 6 par (2) · 3 ímpar (4) · 1 ímpar (8) ⇒ 13 = 1 + 4 + 8',['D1','F1','F3']],
+     ['Na direita, cada linha é 21 vezes uma potência de 2.','21 = 1 × 21 · 42 = 2 × 21 · 84 = 4 × 21 · 168 = 8 × 21',['F1']],
+     ['As linhas que ficam (esquerda ímpar) são justamente as potências que formam o 13.','ficam: 1 × 21 · 4 × 21 · 8 × 21',['F2','p1']],
+     ['Somando, juntamos as partes de volta.','21 + 84 + 168 = (1 + 4 + 8) × 21 = 13 × 21 = 273',['V7','p3']]]},
+crivo:{
+  d:['Primo: número maior que 1 cujos únicos divisores são 1 e ele mesmo.','Composto: número maior que 1 que é produto de dois números menores (a × b).'],
+  f:['Escrevemos os números de 2 a 100 e riscamos os múltiplos de 2, 3, 5 e 7, menos eles próprios.'],
+  q:'Os números que sobram são exatamente os 25 primos até 100.',
+  s:[['Um primo nunca é riscado: ele não é múltiplo de nenhum número menor, a não ser o 1.',null,['D1','F1']],
+     ['Um composto é n = a × b, com a sendo o menor fator. Como a ≤ b, também a × a ≤ n.','a × a ≤ a × b = n',['D2']],
+     ['Se n vai até 100, o menor fator tem a × a ≤ 100, então a vale no máximo 10.','a ≤ 10',['p2']],
+     ['O menor fator de um número é sempre primo. Os primos até 10 são 2, 3, 5 e 7: todo composto até 100 é múltiplo de algum deles e foi riscado.',null,['D1','F1','p3']],
+     ['Sobram só os primos: 2, 3, 5, 7, 11, 13, … 89, 97. São 25.',null,['p1','p4']]]},
+noves:{
+  d:['0,999… quer dizer: zero vírgula, seguido de noves que nunca acabam.'],
+  f:['1 ÷ 3 = 0,333…, com algarismos 3 que nunca acabam.','Entre dois números diferentes sempre existe outro (a média deles, por exemplo).',
+     'Multiplicar por 10 anda a vírgula uma casa para a direita.'],
+  q:'0,999… é exatamente igual a 1.',
+  s:[['Primeiro caminho: multiplicamos os dois lados de ⅓ = 0,333… por 3.','3 × ⅓ = 3 × 0,333… ⇒ 1 = 0,999…',['F1','V2']],
+     ['Segundo caminho: chamamos o número de x e multiplicamos por 10.','x = 0,999… · 10x = 9,999…',['D1','F3']],
+     ['Tiramos x de 10x: os noves infinitos se cancelam.','10x − x = 9,999… − 0,999… ⇒ 9x = 9',['V3']],
+     ['Dividimos os dois lados por 9.','x = 1',['V3']],
+     ['Terceiro caminho: se fossem diferentes, haveria um número entre eles. Mas qualquer número menor que 1 perde para 0,999… em alguma casa: não sobra espaço entre os dois.',null,['F2','D1']]]},
+pitagoras:{
+  d:['Triângulo retângulo: tem um ângulo de 90°. Os lados a e b formam esse ângulo; c é o lado oposto a ele.','Área de um quadrado de lado L: L × L = L².'],
+  f:['Temos quatro cópias iguais do mesmo triângulo retângulo.','Num quadrado de lado a + b dá para encaixar os 4 triângulos de dois jeitos (as duas figuras do experimento).',
+     'Os dois ângulos agudos de um triângulo retângulo somam 90°.'],
+  q:'Em todo triângulo retângulo, a² + b² = c².',
+  s:[['Os dois quadrados grandes têm o mesmo lado, a + b, então têm a mesma área.',null,['V4','D2']],
+     ['Cada quadrado grande é a soma dos 4 triângulos com o espaço que sobra.','quadrado grande = 4 triângulos + sobra',['V5','F2','F1']],
+     ['À esquerda, a sobra tem 4 lados iguais a c e cantos retos (os dois ângulos agudos completam 90°): é um quadrado.','sobra = c²',['F3','D2','D1']],
+     ['À direita, a sobra são dois quadrados: um de lado a e outro de lado b.','sobra = a² + b²',['F2','D2']],
+     ['Tirando os mesmos 4 triângulos de áreas iguais, as sobras são iguais.','c² = a² + b²',['V3','p1']]]},
+angulos:{
+  d:['Ângulo raso: o de uma linha reta, que mede 180°.','Retas paralelas: retas no mesmo plano que nunca se encontram.'],
+  f:['Por um ponto fora de uma reta passa exatamente uma reta paralela a ela.',
+     'Uma reta que corta duas paralelas forma ângulos alternos iguais (os dois ângulos de um "Z").'],
+  q:'Os três ângulos de qualquer triângulo somam 180°.',
+  s:[['Pelo vértice de cima, traçamos a reta paralela à base.',null,['F1','D2']],
+     ['O lado esquerdo corta as duas paralelas: o ângulo de baixo à esquerda reaparece lá em cima, formando um "Z".',null,['F2']],
+     ['O mesmo acontece com o lado direito e o ângulo de baixo à direita.',null,['F2']],
+     ['Lá em cima, os dois ângulos copiados e o ângulo do topo ficam lado a lado sobre a paralela, uma linha reta.','α + β + γ = 180°',['D1','V5']],
+     ['Os copiados são iguais aos de baixo, então os três ângulos do triângulo também somam 180°.',null,['V1','p4']],
+     ['Um polígono de n lados se corta em n − 2 triângulos a partir de um vértice.','soma = (n − 2) × 180°',['V5','p5']]]},
+poliedros:{
+  d:['Vértices (V): as pontas. Arestas (A): as linhas entre pontas. Faces (F): os lados planos.','Sem buracos: o sólido pode ser inflado como um balão até virar uma bola.'],
+  f:['Tirando uma face e esticando o resto sobre a mesa, o sólido vira um desenho plano com as mesmas pontas e arestas; a face tirada vira a região de fora.'],
+  q:'Em todo poliedro sem buracos, V − A + F = 2.',
+  s:[['Achatamos o sólido no plano. V e A não mudam, e a face tirada passa a ser a região de fora.',null,['F1','D2']],
+     ['Dividimos as faces em triângulos: cada diagonal nova cria 1 aresta e 1 face, e V − A + F continua igual.','− 1 aresta + 1 face = 0',['V2']],
+     ['Apagamos triângulos da borda um a um: sai 1 aresta e 1 face, ou 2 arestas, 1 vértice e 1 face. A conta não muda.','−1 + 1 = 0 · −1 + 2 − 1 = 0',['V3']],
+     ['No fim sobra um triângulo: 3 vértices, 3 arestas e 2 faces (a de dentro e a de fora).','3 − 3 + 2 = 2',['D1']],
+     ['Como a conta nunca mudou, no começo ela também era 2. Exemplo: cubo, 8 − 12 + 6 = 2.',null,['V1','p3','p4']]]},
+circulo:{
+  d:['π é quantas vezes o diâmetro cabe no contorno do círculo: contorno = π × 2r.','Área do retângulo: base × altura.'],
+  f:['O círculo é cortado em fatias iguais, como pizza, e elas são arrumadas alternando a ponta para cima e para baixo.',
+     'Com mais e mais fatias, a figura arrumada fica cada vez mais parecida com um retângulo.'],
+  q:'A área do círculo é π × r².',
+  s:[['Mudar as fatias de lugar não muda a área: o círculo é a soma das fatias, em qualquer arrumação.',null,['V5','V4']],
+     ['Metade das cascas fica embaixo e metade em cima, então a base é metade do contorno.','base = π × 2r ÷ 2 = π × r',['D1','F1']],
+     ['A altura da figura é o comprimento de uma fatia, que é o raio.','altura = r',['F1']],
+     ['Com fatias muito finas a figura vira um retângulo.','área = base × altura',['F2','D2']],
+     ['Juntando tudo:','área do círculo = π × r × r = π × r²',['V1','p2','p3']]]},
+terra:{
+  d:['Volta completa: 360°.'],
+  f:['Os raios de sol chegam praticamente paralelos, porque o Sol está muito longe.','Uma reta que corta duas paralelas forma ângulos alternos iguais.',
+     'Ao meio-dia, em Siene não havia sombra; em Alexandria, 800 km ao norte, a sombra marcava 7,2°.','Num círculo, o tamanho do arco é proporcional ao ângulo no centro.'],
+  q:'A volta da Terra mede cerca de 40.000 km.',
+  s:[['Em Siene o Sol estava a pino: o raio de sol de lá aponta para o centro da Terra.',null,['F3']],
+     ['A vareta de Alexandria, prolongada, também passa pelo centro e corta dois raios de sol paralelos.',null,['F1']],
+     ['Então o ângulo no centro da Terra é igual ao ângulo da sombra.','ângulo no centro = 7,2°',['F2']],
+     ['7,2° cabe 50 vezes numa volta inteira.','360 ÷ 7,2 = 50',['D1']],
+     ['Se 7,2° correspondem a 800 km, a volta tem 50 vezes isso.','800 × 50 = 40.000 km',['F4','V2']]]},
+sierpinski:{
+  d:['Triângulo de Sierpinski: tire o triângulo do meio, depois o do meio de cada pedaço que sobrou, e assim para sempre.',
+     'Encolher em direção a um canto: cada ponto vai para o meio do caminho entre ele e o canto.'],
+  f:['Regra do jogo: sorteie um dos três cantos e pule até a metade do caminho até ele.'],
+  q:'Os pontos do jogo vão parar no triângulo de Sierpinski.',
+  s:[['Encolhendo o triângulo inteiro em direção a cada canto, obtemos 3 cópias pela metade que cobrem tudo, menos o buraco do meio.',null,['D2','D1']],
+     ['O triângulo de Sierpinski é formado exatamente por 3 cópias menores dele mesmo.',null,['D1','V5']],
+     ['Cada pulo do jogo é justamente esse encolhimento em direção a um canto.',null,['F1','D2']],
+     ['Um ponto que está no desenho pula para uma das cópias, que também faz parte do desenho: ele nunca sai.',null,['p2','p3']],
+     ['Um ponto que começa fora fica com metade da distância a cada pulo: depois de 10 pulos ela é menor que um milésimo e some na tela.','(½)¹⁰ = 1/1024',['D2']]]},
+bhaskara:{
+  d:['Raiz: valor de x que deixa ax² + bx + c igual a zero (onde a parábola toca o eixo).','Quadrado perfeito: (x + k)² = x² + 2kx + k².','Δ = b² − 4ac.'],
+  f:['a não é zero (se fosse, não haveria parábola).','Nenhum número real elevado ao quadrado dá negativo.'],
+  q:'As raízes são x = (−b ± √Δ) ÷ 2a, e só existem quando Δ não é negativo.',
+  s:[['Dividimos a equação inteira por a.','x² + (b/a)x + c/a = 0',['D1','F1','V3']],
+     ['Somamos dos dois lados o que falta para formar um quadrado perfeito.','x² + (b/a)x + (b/2a)² = (b/2a)² − c/a',['V2','D2']],
+     ['O lado esquerdo vira um quadrado, e o direito vira Δ dividido por 4a².','(x + b/2a)² = (b² − 4ac) ÷ 4a² = Δ ÷ 4a²',['D2','D3']],
+     ['Se Δ < 0, um quadrado daria negativo: nenhuma raiz. Se Δ = 0, uma só. Se Δ > 0, duas.',null,['F2','p3']],
+     ['Tiramos a raiz quadrada (com + e −) e isolamos o x.','x = (−b ± √Δ) ÷ 2a',['V3','p3']]]},
+quadrado:{
+  d:['Área do retângulo: base × altura. Área do quadrado de lado L: L².'],
+  f:['Um quadrado de lado a + b é cortado por uma linha vertical e uma horizontal, cada uma a uma distância a de um canto.'],
+  q:'(a + b)² = a² + 2ab + b².',
+  s:[['A área do quadrado grande é o lado ao quadrado.','(a + b)²',['D1']],
+     ['Os cortes formam 4 peças: um quadrado a × a, um quadrado b × b e dois retângulos a × b.','a² · b² · ab · ab',['F1','D1']],
+     ['O todo é a soma das peças.','(a + b)² = a² + ab + ab + b² = a² + 2ab + b²',['V5','p1','p2']],
+     ['Por isso (a + b)² não é a² + b²: faltam os dois retângulos. E serve para calcular de cabeça:','23² = 400 + 2 × 20 × 3 + 9 = 529',['p3']]]},
+pense:{
+  d:['x é o número que você pensou, seja ele qual for.'],
+  f:['As ordens: dobrar, somar 10, dividir por 2 e tirar o número pensado.'],
+  q:'O resultado é sempre 5, qualquer que seja o número pensado.',
+  s:[['Dobrar:','2x',['F1','D1']],
+     ['Somar 10:','2x + 10',['F1']],
+     ['Dividir por 2: cada parte fica pela metade.','(2x + 10) ÷ 2 = x + 5',['V7']],
+     ['Tirar o número pensado:','x + 5 − x = 5',['V3']],
+     ['O x sumiu: o resultado não depende do número pensado. É sempre a metade do número que mandei somar.',null,['D1','p4']]]},
+zenao:{
+  d:['Cada passo anda a metade do que falta.'],
+  f:['A sala mede 1 (uma unidade: a sala inteira).','Uma soma infinita vale o número de que ela chega tão perto quanto se queira.'],
+  q:'½ + ¼ + ⅛ + … = 1: os infinitos passos somam a sala inteira.',
+  s:[['Depois do 1º passo falta ½; depois do 2º, ¼; depois do 3º, ⅛.',null,['D1','F1']],
+     ['A cada passo, o que falta cai pela metade.','falta depois de n passos = 1/2ⁿ',['D1']],
+     ['O que já foi andado mais o que falta é a sala inteira.','andado = 1 − 1/2ⁿ',['V5','V3']],
+     ['O que falta fica menor que qualquer distância: depois de 10 passos, menos de um milésimo; depois de 30, menos de um bilionésimo.',null,['p2']],
+     ['Então a soma infinita dos passos chega tão perto de 1 quanto se queira, e por isso vale 1.',null,['F2','p3','p4']]]}
+};
+const dmShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+DB.cur.dm=DB.cur.dm||{};
+const DM_G=[['D','Definições','o que as palavras querem dizer'],['F','Fatos aceitos','o que o problema nos dá'],['V','Verdades comuns','valem em qualquer problema']];
+let DM=null;
+const dmCls=r=>'t-'+r[0].toLowerCase();
+const dmLab=r=>r[0]==='p'?'passo '+r.slice(1):r;
+function dmText(dm,r){const n=+r.slice(1);return r[0]==='D'?dm.d[n-1]:r[0]==='F'?dm.f[n-1]:r[0]==='V'?DM_V[r]:'o que já foi mostrado no passo '+n}
+const dmVs=dm=>[...new Set(dm.s.flatMap(s=>s[2]).filter(r=>r[0]==='V'))].sort();
+const dmPool=dm=>[...dm.d.map((_,k)=>'D'+(k+1)),...dm.f.map((_,k)=>'F'+(k+1)),...dmVs(dm)];
+const dmPrem=s=>s[2].filter(r=>r[0]!=='p');
+function dmSection(id){
+  const dm=DEM[id];if(!dm)return'';const vs=dmVs(dm),best=DB.cur.dm[id];
+  const grp=([k,t,sub])=>{const ids=k==='D'?dm.d.map((_,i)=>'D'+(i+1)):k==='F'?dm.f.map((_,i)=>'F'+(i+1)):vs;if(!ids.length)return'';
+    return`<div class="dm-g"><h4><span class="pc ${dmCls(k)}">${k}</span><span>${t}<small>${sub}</small></span></h4><ul>${ids.map(r=>`<li id="dmp-${r}"><span class="pc ${dmCls(r)}">${r}</span><span>${dmText(dm,r)}</span></li>`).join('')}</ul></div>`};
+  return`<section class="panel dm" id="dm" aria-labelledby="dmTitle">
+    <div class="dm-head"><div class="lab-title" id="dmTitle">Demonstração passo a passo</div><span class="dm-count" id="dmCount">${dm.s.length} passos${best?` · seu melhor: ${best.r}/${best.n} de primeira`:''}</span></div>
+    <p class="dm-how">Aqui ninguém precisa acreditar em nada de cara. Primeiro combinamos as <b>premissas</b>; depois, cada passo usa só o que já foi combinado ou mostrado antes. No fim, a conclusão não tem como escapar.</p>
+    <div class="dm-claim"><span>O que vamos mostrar</span><p>${dm.q}</p></div>
+    <div class="dm-prem">${DM_G.map(grp).join('')}</div>
+    <div class="dm-prog" id="dmProg" hidden><i style="width:0"></i></div>
+    <ol class="dm-steps" id="dmSteps" aria-live="polite"></ol>
+    <div id="dmEnd"></div>
+    <div class="dm-ctrl" id="dmCtrl"><button class="primary" id="dmGo" onclick="dmNext()">Pensou? Começar a demonstração</button>
+      <button class="ghost" id="dmAll" onclick="dmAll()">Mostrar tudo de uma vez</button>
+      <label class="dm-mode"><input type="checkbox" id="dmQuiz" ${DB.opt.dmQuiz===false?'':'checked'} onchange="dmMode(this.checked)"> Tentar adivinhar o porquê de cada passo</label></div>
+  </section>`;
+}
+function dmStart(id){DM={id,dm:DEM[id],i:-1,open:false,right:0,asked:0,miss:false,done:false}}
+function dmQuizOn(){const c=document.getElementById('dmQuiz');return!c||c.checked}
+function dmMode(on){DB.opt.dmQuiz=on;save();if(!on&&DM&&DM.i>=0&&!DM.open)dmReveal(false)}
+function dmStepHTML(k){
+  const s=DM.dm.s[k];
+  return`<li class="dm-step" id="dms-${k+1}"><span class="dm-n">${k+1}</span><div class="dm-body"><p>${s[0]}</p>${s[1]?`<div class="dm-m">${s[1]}</div>`:''}<div class="dm-why" id="dmw-${k}"></div></div></li>`}
+function dmAsk(k){
+  const s=DM.dm.s[k],ok=dmPrem(s),w=document.getElementById('dmw-'+k);
+  const pool=dmShuf(dmPool(DM.dm).filter(r=>!ok.includes(r))).slice(0,2),opts=dmShuf([ok[Math.floor(Math.random()*ok.length)],...pool]);
+  DM.asked++;DM.miss=false;
+  w.innerHTML=`<div class="dm-ask">Por que este passo vale? Escolha a premissa que o sustenta:</div>
+    <div class="dm-opts">${opts.map(r=>`<button data-r="${r}"><span class="pc ${dmCls(r)}">${r}</span><span>${dmText(DM.dm,r)}</span></button>`).join('')}</div>
+    <button class="dm-skip" onclick="dmReveal(false)">Não sei, mostrar</button>`;
+  w.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    if(ok.includes(b.dataset.r)){b.classList.add('right');if(!DM.miss)DM.right++;sfx('ok',DM.right||1);dmReveal(true)}
+    else{b.classList.add('wrong');b.disabled=true;DM.miss=true;sfx('bad');
+      const left=w.querySelectorAll('[data-r]:not(:disabled)');if(left.length<=1)setTimeout(()=>dmReveal(false),500);
+      else{const h=w.querySelector('.dm-ask');h.textContent='Essa não sustenta este passo. Releia a conta e tente outra:';h.classList.add('miss')}}});
+}
+function dmReveal(right){
+  if(!DM||DM.i<0||DM.open)return;const k=DM.i,s=DM.dm.s[k],w=document.getElementById('dmw-'+k);DM.open=true;
+  w.innerHTML=`<div class="dm-just ${right?'got':''}"><span>${right?'Isso! ':''}Este passo vale por causa de:</span>${s[2].map(r=>`<div><button class="pc ${dmCls(r)}" onclick="dmShow('${r}')" title="Mostrar onde está">${dmLab(r)}</button><span>${dmText(DM.dm,r)}</span></div>`).join('')}</div>`;
+  s[2].forEach(r=>{const el=document.getElementById(r[0]==='p'?'dms-'+r.slice(1):'dmp-'+r);if(el){el.classList.add('used');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+  dmButtons();
+}
+function dmShow(r){const el=document.getElementById(r[0]==='p'?'dms-'+r.slice(1):'dmp-'+r);if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.scrollIntoView({behavior:'smooth',block:'center'})}
+function dmButtons(){
+  const go=document.getElementById('dmGo'),n=DM.dm.s.length,last=DM.i===n-1;if(!go)return;
+  go.textContent=DM.done?'Refazer a demonstração':DM.i<0?'Pensou? Começar a demonstração':!DM.open?'Mostrar o porquê':last?'Concluir ✓':'Próximo passo →';
+  document.getElementById('dmAll').hidden=DM.done;
+  const pg=document.getElementById('dmProg');pg.hidden=DM.i<0;pg.firstElementChild.style.width=((DM.i+(DM.open?1:0))/n*100)+'%';
+}
+function dmNext(){
+  if(!DM)return;const n=DM.dm.s.length;
+  if(DM.done){const id=DM.id;dmStart(id);document.getElementById('dmSteps').innerHTML='';document.getElementById('dmEnd').innerHTML='';document.querySelectorAll('.dm-g li').forEach(l=>l.classList.remove('used'));dmButtons();return dmNext()}
+  if(DM.i>=0&&!DM.open)return dmReveal(false);
+  if(DM.i===n-1)return dmFinish(true);
+  DM.i++;DM.open=false;sfx('key');
+  const ol=document.getElementById('dmSteps');ol.insertAdjacentHTML('beforeend',dmStepHTML(DM.i));
+  const s=DM.dm.s[DM.i];if(dmQuizOn()&&dmPrem(s).length)dmAsk(DM.i);else dmReveal(false);
+  dmButtons();document.getElementById('dms-'+(DM.i+1)).scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function dmAll(){
+  if(!DM)return;const n=DM.dm.s.length;
+  if(DM.i>=0&&!DM.open)dmReveal(false);
+  while(DM.i<n-1){DM.i++;DM.open=false;document.getElementById('dmSteps').insertAdjacentHTML('beforeend',dmStepHTML(DM.i));dmReveal(false)}
+  dmFinish(false);
+}
+function dmFinish(scored){
+  DM.done=true;const id=DM.id,c=CUR.find(x=>x.id===id);
+  const sc=scored&&DM.asked?`<span class="dm-score">Você acertou <b>${DM.right} de ${DM.asked}</b> justificativas de primeira${DM.right===DM.asked?' · perfeito!':''}</span>`:'';
+  if(scored&&DM.asked){const b=DB.cur.dm[id];if(!b||DM.right/DM.asked>b.r/b.n)DB.cur.dm[id]={r:DM.right,n:DM.asked}}
+  document.getElementById('dmEnd').innerHTML=`<div class="dm-end"><b class="qed">C.Q.D.</b><span class="dm-qed">como queríamos demonstrar</span><p>${DM.dm.q}</p>${sc}</div>`;
+  dmButtons();curReveal(id,true);
+  document.getElementById('dmEnd').scrollIntoView({behavior:'smooth',block:'center'});
+}
 const CUR_ORDER=['pitagoras','camelos','gauss','circulo','quatro4','bhaskara','terra','paes','quadrado','xadrez','angulos','kaprekar','pense','pi','amigos','poliedros','aniversario','zenao','fibonacci','n1089','sierpinski','russa','crivo','noves'];
 CUR.sort((a,b)=>CUR_ORDER.indexOf(a.id)-CUR_ORDER.indexOf(b.id));
 
@@ -2831,6 +3224,7 @@ function mergeProgress(a,b){ // junta o progresso deste aparelho (a) com o da nu
   o.duel=o.duel||{unlocked:1,best:{}};const bd=b.duel||{};o.duel.unlocked=Math.max(o.duel.unlocked||1,bd.unlocked||1);o.duel.best=o.duel.best||{};
   for(const [k,v] of Object.entries(bd.best||{})){const m=o.duel.best[k]||{};o.duel.best[k]={w:Math.max(m.w||0,v.w||0),l:Math.max(m.l||0,v.l||0),d:Math.max(m.d||0,v.d||0)}}
   o.cur=o.cur||{seen:{},ff:[]};const bc=b.cur||{};o.cur.seen=Object.assign({},bc.seen||{},o.cur.seen||{});o.cur.ff=[...new Set([...(o.cur.ff||[]),...(bc.ff||[])])];
+  o.cur.dm=o.cur.dm||{};for(const [k,v] of Object.entries(bc.dm||{})){const m=o.cur.dm[k];if(v&&v.n&&(!m||v.r/v.n>m.r/m.n))o.cur.dm[k]=v}
   o.days=[...new Set([...(o.days||[]),...(b.days||[])])].sort().slice(-400);
   o.rec=o.rec||{fast:{},round:{},streak:null};const br=b.rec||{};o.rec.fast=o.rec.fast||{};o.rec.round=o.rec.round||{};
   for(const [k,v] of Object.entries(br.fast||{}))if(!o.rec.fast[k]||v.t<o.rec.fast[k].t)o.rec.fast[k]=v;
