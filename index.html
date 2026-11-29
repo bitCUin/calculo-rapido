@@ -1274,7 +1274,7 @@ function onMsg(m){
 /* ======================= XP, patentes e ranking ======================= */
 /* Ranking global no Supabase (supabase/setup.sql). A chave "anon" é pública por natureza: quem protege os dados
    são as regras do banco (RLS) e as funções que calculam o XP no servidor. Sem configuração, o XP fica só neste aparelho. */
-const SUPA={url:'',key:''};
+const SUPA={url:'https://mhiucgkldtlmycfnunsv.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1oaXVjZ2tsZHRsbXljZm51bnN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTAxNTEsImV4cCI6MjExMTQ4NjE1MX0.Cftn6Rk-k0UvEsv-wxZu5CY5EevC2N4FD_Ri5sNrK7A'};
 const SUPA_SRC='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const SUPA_SRI='sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
 DB.xp=DB.xp||{xp:0,w:0,l:0,d:0};

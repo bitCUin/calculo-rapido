@@ -31,6 +31,10 @@ create index if not exists players_xp on public.players (xp desc);
 create index if not exists players_week on public.players (week_start, xp_week desc);
 
 alter table public.players enable row level security;
+-- Projetos novos do Supabase não liberam tabelas novas automaticamente: libera só a LEITURA (escrever continua só pelas funções).
+grant usage on schema public to anon, authenticated;
+grant select on public.players to anon, authenticated;
+revoke insert, update, delete, truncate on public.players from anon, authenticated;
 drop policy if exists "ranking publico" on public.players;
 create policy "ranking publico" on public.players for select using (true);
 -- Sem políticas de insert/update/delete: escrever só pelas funções.

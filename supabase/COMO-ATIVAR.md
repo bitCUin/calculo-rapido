@@ -19,7 +19,7 @@ Isso deixa cada jogador entrar no ranking sem e-mail nem senha: o navegador dele
 
 ## 4. Mandar as duas informações
 Menu **Project Settings** → **API** (ou **Data API** / **API Keys**). Copie:
-- **Project URL**, algo como `https://abcdefgh.supabase.co`
+- **Project URL**, algo como `https://abcdefgh.supabase.co` (no painel novo fica em **Project Settings → Data API**, ou no botão **Connect** do topo; ela também é `https://` + o "Reference ID" do projeto + `.supabase.co`)
 - a chave **anon public** (também chamada de *publishable key*)
 
 Essas duas podem ficar no código do site: são públicas por natureza. Quem protege os dados são as regras do passo 2.
