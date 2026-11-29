@@ -726,6 +726,7 @@ button.sm{padding:4px 10px;font-size:13px}
   background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gi);position:relative;overflow:hidden}
 .pf-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% -10%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
 .pf-av{position:relative;z-index:1;display:grid;place-items:center}
+.pf-pending{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1300;font:700 11px var(--f-mono);border-radius:99px;padding:2px 9px;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
 .pf-av .avt{box-shadow:0 0 0 4px rgba(255,255,255,.35),0 14px 30px rgba(0,0,0,.25)}
 .pf-av .avt.fr-gold{box-shadow:0 0 0 4px rgba(255,255,255,.4),0 0 0 9px #f5c542,0 14px 30px rgba(0,0,0,.25)}
 .pf-av .avt.fr-ring{box-shadow:0 0 0 4px rgba(255,255,255,.4),0 0 0 9px #60a5fa,0 14px 30px rgba(0,0,0,.25)}
@@ -2995,20 +2996,20 @@ function renderPerfil(){
           <div class="pf-photo-ctl"><label class="pf-file"><input type="file" id="phFile" accept="image/*" onchange="pickPhoto(this.files[0])">📷 Escolher foto</label>
             <label class="field" for="phZoom">Zoom <input type="range" id="phZoom" min="1" max="3" step="0.01" value="${PH?PH.zoom:1}" ${PH?'':'disabled'} oninput="if(PH){PH.zoom=+this.value;drawCrop()}"></label>
             <p class="muted small">Arraste a foto para posicionar o rosto no círculo. Ela é reduzida para 256 × 256 antes de enviar.</p>
-            <button class="primary" id="phSave" ${PH?'':'disabled'} onclick="savePhoto()">Usar esta foto</button>
             <p class="muted small">A foto aparece para todos no ranking. Fotos impróprias são removidas pelo administrador.</p></div></div>`
       :`<div class="pf-need"><p>Fotos são só para contas com e-mail, para manter o ranking seguro. Crie sua conta (você mantém o seu progresso) ou monte um avatar na aba ao lado.</p><div class="row left"><button class="primary" onclick="openAccount('signup')">Criar conta</button><button onclick="openAccount('login')">Entrar</button></div></div>`}
       <div class="pf-row"><span class="pf-lab">Moldura</span><div class="chips">${AV_FRAMES.map(([k,n])=>`<button class="${(AVD.fr||'none')===k?'on':''}" onclick="avSet({fr:'${k}'})">${n}</button>`).join('')}</div></div>
-      <div class="pf-save"><button class="primary big" onclick="saveAvatar(this)">Salvar imagem</button><button class="ghost" onclick="AVD=defaultAvatar();PH=null;renderPerfil()">Voltar ao padrão</button>
-        <span class="muted small">${ME?'Ao salvar, a imagem aparece no ranking para todos.':rankingOn()?'Por enquanto salva neste aparelho. Entre no ranking para que todos vejam.':'Salva neste aparelho.'}</span></div>
+      <div class="pf-save"><button class="primary big" id="pfSave" onclick="saveAvatar(this)">${PH?'Enviar foto e salvar':'Salvar imagem'}</button><button class="ghost" onclick="AVD=defaultAvatar();PH=null;renderPerfil()">Voltar ao padrão</button>
+        <span class="muted small">${PH?'<b>Foto escolhida, ainda não salva.</b> Ajuste e clique em Enviar foto e salvar.':ME?'Ao salvar, a imagem aparece no ranking para todos.':rankingOn()?'Por enquanto salva neste aparelho. Entre no ranking para que todos vejam.':'Salva neste aparelho.'}</span></div>
     </section>`;
   if(PFTAB==='foto'&&PH)setTimeout(drawCrop);
   if(PFTAB==='foto')bindCropDrag();
 }
 function avSet(p){
+  if(p.k==='b'&&PH){PH=null;const sb=document.getElementById('pfSave');if(sb)sb.textContent='Salvar imagem'} // escolheu símbolo ou cor: desiste da foto pendente
   if(p.k==='b'&&AVD.k!=='b')AVD=Object.assign(defaultAvatar(),{fr:AVD.fr||'none'});
   Object.assign(AVD,p);if(p.k==='b'){delete AVD.url}
-  const prev=document.getElementById('pfPrev');if(prev)prev.innerHTML=avatarHTML(AVD,(ME&&ME.name)||DB.opt.nick,null,'xxl');
+  const prev=document.getElementById('pfPrev');if(PH)drawCrop();else if(prev)prev.innerHTML=avatarHTML(AVD,(ME&&ME.name)||DB.opt.nick,null,'xxl');
   document.querySelectorAll('.pf-glyphs button').forEach(b=>b.classList.toggle('on',AVD.k==='b'&&b.textContent===AVD.g));
   document.querySelectorAll('.pf-colors button').forEach(b=>b.classList.toggle('on',b.style.getPropertyValue('--c1')===AVD.c1&&b.style.getPropertyValue('--c2')===AVD.c2));
   document.querySelectorAll('.pf-edit .chips button').forEach((b,i)=>b.classList.toggle('on',AV_FRAMES[i][0]===(AVD.fr||'none')));
@@ -3016,6 +3017,7 @@ function avSet(p){
   sfx('key');
 }
 async function saveAvatar(btn){
+  if(PH)return savePhoto(); // foto escolhida e ainda não enviada: o botão principal envia a foto
   if(btn){btn.disabled=true;btn.textContent='Salvando…'}
   DB.avatar=JSON.parse(JSON.stringify(AVD));save();let msg='Imagem salva neste aparelho.',kind='good';
   if(rankingOn()&&ME){try{const {data,error}=await sbTry(()=>SB.rpc('set_avatar',{p:AVD}));if(error)throw error;ME=data;msg='Imagem salva! Ela já aparece no ranking.'}
@@ -3029,7 +3031,8 @@ function pickPhoto(file){
 function cropBox(S){const {img,zoom}=PH,base=Math.max(S/img.width,S/img.height)*zoom,w=img.width*base,h=img.height*base;
   PH.ox=Math.min((w-S)/2,Math.max(-(w-S)/2,PH.ox));PH.oy=Math.min((h-S)/2,Math.max(-(h-S)/2,PH.oy));
   return{x:(S-w)/2+PH.ox,y:(S-h)/2+PH.oy,w,h}}
-function drawCrop(){const cv=document.getElementById('phCv');if(!cv||!PH)return;const c=cv.getContext('2d'),S=cv.width,b=cropBox(S);c.clearRect(0,0,S,S);c.drawImage(PH.img,b.x,b.y,b.w,b.h)}
+function drawCrop(){const cv=document.getElementById('phCv');if(!cv||!PH)return;const c=cv.getContext('2d'),S=cv.width,b=cropBox(S);c.clearRect(0,0,S,S);c.drawImage(PH.img,b.x,b.y,b.w,b.h);
+  clearTimeout(drawCrop.t);drawCrop.t=setTimeout(()=>{const p=document.getElementById('pfPrev');if(p&&PH)p.innerHTML=`<span class="avt xxl${AVD.fr&&AVD.fr!=='none'?' fr-'+AVD.fr:''}" aria-hidden="true"><img src="${cv.toDataURL('image/jpeg',.8)}" alt=""></span><span class="pf-pending">não salva</span>`},60)}
 function bindCropDrag(){const cv=document.getElementById('phCv');if(!cv)return;let drag=null;
   cv.addEventListener('pointerdown',e=>{if(!PH)return;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!drag||!PH)return;const k=cv.width/cv.clientWidth;PH.ox+=(e.clientX-drag.x)*k;PH.oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};drawCrop()});
@@ -3039,13 +3042,13 @@ function exportPhoto(){return new Promise(res=>{const S=256,cv=document.createEl
   c.drawImage(PH.img,b.x*k,b.y*k,b.w*k,b.h*k);
   cv.toBlob(bl=>{if(bl&&bl.type==='image/webp'&&bl.size<250000)return res(bl);cv.toBlob(j=>res(j),'image/jpeg',.85)},'image/webp',.85)})}
 async function savePhoto(){
-  const btn=document.getElementById('phSave');btn.disabled=true;btn.textContent='Enviando…';
+  const btn=document.getElementById('pfSave');if(btn){btn.disabled=true;btn.textContent='Enviando a foto…'}
   try{const u=await currentUser();if(!isEmailUser(u))throw new Error('Fotos são só para contas com e-mail.');if(!ME)throw new Error('Escolha um nome no ranking primeiro (aba Ranking).');
     const blob=await exportPhoto(),ext=blob.type==='image/webp'?'webp':'jpg',path=`${u.id}.${ext}`;
     const {error}=await SB.storage.from('avatars').upload(path,blob,{upsert:true,contentType:blob.type,cacheControl:'3600'});if(error)throw error;
     const url=SB.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
     AVD={k:'photo',url,fr:AVD.fr||'none'};PH=null;await saveAvatar();
-  }catch(e){toast('Não consegui enviar a foto: '+esc(errMsg(e)));btn.disabled=false;btn.textContent='Usar esta foto'}
+  }catch(e){toast('Não consegui enviar a foto: '+esc(errMsg(e)));if(btn){btn.disabled=false;btn.textContent='Enviar foto e salvar'}}
 }
 
 /* ======================= ajustes ======================= */
