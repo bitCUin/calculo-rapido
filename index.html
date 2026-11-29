@@ -501,8 +501,8 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 nav.tabsnav .ni{display:none;font-style:normal}
 nav.tabsnav button.on{background:var(--nav-on);color:var(--nav-on-ink)}
 @media (max-width:1320px){header .stat{display:none}}
-@media (max-width:1180px){header .hbtn .lbl{display:none}}
-@media (max-width:900px){header h1 .name{display:none}}
+@media (max-width:1400px){header .hbtn .lbl{display:none}}
+@media (max-width:1100px){header h1 .name{display:none}}
 @media (max-width:820px){nav.tabsnav button{padding:6px 10px;font-size:15px}}
 .skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700}
 .skip:focus{top:10px}
@@ -790,7 +790,7 @@ button.danger,.ghost.danger{color:var(--warn)}button.danger:hover{border-color:v
 button.danger-bg{background:var(--warn);border-color:var(--warn);color:#fff}
 .ask-dlg{width:min(420px,calc(100vw - 32px))}
 .ask-form h3{margin:0 0 6px}.ask-form p{margin:0 0 12px;color:var(--muted)}.ask-form .field{max-width:none;margin-bottom:12px}.ask-form .field input{width:100%}
-@media (max-width:1180px){header .hbtn.acct .lbl{display:none}header .hbtn.acct{padding:5px}}
+@media (max-width:1400px){header .hbtn.acct .lbl{display:none}header .hbtn.acct{padding:5px}}
 /* ---------- painel de administração ---------- */
 .adm-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
 .adm-hero h2{margin:4px 0;font-size:clamp(24px,4.5vw,32px)}.adm-hero p{margin:0;color:var(--muted);max-width:62ch}
@@ -811,6 +811,44 @@ button.danger-bg{background:var(--warn);border-color:var(--warn);color:#fff}
 .adm-table .acts{display:flex;gap:4px;flex-wrap:wrap}
 .pill{font:600 11px var(--f-mono);background:var(--accent-2);color:var(--accent);border-radius:99px;padding:2px 8px}
 @media (max-width:700px){.adm-stats{grid-template-columns:1fr 1fr}.adm-grid{grid-template-columns:1fr}.adm-bar input{margin-left:0;width:100%}}
+/* ---------- recordes ---------- */
+.rec-chip{display:inline-block;background:var(--gold);color:#1a1300;font:700 11px var(--f-mono);border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:middle}
+.rc-hero{display:flex;align-items:center;gap:18px;background:var(--band);color:var(--band-ink);border-radius:18px;padding:20px 24px;margin-bottom:14px;position:relative}
+.rc-hero .kicker{display:block}
+.rc-big{font:700 54px/1 var(--f-display);color:var(--gold)}
+.rc-hero div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rc-num{font:700 34px var(--f-mono);color:#fff}
+.rc-hero span{color:var(--band-muted);font-size:14px}
+.rc-hero .rc-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--band-ink)}
+.rc-del{position:absolute;top:12px;right:12px}
+.rc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.rc-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.rc-card header{display:flex;align-items:center;gap:10px}
+.rc-card header .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:700 16px var(--f-mono)}
+.rc-card header b{font:700 16px var(--f-display)}
+.rc-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.rc-row.empty{opacity:.7}
+.rc-k{font:700 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.rc-k i{font-style:normal;color:var(--gold);font-size:14px}
+.rc-v{grid-row:1/3;grid-column:2;align-self:center;font:700 24px var(--f-mono);color:var(--ink)}
+.rc-row.empty .rc-v{color:var(--muted)}
+.rc-d{font:600 14px var(--f-mono);overflow-wrap:anywhere}
+.rc-who{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.rc-gold{color:var(--ok);font-weight:700}
+/* menu com 7 abas: barra inferior a partir de tablets */
+nav.tabsnav .ns{display:none}nav.tabsnav b{font-weight:inherit}
+@media (max-width:860px){
+  header h1 .name{display:inline}
+  nav.tabsnav{position:fixed;left:0;right:0;bottom:0;width:auto;z-index:20;border-radius:16px 16px 0 0;background:var(--band);gap:2px;justify-content:space-around;
+    padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));box-shadow:0 -8px 24px rgba(6,16,42,.25)}
+  nav.tabsnav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 1px;font-size:11px;border-radius:12px;min-width:0}
+  nav.tabsnav .ni{display:block;font-size:19px;line-height:1.15}
+  nav.tabsnav .nl{display:none}nav.tabsnav .ns{display:inline}
+  main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  .site-foot{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.in-game nav.tabsnav{display:none}body.in-game main{padding-bottom:40px}
+  .toasts{top:auto;bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:420px){nav.tabsnav button{font-size:9.5px;letter-spacing:-.02em}nav.tabsnav .ni{font-size:18px}}
 /* ---------- teclado numérico do site (celular) ---------- */
 .pad{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--band);border-radius:18px 18px 0 0;box-shadow:0 -10px 28px rgba(6,16,42,.28);
   padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));touch-action:manipulation;user-select:none;-webkit-user-select:none;animation:padIn .25s ease-out both}
@@ -841,7 +879,8 @@ body.has-pad .ans input{caret-color:var(--accent)}
     <button id="navTreino" onclick="treino()"><i class="ni" aria-hidden="true">⟳</i><span>Treino</span></button>
     <button id="navDuelo" onclick="duelo()"><i class="ni" aria-hidden="true">⇄</i><span>Duelo</span></button>
     <button id="navRanking" onclick="ranking()"><i class="ni" aria-hidden="true">♛</i><span>Ranking</span></button>
-    <button id="navCur" onclick="curiosidades()"><i class="ni" aria-hidden="true">π</i><span>Curiosidades</span></button>
+    <button id="navCur" onclick="curiosidades()"><i class="ni" aria-hidden="true">π</i><span><b class="nl">Curiosidades</b><b class="ns">Curios.</b></span></button>
+    <button id="navRec" onclick="recordes()"><i class="ni" aria-hidden="true">⏱</i><span>Recordes</span></button>
     <button id="navPerfil" onclick="perfil()"><i class="ni" aria-hidden="true">☺</i><span>Perfil</span></button>
   </nav>
   <div class="sp"></div>
@@ -869,7 +908,7 @@ body.has-pad .ans input{caret-color:var(--accent)}
     <dt><kbd>Enter</kbd></dt><dd>Responder e continuar</dd>
     <dt><kbd>P</kbd> ou <kbd>Esc</kbd></dt><dd>Pausar e continuar a rodada</dd>
     <dt><kbd>R</kbd></dt><dd>Reiniciar a rodada (com o campo de resposta vazio)</dd>
-    <dt><kbd>1</kbd> a <kbd>6</kbd></dt><dd>Ir para Etapas, Treino, Duelo, Ranking, Curiosidades e Perfil (fora de uma rodada)</dd>
+    <dt><kbd>1</kbd> a <kbd>7</kbd></dt><dd>Ir para Etapas, Treino, Duelo, Ranking, Curiosidades, Recordes e Perfil (fora de uma rodada)</dd>
     <dt><kbd>T</kbd></dt><dd>Trocar o tema (do sistema, claro, escuro)</dd>
     <dt><kbd>?</kbd></dt><dd>Mostrar estes atalhos</dd>
   </dl>
@@ -1278,7 +1317,7 @@ const app=document.getElementById('app');
 const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
 function hstat(){const t=Object.values(DB.stars).reduce((a,b)=>a+b,0);document.getElementById('hstat').textContent=`★ ${t} / ${STAGES.length*3}`}
 function applyTheme(){if(DB.opt.theme)document.documentElement.dataset.theme=DB.opt.theme;else delete document.documentElement.dataset.theme}
-function setNav(w){document.body.classList.remove('in-game');unmountPad();[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking'],['navCur','curiosidades'],['navPerfil','perfil']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
+function setNav(w){document.body.classList.remove('in-game');unmountPad();[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking'],['navCur','curiosidades'],['navRec','recordes'],['navPerfil','perfil']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
 
 /* ======================= bipes ======================= */
 let actx;
@@ -1431,6 +1470,7 @@ function route(){
     else if(h==='curiosidades')curiosidades();
     else if(h==='admin')adminPanel();
     else if(h==='perfil')perfil();
+    else if(h==='recordes')recordes();
     else if((m=/^curiosidade-([a-z0-9]+)$/.exec(h))&&CUR.some(c=>c.id===m[1]))curiosidades(m[1]);
     else{home();history.replaceState(null,'','#etapas')}
   }finally{ROUTING=false}
@@ -1463,7 +1503,7 @@ document.addEventListener('keydown',e=>{
   if(document.getElementById('qbox'))return; // dentro de uma rodada valem os atalhos do jogo
   if(e.key==='?'){e.preventDefault();openKeys();return}
   if(e.key==='t'||e.key==='T'){e.preventDefault();cycleTheme();return}
-  if(/^[1-6]$/.test(e.key)){e.preventDefault();[home,treino,duelo,()=>ranking(),()=>curiosidades(),perfil][+e.key-1]()}
+  if(/^[1-7]$/.test(e.key)){e.preventDefault();[home,treino,duelo,()=>ranking(),()=>curiosidades(),()=>recordes(),perfil][+e.key-1]()}
 });
 
 /* ---------- dias seguidos de treino ---------- */
@@ -1479,7 +1519,7 @@ function rng32(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Ma
 function dailyQs(key){
   const r=rng32(+key.replace(/-/g,'')),pool=STAGES.filter(s=>s.tgt<=20),orig=Math.random,qs=[];
   Math.random=r; // os geradores usam Math.random: com a semente do dia, todos recebem as mesmas contas
-  try{for(let k=0;k<10;k++){const s=pool[Math.floor(r()*pool.length)],q=s.gen();q.tgt=s.tgt;q.from=s.title;qs.push(q)}}finally{Math.random=orig}
+  try{for(let k=0;k<10;k++){const s=pool[Math.floor(r()*pool.length)],q=s.gen();q.tgt=s.tgt;q.from=s.title;q.part=s.part;qs.push(q)}}finally{Math.random=orig}
   return qs}
 function daily(){const key=todayKey(),qs=dailyQs(key);let k=0;
   run({id:null,daily:key,title:'Desafio do dia',tgt:Math.round(qs.reduce((a,q)=>a+q.tgt,0)/qs.length),gen(){return qs[k++%qs.length]}},-1,10)}
@@ -1579,7 +1619,7 @@ function trainMix(key){
   const flat=pool.flat();
   const st={id:null,train:key,title:key==='all'?'Treino geral':'Treino · '+PARTS.find(p=>p.key===key).name,
     tgt:Math.round(flat.reduce((a,s)=>a+s.tgt,0)/flat.length),
-    gen(){const s=pick(pick(pool));const q=s.gen();q.tgt=s.tgt;q.from=s.title;return q}}; // sorteia o módulo primeiro: mistura equilibrada
+    gen(){const s=pick(pick(pool));const q=s.gen();q.tgt=s.tgt;q.from=s.title;q.part=s.part;return q}}; // sorteia o módulo primeiro: mistura equilibrada
   run(st,-1,DB.opt.tn);
 }
 function tabuada(n){
@@ -1628,7 +1668,7 @@ function togglePause(force){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePause(true)}); // trocar de aba pausa sozinho
 function next(){
   if(G.q>=G.n)return finish();
-  G.cur=G.stage.gen();G.helped=false;G.answered=false;
+  G.cur=G.stage.gen();if(!G.cur.part)G.cur.part=G.stage.part;G.helped=false;G.answered=false;
   const q=G.cur,tg=q.tgt||G.stage.tgt;
   const inputs=inputsFor(q);
   app.innerHTML=`<div class="play-top"><button onclick="quit()" title="Sair" aria-label="Sair">✕</button><button onclick="restartRound()" title="Reiniciar a rodada do zero (tecla R com o campo vazio)">↻ <span class="lbl">Reiniciar</span></button><button id="pauseBtn" onclick="togglePause()" aria-pressed="false" title="Pausar o tempo (tecla P ou Esc)">⏸ <span class="lbl">Pausar</span></button><div class="title">${G.stage.title}</div>
@@ -1688,6 +1728,7 @@ function answer(){
   const t=elapsed();const q=G.cur,tg=q.tgt||G.stage.tgt;
   G.results.push({ok:r.ok,t,tgt:tg,helped:G.helped,html:q.html,given:r.given,ans:ansText(q)});
   const clean=r.ok&&!G.helped,fast=clean&&t<=tg/2;
+  const isRec=clean&&recordFast(q,t);G.results[G.results.length-1].rec=isRec;
   if(clean){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);sfx('ok',G.streak,fast);if(G.streak%5===0)sfx('milestone')}
   else if(r.ok){G.streak=0;sfx('ok',1,false)}
   else{G.streak=0;sfx('bad')}
@@ -1696,7 +1737,7 @@ function answer(){
   if(r.ok){const bb=document.createElement('span');bb.className='bubble'+(fast||G.streak%5===0?' gold':'');bb.textContent=G.streak&&G.streak%5===0?`Sequência ×${G.streak}!`:fast?'Rápido!':'+1';box.appendChild(bb)}
   box.classList.toggle('hot',G.streak>=3);
   const fb=document.getElementById('fb');
-  if(clean){fb.className='fb ok';fb.innerHTML=`<b class="big">✔ ${fast?'Rápido!':'Certo!'}</b> <span class="muted">${dec(t,1)} s${G.streak>=2?` · sequência ×${G.streak}`:''}${G.streak%5===0?' 🎉':''}</span>`;
+  if(clean){fb.className='fb ok';fb.innerHTML=`<b class="big">✔ ${fast?'Rápido!':'Certo!'}</b> <span class="muted">${dec(t,1)} s${G.streak>=2?` · sequência ×${G.streak}`:''}${G.streak%5===0?' 🎉':''}</span>${isRec?' <b class="rec-chip">↯ recorde</b>':''}`;
     box.classList.add('pop');setTimeout(()=>{if(G.answered&&G.results.length===G.q+1){G.q++;next()}},650);}
   else{fb.className=r.ok?'fb ok':'fb bad';
     fb.innerHTML=`<b class="big">${r.ok?'✔ Certo (com dica)':'✘ Resposta: '+ansText(q)}</b><ol class="steps">${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
@@ -1744,6 +1785,7 @@ function finish(){
   else if(s.daily){const b=DB.daily[s.daily];if(!b||pct>b.pct||(pct===b.pct&&avg<b.avg)){record=!!b;DB.daily[s.daily]={pct,avg};const ks=Object.keys(DB.daily).sort();while(ks.length>60)delete DB.daily[ks.shift()];save()}}
   else if(s.train){const b=DB.train[s.train];if(!b||pct>b.pct||(pct===b.pct&&avg<b.avg)){DB.train[s.train]={pct,avg};record=!!b;save()}}
   const nextI=G.idx>=0&&G.idx+1<STAGES.length&&unlocked(G.idx+1)?G.idx+1:-1;
+  if(s.id&&clean===n&&n>=5)recordRound(s.part,avg,s.title);recordStreak(G.bestStreak,s.title);
   if(!s.id)stars=pct===100&&avg<=tgt?3:pct>=90?2:pct>=80?1:0;
   const head=s.id?['Quase lá','Etapa concluída!','Muito bem!','Perfeito!'][stars]:pct===100?'Perfeito!':pct>=80?'Bom treino!':'Continue treinando';
   const msg=s.id
@@ -1764,7 +1806,7 @@ function finish(){
      <div class="row"><button onclick="${back}">← ${G.idx>=0?'Etapas':'Treino'}</button><button onclick="${again}">↻ Jogar de novo</button>${nextI>=0?`<button class="primary" onclick="lesson(${nextI})">Próxima etapa ▶</button>`:''}</div></section>
    <section class="panel"><h3>Seu tempo em cada questão</h3>${timeChart(res,tgt,limit)}
      <div class="legend2"><span><i style="background:var(--ok)"></i>certa</span><span><i style="background:var(--warn)"></i>errada</span><span><i style="background:var(--accent)"></i>certa com dica</span><span><i class="lt"></i>meta ★★★</span><span><i class="ll2"></i>limite para avançar</span></div></section>
-   <section class="panel"><h3>Revisão</h3><ol class="rev">${res.map((r,k)=>`<li class="${r.ok?(r.helped?'h':''):'x'}"><span class="chip2" aria-label="${r.ok?'certa':'errada'}">${r.ok?'✓':'✗'}</span><span class="rq">${k+1}. ${plainQ(r.html)} → <b>${r.ans}</b>${r.ok?'':`<small>você respondeu ${esc(r.given)}</small>`}</span><span class="rt">${dec(r.t,1)} s${r.helped?' · dica':''}</span></li>`).join('')}</ol></section></div>`;
+   <section class="panel"><h3>Revisão</h3><ol class="rev">${res.map((r,k)=>`<li class="${r.ok?(r.helped?'h':''):'x'}"><span class="chip2" aria-label="${r.ok?'certa':'errada'}">${r.ok?'✓':'✗'}</span><span class="rq">${k+1}. ${plainQ(r.html)} → <b>${r.ans}</b>${r.ok?'':`<small>você respondeu ${esc(r.given)}</small>`}</span><span class="rt">${dec(r.t,1)} s${r.helped?' · dica':''}${r.rec?' <b class="rec-chip">↯ recorde</b>':''}</span></li>`).join('')}</ol></section></div>`;
   window.scrollTo(0,0);
 }
 
@@ -1791,7 +1833,7 @@ SFX.count=last=>{const t=ctx().currentTime;tone(last?hz(12):hz(7),t,last?.35:.15
 SFX.opPoint=()=>{const t=ctx().currentTime;tone(hz(4),t,.14,{vol:.05,type:'triangle'});tone(hz(-1),t+.09,.22,{vol:.05,type:'triangle'})};
 
 function duelPool(lv,mod){return STAGES.filter(s=>s.tgt<=20&&(!lv||(s.lvl>=lv[0]&&s.lvl<=lv[1]))&&(!mod||mod==='all'||s.part===mod))}
-function duelGen(pool){const s=pick(pool),q=s.gen();q.tgt=s.tgt;q.from=s.title;return q}
+function duelGen(pool){const s=pick(pool),q=s.gen();q.tgt=s.tgt;q.from=s.title;q.part=s.part;return q}
 function lvRange(lv){return lv[0]===lv[1]?LEVELS[lv[0]].name:`${LEVELS[lv[0]].name} a ${LEVELS[lv[1]].name}`}
 function newDuel(mode,extra){duelCleanup();D=Object.assign({mode,n:DUEL_N,i:0,me:0,op:0,opName:'',q:null,mine:null,theirs:null,resolved:false,timers:[],log:[],streak:0,best:0,ended:false},extra||{})}
 function dTimer(fn,ms){const id=setTimeout(fn,ms);D.timers.push(id);return id}
@@ -1871,7 +1913,7 @@ function duelAnswer(){
   if(!D||!D.q||D.resolved||D.mine)return;
   const r=check(D.q);const box=document.getElementById('qbox');
   if(!r){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');return}
-  const t=(performance.now()-D.t0)/1000;D.mine={ok:r.ok,t,given:r.given};lockInputs();
+  const t=(performance.now()-D.t0)/1000;D.mine={ok:r.ok,t,given:r.given};lockInputs();if(r.ok)recordFast(D.q,t);
   setSt('stMe',r.ok?`✔ ${dec(t,1)} s`:'✘ errou',r.ok?'good':'bad');if(!r.ok)sfx('bad');
   if(D.mode==='guest'){send({t:'ans',i:D.i,ok:r.ok,time:t});if(r.ok)setSt('stMe',`✔ ${dec(t,1)} s · aguardando`,'good');return}
   if(D.mode==='host')send({t:'peer',i:D.i,ok:r.ok});
@@ -1899,7 +1941,7 @@ function scheduleBot(){
 function hostNextRound(){
   if(!D)return;if(D.i>=D.n)return hostEnd();
   D.i++;const q=duelGen(D.pool);beginRound(q);
-  if(D.mode==='host')send({t:'q',i:D.i,q:{html:q.html,steps:q.steps,kind:q.kind,ans:q.ans,alts:q.alts,cents:q.cents,tgt:q.tgt,from:q.from}});
+  if(D.mode==='host')send({t:'q',i:D.i,q:{html:q.html,steps:q.steps,kind:q.kind,ans:q.ans,alts:q.alts,cents:q.cents,tgt:q.tgt,from:q.from,part:q.part}});
   if(D.mode==='ai')scheduleBot();
   dTimer(()=>hostResolve(decideAuto()),D.limit*1000+(D.mode==='host'?900:0));
 }
@@ -1927,7 +1969,7 @@ function showRoundResult(w,opT){
 }
 function hostEnd(){if(D.mode==='host')send({t:'end',score:[D.me,D.op]});showDuelEnd()}
 function showDuelEnd(){
-  clearRoundTimers();D.ended=true;document.body.classList.remove('in-game');unmountPad();markDay();queueSync();
+  clearRoundTimers();D.ended=true;document.body.classList.remove('in-game');unmountPad();markDay();recordStreak(D.best||0,'Duelo');queueSync();
   const res=D.me>D.op?'win':D.me<D.op?'lose':'draw';let extra='';
   if(D.mode==='ai'){const b=DB.duel.best[D.bot]||{w:0,l:0,d:0};if(res==='win')b.w++;else if(res==='lose')b.l++;else b.d=(b.d||0)+1;DB.duel.best[D.bot]=b;
     if(res==='win'&&D.bot+1<BOTS.length&&DB.duel.unlocked<D.bot+2){DB.duel.unlocked=D.bot+2;extra=`<br><b>Novo adversário liberado: robô ${BOTS[D.bot+1].name}.</b>`;sfx('unlock')}save()}
@@ -2013,7 +2055,7 @@ const num=x=>{const v=Number(x);return Number.isFinite(v)?v:0};
 function sanitizeQ(q){q=q||{};const kind=['int','dec','frac','qr'].includes(q.kind)?q.kind:'int';
   return{html:cleanHTML(q.html),steps:(Array.isArray(q.steps)?q.steps:[]).slice(0,12).map(cleanHTML),kind,
     ans:kind==='frac'||kind==='qr'?[num(q.ans&&q.ans[0]),num(q.ans&&q.ans[1])||(kind==='frac'?1:0)]:num(q.ans),
-    alts:Array.isArray(q.alts)?q.alts.slice(0,4).map(num):undefined,cents:!!q.cents,tgt:Math.min(40,Math.max(3,num(q.tgt)||8)),from:String(q.from||'').slice(0,60)}}
+    alts:Array.isArray(q.alts)?q.alts.slice(0,4).map(num):undefined,cents:!!q.cents,tgt:Math.min(40,Math.max(3,num(q.tgt)||8)),from:String(q.from||'').slice(0,60),part:PARTS.some(p=>p.key===q.part)?q.part:null}}
 function onMsg(m){
   if(!D||!m||typeof m!=='object')return;
   switch(m.t){
@@ -2778,7 +2820,7 @@ function authErr(e){const m=(e&&(e.message||e.msg))||String(e||'');
   if(/Signups not allowed|signup_disabled/i.test(m))return'O cadastro está desativado no momento.';
   return errMsg(e)}
 /* ---------- progresso na nuvem ---------- */
-const SYNC_KEYS=['stars','best','train','duel','cur','days','daily'];
+const SYNC_KEYS=['stars','best','train','duel','cur','days','daily','rec'];
 function mergeProgress(a,b){ // junta o progresso deste aparelho (a) com o da nuvem (b), ficando sempre com o melhor de cada um
   const o=JSON.parse(JSON.stringify(a||{}));b=b||{};
   const better=(x,y)=>!x?y:!y?x:(y.pct>x.pct||(y.pct===x.pct&&y.avg<x.avg))?y:x;
@@ -2790,6 +2832,10 @@ function mergeProgress(a,b){ // junta o progresso deste aparelho (a) com o da nu
   for(const [k,v] of Object.entries(bd.best||{})){const m=o.duel.best[k]||{};o.duel.best[k]={w:Math.max(m.w||0,v.w||0),l:Math.max(m.l||0,v.l||0),d:Math.max(m.d||0,v.d||0)}}
   o.cur=o.cur||{seen:{},ff:[]};const bc=b.cur||{};o.cur.seen=Object.assign({},bc.seen||{},o.cur.seen||{});o.cur.ff=[...new Set([...(o.cur.ff||[]),...(bc.ff||[])])];
   o.days=[...new Set([...(o.days||[]),...(b.days||[])])].sort().slice(-400);
+  o.rec=o.rec||{fast:{},round:{},streak:null};const br=b.rec||{};o.rec.fast=o.rec.fast||{};o.rec.round=o.rec.round||{};
+  for(const [k,v] of Object.entries(br.fast||{}))if(!o.rec.fast[k]||v.t<o.rec.fast[k].t)o.rec.fast[k]=v;
+  for(const [k,v] of Object.entries(br.round||{}))if(!o.rec.round[k]||v.avg<o.rec.round[k].avg)o.rec.round[k]=v;
+  if(br.streak&&(!o.rec.streak||br.streak.n>o.rec.streak.n))o.rec.streak=br.streak;
   return o}
 async function syncProgress(){
   const u=await currentUser();if(!isEmailUser(u))return false;
@@ -3049,6 +3095,82 @@ async function savePhoto(){
     const url=SB.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
     AVD={k:'photo',url,fr:AVD.fr||'none'};PH=null;await saveAvatar();
   }catch(e){toast('Não consegui enviar a foto: '+esc(errMsg(e)));if(btn){btn.disabled=false;btn.textContent='Enviar foto e salvar'}}
+}
+
+/* ======================= recordes ======================= */
+/* Pessoais (neste aparelho e na nuvem para quem tem conta) e do site (tabela records, só a função submit_record grava).
+   fast = conta certa mais rápida do módulo · round = rodada perfeita com menor média · streak = maior sequência de acertos */
+DB.rec=DB.rec||{fast:{},round:{},streak:null};
+const REC_MIN=.35;
+const partName=k=>k==='all'?'Geral':(PARTS.find(p=>p.key===k)||{name:k}).name;
+const plainAns=q=>plainQ(String(ansText(q)));
+async function submitRecord(part,kind,value,detail){
+  if(!rankingOn()||!ME)return;
+  try{const {data,error}=await sbTry(()=>SB.rpc('submit_record',{p_part:part,p_kind:kind,p_value:+value.toFixed(2),p_detail:detail}));
+    if(!error&&data&&data.global){sfx('milestone');toast(`🏆 <b>Recorde do site!</b> ${kind==='streak'?'Maior sequência':kind==='fast'?'Conta mais rápida':'Rodada perfeita'}${kind==='streak'?'':' em '+partName(part)}`,'good',5200)}}
+  catch(e){}
+}
+function recordFast(q,t){
+  const part=q&&q.part;if(!part||!(t>=REC_MIN))return false;const cur=DB.rec.fast[part];if(cur&&cur.t<=t)return false;
+  const detail=`${plainQ(q.html)} = ${plainAns(q)}`.slice(0,80);
+  DB.rec.fast[part]={t:+t.toFixed(2),d:detail,s:q.from||(typeof G!=='undefined'&&G&&G.stage&&G.stage.id?G.stage.title:''),at:todayKey()};save();
+  if(cur)toast(`↯ Recorde pessoal em ${partName(part)}: <b>${dec(t,2)} s</b> (antes ${dec(cur.t,2)} s)`,'good',2600);
+  submitRecord(part,'fast',t,detail);return true;
+}
+function recordRound(part,avg,title){
+  if(!part||!(avg>=.6))return false;const cur=DB.rec.round[part];if(cur&&cur.avg<=avg)return false;
+  DB.rec.round[part]={avg:+avg.toFixed(2),s:title,at:todayKey()};save();
+  toast(`◎ Rodada perfeita mais rápida em ${partName(part)}: média de <b>${dec(avg,1)} s</b>`,'good',3600);
+  submitRecord(part,'round',avg,`média · ${title}`.slice(0,80));return true;
+}
+function recordStreak(n,where){
+  if(!(n>=3))return false;const cur=DB.rec.streak;if(cur&&cur.n>=n)return false;
+  DB.rec.streak={n,s:where,at:todayKey()};save();
+  if(cur)toast(`✶ Nova maior sequência: <b>×${n}</b>`,'good',3000);
+  submitRecord('all','streak',n,where.slice(0,80));return true;
+}
+/* ---------- aba Recordes ---------- */
+let RCD_TAB='site',RCD_ROWS=[],RCD_AV={};
+const REC_KINDS=[['fast','↯','Conta mais rápida'],['round','◎','Rodada perfeita mais rápida']];
+const fmtDate=d=>{if(!d)return'';const x=new Date(String(d).length===10?d+'T12:00:00':d);return x.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'})};
+const recVal=(kind,v)=>kind==='streak'?`×${N(v)}`:kind==='round'?`${dec(+v,1)} s`:`${dec(+v,2)} s`;
+async function recordes(tab){
+  duelCleanup();clearInterval(timerId);setNav('recordes');if(tab)RCD_TAB=tab;
+  app.innerHTML=`<section class="rk-hero"><div><h2>Recordes</h2><p>${RCD_TAB==='site'?'Os melhores tempos de todo o site em cada módulo. Bata um recorde jogando etapas, treinos, Desafio do dia ou duelos.':'Seus melhores tempos em cada módulo, comparados com o recorde do site.'}</p></div>
+      <div class="rk-ctrl"><div class="seg" role="tablist" aria-label="Recordes"><button role="tab" aria-selected="${RCD_TAB==='site'}" class="${RCD_TAB==='site'?'on':''}" onclick="recordes('site')">Do site</button><button role="tab" aria-selected="${RCD_TAB==='meus'}" class="${RCD_TAB==='meus'?'on':''}" onclick="recordes('meus')">Meus</button></div>
+      <button class="hbtn2" onclick="recordes()" title="Atualizar" aria-label="Atualizar os recordes">↻</button></div></section>
+    <div id="rcTop"></div><div class="rc-grid" id="rcGrid"><p class="muted">Carregando…</p></div>
+    <p class="muted small" style="margin-top:14px">Conta mais rápida: a resposta certa mais veloz, sem dica, de 0,35 s para cima. Rodada perfeita: todas as questões certas, sem dica, numa etapa de pelo menos 5 questões. Recordes do site exigem estar no ranking.${ISADMIN?' Como administrador, você pode remover um recorde suspeito.':''}</p>`;
+  markRoute('recordes');window.scrollTo(0,0);
+  if(rankingOn())try{const sb=await sbReady();const {data,error}=await sbTry(()=>sb.from('records').select('*'));if(error)throw error;RCD_ROWS=data||[];
+    const ids=[...new Set(RCD_ROWS.map(r=>r.player_id).filter(Boolean))];
+    if(ids.length){const {data:pl}=await sb.from('players').select('id,avatar').in('id',ids);RCD_AV={};(pl||[]).forEach(p=>RCD_AV[p.id]=p.avatar)}}
+  catch(e){RCD_ROWS=[];toast('Não consegui carregar os recordes do site: '+esc(errMsg(e)))}
+  if(document.getElementById('rcGrid'))renderRecordes();
+}
+function siteRec(part,kind){return RCD_ROWS.find(r=>r.part===part&&r.kind===kind)}
+function renderRecordes(){
+  const grid=document.getElementById('rcGrid'),top=document.getElementById('rcTop');if(!grid)return;const mine=RCD_TAB==='meus';
+  const stk=siteRec('all','streak'),my=DB.rec.streak;
+  top.innerHTML=`<div class="rc-hero"><span class="rc-big">✶</span><div><span class="kicker">Maior sequência de acertos</span>
+    ${mine?(my?`<b class="rc-num">×${my.n}</b><span>${esc(my.s||'')} · ${fmtDate(my.at)}${stk?` · recorde do site ×${N(stk.value)}`:''}</span>`:'<b class="rc-num">—</b><span>Acerte 3 ou mais seguidas para marcar.</span>')
+      :(stk?`<b class="rc-num">×${N(stk.value)}</b><span class="rc-who">${avatarHTML(RCD_AV[stk.player_id],stk.name,null,'xs')} ${esc(stk.name)} · ${esc(stk.detail||'')} · ${fmtDate(stk.created_at)}</span>`:'<b class="rc-num">—</b><span>Ninguém marcou ainda. Seja o primeiro.</span>')}</div>
+    ${!mine&&stk&&ISADMIN?`<button class="sm danger rc-del" onclick="clearRecord('all','streak')">remover</button>`:''}</div>`;
+  grid.innerHTML=PARTS.map(p=>`<article class="rc-card"><header><span class="ico" aria-hidden="true">${PART_ICO[p.key]}</span><b>${p.name}</b></header>
+    ${REC_KINDS.map(([kind,ic,lab])=>{const s=siteRec(p.key,kind);
+      if(mine){const m=kind==='fast'?DB.rec.fast[p.key]:DB.rec.round[p.key],v=m?(kind==='fast'?m.t:m.avg):null,isTop=s&&m&&Math.abs(v-s.value)<.005;
+        return`<div class="rc-row ${m?'':'empty'}"><span class="rc-k"><i>${ic}</i>${lab}</span><b class="rc-v">${m?recVal(kind,v):'—'}</b>
+          <span class="rc-d">${m?esc(kind==='fast'?m.d:'média · '+m.s):'Ainda sem marca neste módulo'}</span>
+          <span class="rc-who">${m?fmtDate(m.at):''}${s?` · <span class="${isTop?'rc-gold':''}">${isTop?'🏆 é o recorde do site':`site: ${recVal(kind,s.value)}${m?` (faltam ${dec(Math.max(0,v-s.value),kind==='fast'?2:1)} s)`:''}`}</span>`:''}</span></div>`}
+      return`<div class="rc-row ${s?'':'empty'}"><span class="rc-k"><i>${ic}</i>${lab}</span><b class="rc-v">${s?recVal(kind,s.value):'—'}</b>
+        <span class="rc-d">${s?esc(s.detail||''):'Ninguém marcou ainda'}</span>
+        <span class="rc-who">${s?`${avatarHTML(RCD_AV[s.player_id],s.name,null,'xs')} ${esc(s.name)} · ${fmtDate(s.created_at)}`:''}${s&&ISADMIN?` <button class="sm danger" onclick="clearRecord('${p.key}','${kind}')">remover</button>`:''}</span></div>`}).join('')}
+  </article>`).join('');
+}
+async function clearRecord(part,kind){
+  if(!await ask({title:'Remover recorde',text:`Remover o recorde "${kind==='streak'?'Maior sequência':kind==='fast'?'Conta mais rápida':'Rodada perfeita'}"${kind==='streak'?'':' de '+partName(part)}? O próximo melhor tempo enviado passa a ser o recorde.`,ok:'Remover',danger:true}))return;
+  try{const {error}=await sbTry(()=>SB.rpc('admin_clear_record',{p_part:part,p_kind:kind}));if(error)throw error;toast('Recorde removido.','good');recordes()}
+  catch(e){toast('Não deu certo: '+esc(errMsg(e)))}
 }
 
 /* ======================= ajustes ======================= */
