@@ -203,17 +203,93 @@ dialog h3{margin-top:0}
 .xpbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
 .xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .5s}
 .claim{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
-.tier{display:inline-block;font:700 12px var(--f-mono);border-radius:99px;padding:2px 10px;white-space:nowrap;border:1px solid transparent}
-.tier.t1{background:#f3e3d3;color:#7a4317;border-color:#e2c3a2}
-.tier.t2{background:#eceff3;color:#4a5566;border-color:#cfd6df}
-.tier.t3{background:#fbf0c9;color:#7a5a00;border-color:#ecd47e}
-.tier.t4{background:#dff4f1;color:#0f6b62;border-color:#a6dfd6}
-.tier.t5{background:#e3ecfd;color:#1d4ed8;border-color:#b3c9f7}
-.tier.t6{background:#0b2a6b;color:#ffd75e;border-color:#0b2a6b}
-.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
-.tiers>div{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.tiers small{color:var(--muted)}
-.xprules p{margin:6px 0}
+/* Patentes: cada uma tem seu degradê (cores próprias, legíveis nos dois temas) */
+.t1{--g1:#a08e7a;--g2:#5c4d40;--gi:#fff8ee;--gl:#d9c7b1}
+.t2{--g1:#d98a45;--g2:#8c4416;--gi:#fff4e8;--gl:#f3c08f}
+.t3{--g1:#7fa35c;--g2:#3c5e27;--gi:#f4fbea;--gl:#bcd99c}
+.t4{--g1:#25a1a1;--g2:#0d5656;--gi:#eafcfc;--gl:#8fdcdc}
+.t5{--g1:#3b7cf0;--g2:#1a3c97;--gi:#eef4ff;--gl:#a9c6ff}
+.t6{--g1:#7a5cf0;--g2:#3a2596;--gi:#f3efff;--gl:#c3b4ff}
+.t7{--g1:#f08a3b;--g2:#b02a58;--gi:#fff2ec;--gl:#ffc29b}
+.t8{--g1:#c0479f;--g2:#5c1957;--gi:#fff0fb;--gl:#f0a9dd}
+.t9{--g1:#1b2c63;--g2:#05070f;--gi:#ffd75e;--gl:#ffd75e}
+.tier{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--f-mono);border-radius:99px;padding:2px 10px 2px 3px;white-space:nowrap;
+  background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gi)}
+.tier i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.18);font-size:11px}
+.emb{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 18px/1 var(--f-display);
+  background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gi);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.emb.big{width:56px;height:56px;border-radius:16px;font-size:30px}
+.t9.emb,.t9 .emb{box-shadow:inset 0 0 0 2px var(--gl),0 0 18px rgba(255,215,94,.35)}
+.xpbar.light{background:rgba(255,255,255,.22)}
+.xpbar.light>i{background:var(--gi,#fff)}
+.xprules{margin-top:18px}
+.xprules p{margin:8px 0}
+.panel-lite{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;color:var(--ink)}
+/* Aba Ranking */
+.rk-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.rk-hero h2{margin:0;font-size:clamp(24px,4.5vw,32px);letter-spacing:-.02em}
+.rk-hero p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.rk-ctrl{display:flex;gap:8px;align-items:center}
+.hbtn2{width:40px;height:40px;padding:0;font-size:18px;border-radius:11px}
+.rk-me{margin-bottom:16px}
+.mecard{display:grid;grid-template-columns:auto 1fr auto;gap:14px 18px;align-items:center;border-radius:var(--radius);padding:18px 20px;
+  background:linear-gradient(135deg,var(--g1),var(--g2));color:var(--gi);position:relative;overflow:hidden}
+.mecard::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -20%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
+.mecard .emb.big{background:rgba(255,255,255,.16);width:64px;height:64px;font-size:36px}
+.me-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.me-tier{font:700 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.me-name{font:700 24px var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-sub{font-size:13px;opacity:.9}
+.me-stats{display:flex;gap:16px}
+.me-stats div{display:flex;flex-direction:column;align-items:center;min-width:56px}
+.me-stats b{font:700 22px var(--f-mono)}
+.me-stats span{font-size:12px;opacity:.85}
+.me-edit{position:absolute;top:10px;right:12px;z-index:1;background:rgba(255,255,255,.14);color:var(--gi);border:0;font-size:12px;padding:4px 10px}
+.me-note{grid-column:1/-1;font-size:12px;opacity:.85}
+.join{display:flex;flex-direction:column;gap:10px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin-bottom:14px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius) var(--radius) 8px 8px;padding:14px 8px 0;min-width:0;overflow:hidden}
+.pod.empty{visibility:hidden}
+.pod.me{border-color:var(--accent)}
+.pod .medal{font:700 13px var(--f-mono);border-radius:99px;padding:1px 10px}
+.pod.p1 .medal{background:#f5c542;color:#3b2a00}.pod.p2 .medal{background:#cfd6df;color:#2b3442}.pod.p3 .medal{background:#e2a774;color:#3b1d05}
+.pod-name{font:700 16px var(--f-display);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod small{color:var(--muted);font-size:12px}
+.pod-xp{font:700 15px var(--f-mono);color:var(--accent)}
+.pod .step{display:block;align-self:stretch;margin-top:10px;height:14px;background:linear-gradient(90deg,var(--accent-2),var(--line))}
+.pod.p1 .step{height:44px;background:linear-gradient(180deg,#f5c542,#d9a514)}
+.pod.p2 .step{height:28px;background:linear-gradient(180deg,#dde3ea,#b4bfcc)}
+.pod.p3 .step{height:18px;background:linear-gradient(180deg,#eab88b,#c98a52)}
+.pod.p1 .emb.big{width:64px;height:64px;font-size:36px}
+.rk-board{padding:14px 16px}
+.rk-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.rk-tools input{font:500 15px var(--f-body);padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1;min-width:0;max-width:280px}
+.rk-list{list-style:none;margin:0;padding:0}
+.rk-list>li{padding:10px 4px}
+.rk-row{display:grid;grid-template-columns:34px 34px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line)}
+.rk-row:first-child{border-top:0}
+.rk-row.me{background:var(--accent-2);border-radius:10px;border-top-color:transparent}
+.rk-who{display:flex;flex-direction:column;min-width:0}
+.rk-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-who small,.rk-xp small{color:var(--muted);font-size:12px}
+.rk-xp{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}
+.rk-xp b{font:700 16px var(--f-mono)}
+.tierblocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.tblock{position:relative;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px;overflow:hidden;
+  background:linear-gradient(150deg,var(--g1),var(--g2));color:var(--gi);transition:transform .15s}
+.tblock:hover{transform:translateY(-2px)}
+.tblock .emb.big{background:rgba(255,255,255,.16)}
+.tb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tb-state{font:700 11px var(--f-mono);background:rgba(0,0,0,.22);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.tblock h4{margin:4px 0 0;font:700 17px/1.2 var(--f-display)}
+.tb-range{font:600 12px var(--f-mono);opacity:.85}
+.tblock p{margin:2px 0 0;font-size:13px;line-height:1.45;opacity:.92}
+.tblock.lock{filter:saturate(.35) brightness(.92);opacity:.78}
+.tblock.cur{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--gl)}
+@media (max-width:600px){
+  .mecard{grid-template-columns:auto 1fr}.me-stats{grid-column:1/-1;justify-content:space-around}
+  .podium{gap:6px}.pod{padding:10px 4px 0}.pod-name{font-size:14px}.emb.big{width:46px;height:46px;font-size:24px}.pod.p1 .emb.big{width:52px;height:52px;font-size:28px}
+  nav.tabsnav button{padding:6px 8px;font-size:14px}}
 .xpgain{margin:10px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .xpplus{font:700 28px var(--f-mono);color:var(--accent);animation:pop .4s}
 .seg{display:flex;gap:4px;background:var(--accent-2);border-radius:11px;padding:3px}
@@ -270,7 +346,12 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 @keyframes pop{50%{transform:scale(1.03)}}
 @media (max-width:600px){.hero{grid-template-columns:1fr}.hero .big{display:none}.mega{grid-template-columns:1fr}.mega .go{display:none}header .stat{display:none}
   .hwrap{gap:8px} header h1{font-size:16px} nav.tabsnav button{padding:6px 10px} header .hbtn{padding:7px 10px} header .hbtn .lbl{display:none}}
-@media (max-width:420px){header h1 .name{display:none}}
+@media (max-width:680px){header h1 .name{display:none}}
+@media (max-width:440px){
+  header h1 .name{display:inline}
+  nav.tabsnav{order:9;width:100%}
+  nav.tabsnav button{flex:1;padding:7px 4px;font-size:14px}
+  .hwrap{gap:8px;padding-block:8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -281,6 +362,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
     <button id="navEtapas" onclick="home()">Etapas</button>
     <button id="navTreino" onclick="treino()">Treino</button>
     <button id="navDuelo" onclick="duelo()">Duelo</button>
+    <button id="navRanking" onclick="ranking()">Ranking</button>
   </nav>
   <div class="sp"></div>
   <div class="stat" id="hstat"></div>
@@ -690,7 +772,7 @@ const app=document.getElementById('app');
 const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
 function hstat(){const t=Object.values(DB.stars).reduce((a,b)=>a+b,0);document.getElementById('hstat').textContent=`★ ${t} / ${STAGES.length*3}`}
 function applyTheme(){if(DB.opt.theme)document.documentElement.dataset.theme=DB.opt.theme;else delete document.documentElement.dataset.theme}
-function setNav(w){[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
+function setNav(w){[['navEtapas','etapas'],['navTreino','treino'],['navDuelo','duelo'],['navRanking','ranking']].forEach(([id,k])=>document.getElementById(id).classList.toggle('on',w===k))}
 
 /* ======================= bipes ======================= */
 let actx;
@@ -1282,9 +1364,20 @@ DB.xp=DB.xp||{xp:0,w:0,l:0,d:0};
 /* Nível: nível N exige 50·N·(N−1) XP no total (100 para o 2, 300 para o 3, 1.000 para o 5, 4.500 para o 10…). */
 const xpFor=L=>50*L*(L-1);
 const levelOf=xp=>{let L=1;while(xpFor(L+1)<=xp)L++;return L};
-const TIERS=[[1,'Bronze','t1'],[5,'Prata','t2'],[10,'Ouro','t3'],[15,'Platina','t4'],[20,'Diamante','t5'],[30,'Mestre do Cálculo','t6']];
-const tierOf=L=>TIERS.reduce((a,t)=>L>=t[0]?t:a,TIERS[0]);
-const tierBadge=xp=>{const L=levelOf(xp),t=tierOf(L);return`<span class="tier ${t[2]}">${t[1]} · Nv ${L}</span>`};
+/* Patentes: cada uma homenageia uma figura da história do cálculo e muda conforme o nível. */
+const TIERS=[
+  {min:1, name:'Contador de Pedrinhas',     short:'Pedrinhas',   glyph:'⁘', cls:'t1', info:'"Cálculo" vem do latim calculus: as pedrinhas usadas para contar.'},
+  {min:3, name:'Aprendiz de Pitágoras',     short:'Pitágoras',   glyph:'△', cls:'t2', info:'Pitágoras e seus seguidores viam números em tudo, até na música.'},
+  {min:5, name:'Discípulo de Euclides',     short:'Euclides',    glyph:'∠', cls:'t3', info:'Os Elementos de Euclides ensinaram geometria por mais de dois mil anos.'},
+  {min:8, name:'Calculista de Al-Khwarizmi',short:'Al-Khwarizmi',glyph:'x', cls:'t4', info:'Do nome dele vem a palavra "algoritmo"; de um livro dele, "álgebra".'},
+  {min:11,name:'Discípulo de Gauss',        short:'Gauss',       glyph:'∑', cls:'t5', info:'Conta-se que Gauss, ainda criança, somou de 1 a 100 em segundos juntando pares que dão 101.'},
+  {min:15,name:'Herdeiro de Euler',         short:'Euler',       glyph:'e', cls:'t6', info:'Euler escreveu tanto que suas obras completas passam de 70 volumes.'},
+  {min:20,name:'Guardião de Ramanujan',     short:'Ramanujan',   glyph:'∞', cls:'t7', info:'Autodidata, Ramanujan enxergava de cabeça propriedades de números como 1729.'},
+  {min:25,name:'Mente de Emmy Noether',     short:'Noether',     glyph:'∮', cls:'t8', info:'Emmy Noether ligou simetria e conservação num teorema que sustenta a física moderna.'},
+  {min:30,name:'Computador Humano',         short:'Computador Humano',glyph:'Ω',cls:'t9',info:'Apelido de Shakuntala Devi, que multiplicou de cabeça dois números de 13 algarismos em 28 segundos.'}];
+const tierOf=L=>TIERS.reduce((a,t)=>L>=t.min?t:a,TIERS[0]);
+const tierBadge=(xp,full)=>{const L=levelOf(xp),t=tierOf(L);return`<span class="tier ${t.cls}" title="${t.name} · nível ${L}"><i aria-hidden="true">${t.glyph}</i>${full?t.name:t.short} · Nv ${L}</span>`};
+const emblem=(t,big)=>`<span class="emb ${t.cls}${big?' big':''}" aria-hidden="true">${t.glyph}</span>`;
 /* Mesmo cálculo da função record_match do servidor (serve para o XP local e para mostrar a previsão). */
 function xpGain(mode,bot,result,me,streak,bestBot){
   let g;if(mode==='ai'){const b=Math.min(bot,bestBot);g=Math.round({win:20,draw:8,loss:4}[result]*(1+.25*b))+me}
@@ -1295,15 +1388,17 @@ function loadScript(src,sri){return new Promise((res,rej)=>{if([...document.scri
   const s=document.createElement('script');s.src=src;s.integrity=sri;s.crossOrigin='anonymous';
   s.onload=()=>{s.dataset.ok='1';res()};s.onerror=()=>rej(new Error('Não consegui carregar o ranking. Confira a internet.'));document.head.appendChild(s)})}
 const rankingOn=()=>!!(SUPA.url&&SUPA.key);
-async function sbReady(){
+/* sbReady() só lê (ver o ranking não cria usuário); sbReady(true) cria a identidade anônima, usado ao escolher o nome. */
+async function sbReady(auth){
   if(!rankingOn())throw new Error('O ranking global ainda não foi ativado.');
-  if(SB)return SB;await loadScript(SUPA_SRC,SUPA_SRI);
-  const sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'calcrap-auth'}});
-  const {data:{session}}=await sb.auth.getSession();
-  if(!session){const {error}=await sb.auth.signInAnonymously();if(error)throw new Error('Não consegui entrar no ranking ('+error.message+').')}
-  return SB=sb;
+  if(!SB){await loadScript(SUPA_SRC,SUPA_SRI);
+    SB=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'calcrap-auth'}})}
+  if(auth){const {data:{session}}=await SB.auth.getSession();
+    if(!session){const {error}=await SB.auth.signInAnonymously();if(error)throw new Error('Não consegui entrar no ranking ('+error.message+').')}}
+  return SB;
 }
-async function loadMe(){const sb=await sbReady();const {data:{user}}=await sb.auth.getUser();
+async function loadMe(){const sb=await sbReady();const {data:{session}}=await sb.auth.getSession();if(!session){ME=null;return null}
+  const {data:{user}}=await sb.auth.getUser();
   const {data,error}=await sb.from('players').select('*').eq('id',user.id).maybeSingle();if(error)throw new Error(error.message);
   ME=data;if(ME){DB.opt.nick=ME.name;save()}return ME}
 function errMsg(e){const m=(e&&e.message)||String(e);
@@ -1334,12 +1429,13 @@ async function renderProfile(){
   el.innerHTML=profileHTML(ME.xp,{name:ME.name,w:ME.wins,l:ME.losses,d:ME.draws},
     `<div class="row" style="justify-content:flex-start"><button class="primary" onclick="ranking()">Ver ranking</button><button onclick="renameForm()">Trocar nome</button></div>`);
 }
-function renameForm(){const el=document.getElementById('profile');el.innerHTML=`<div class="prof"><b class="prof-name">Trocar nome</b>
+function renameForm(target='profile'){const el=document.getElementById(target);el.innerHTML=`<div class="prof panel-lite"><b class="prof-name">Trocar nome</b>
   <div class="claim"><label class="field" for="rkName">Novo nome <input id="rkName" maxlength="16" value="${esc(ME?ME.name:'')}"></label>
-  <button class="primary" onclick="claimName()">Salvar</button><button onclick="renderProfile()">Cancelar</button></div><p id="rkMsg" class="muted small" aria-live="polite"></p></div>`}
+  <button class="primary" onclick="claimName()">Salvar</button><button onclick="${target==='rkMe'?'renderMe()':'renderProfile()'}">Cancelar</button></div><p id="rkMsg" class="muted small" aria-live="polite"></p></div>`;
+  document.getElementById('rkName').focus()}
 async function claimName(){
   const n=document.getElementById('rkName').value.trim(),st=document.getElementById('rkMsg');st.textContent='Salvando…';
-  try{const sb=await sbReady();const {data,error}=await sb.rpc('set_name',{p_name:n});if(error)throw error;ME=data;DB.opt.nick=data.name;save();renderProfile()}
+  try{const sb=await sbReady(true);const {data,error}=await sb.rpc('set_name',{p_name:n});if(error)throw error;ME=data;DB.opt.nick=data.name;save();if(document.getElementById('rkMe'))ranking();else renderProfile()}
   catch(e){st.textContent=errMsg(e)}
 }
 /* Fim de partida: registra o resultado; no ranking o XP vem calculado pelo servidor. */
@@ -1355,38 +1451,116 @@ function showXpResult(r){
   const el=document.getElementById('xpGain');if(!el||!r)return;
   if(r.error){el.innerHTML=`<span class="muted">${esc(r.error)}</span>`;return}
   const L0=levelOf(r.before),L1=levelOf(r.after),up=L1>L0,t0=tierOf(L0),t1=tierOf(L1);
-  el.innerHTML=`<b class="xpplus">+${r.gained} XP</b> ${tierBadge(r.after)}${up?`<br><b>Subiu para o nível ${L1}!${t1!==t0?` Nova patente: ${t1[1]}.`:''}</b>`:''}${r.local?`<br><span class="muted small">${rankingOn()?'Entre no ranking para esse XP contar para todos.':'XP salvo neste aparelho.'}</span>`:''}`;
+  el.innerHTML=`<b class="xpplus">+${r.gained} XP</b> ${tierBadge(r.after)}${up?`<br><b>Subiu para o nível ${L1}!${t1!==t0?` Nova patente: ${t1.name}.`:''}</b>`:''}${r.local?`<br><span class="muted small">${rankingOn()?'Entre no ranking para esse XP contar para todos.':'XP salvo neste aparelho.'}</span>`:''}`;
   if(up)setTimeout(()=>{sfx('finish',3);sfx('unlock')},700);
 }
-async function ranking(scope='all'){
-  duelCleanup();clearInterval(timerId);setNav('duelo');
-  const legend=`<div class="sect">Patentes</div><div class="tiers">${TIERS.map((t,k)=>{const nx=TIERS[k+1];return`<div><span class="tier ${t[2]}">${t[1]}</span><small>nível ${t[0]}${nx?`–${nx[0]-1}`:'+'} · a partir de ${N(xpFor(t[0]))} XP</small></div>`}).join('')}</div>
-    <div class="sect">Como ganhar XP</div><div class="panel xprules">
-    <p><b>Contra robô:</b> vitória 20 XP, empate 8, derrota 4, multiplicado pelo nível do robô (Aprendiz ×1 até Lenda ×2,75), mais 1 XP por rodada vencida.</p>
-    <p><b>Online:</b> vitória 40 XP, empate 15, derrota 8, mais 2 XP por rodada vencida.</p>
-    <p><b>Sequência:</b> +5 XP por 5 acertos seguidos na partida e +10 por 10. Máximo de 80 XP por partida e 3.000 por dia.</p></div>`;
-  app.innerHTML=`<div class="trainhead"><div><h2>Ranking do duelo</h2><p>${scope==='week'?'XP ganho desde segunda-feira (horário UTC). Zera toda semana.':'Todo o XP já conquistado nos duelos.'}</p></div>
-    <div class="seg" role="tablist"><button role="tab" aria-selected="${scope==='all'}" class="${scope==='all'?'on':''}" onclick="ranking('all')">Geral</button><button role="tab" aria-selected="${scope==='week'}" class="${scope==='week'?'on':''}" onclick="ranking('week')">Esta semana</button></div></div>
-    <div class="panel rk" id="rk"><p class="muted">Carregando o ranking…</p></div>
-    <div class="row" style="justify-content:flex-start"><button onclick="duelo()">← Duelo</button></div>${legend}`;
-  const box=document.getElementById('rk');
-  if(!rankingOn()){box.innerHTML=`<p>O ranking com todos os jogadores ainda está sendo ativado.</p>${profileHTML(DB.xp.xp,{name:myName(),w:DB.xp.w,l:DB.xp.l,d:DB.xp.d},'<p class="muted small">Seu XP neste aparelho.</p>')}`;return}
+/* ---------- aba Ranking ---------- */
+const RK={scope:'all',limit:50,rows:[],at:null,myPos:null};
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const myXp=()=>ME?ME.xp:DB.xp.xp;
+async function ranking(scope){
+  duelCleanup();clearInterval(timerId);setNav('ranking');
+  if(scope&&scope!==RK.scope){RK.scope=scope;RK.limit=50}
+  const wk=RK.scope==='week';
+  app.innerHTML=`<section class="rk-hero">
+      <div><h2>Ranking</h2><p>${wk?'XP ganho nos duelos desde segunda-feira (horário UTC). Zera toda semana.':'Todo o XP conquistado nos duelos contra robôs e online.'}</p></div>
+      <div class="rk-ctrl"><div class="seg" role="tablist" aria-label="Período">
+        <button role="tab" aria-selected="${!wk}" class="${!wk?'on':''}" onclick="ranking('all')">Geral</button>
+        <button role="tab" aria-selected="${wk}" class="${wk?'on':''}" onclick="ranking('week')">Esta semana</button></div>
+        <button class="hbtn2" onclick="ranking()" title="Atualizar o ranking" aria-label="Atualizar o ranking">↻</button></div>
+    </section>
+    <div id="rkMe" class="rk-me"></div>
+    <div id="rkPodium"></div>
+    <div class="panel rk-board">
+      <div class="rk-tools"><input id="rkSearch" type="search" placeholder="Buscar jogador" aria-label="Buscar jogador" autocomplete="off"><span id="rkInfo" class="muted small" aria-live="polite"></span></div>
+      <ol id="rkList" class="rk-list"><li class="muted">Carregando o ranking…</li></ol>
+      <div id="rkMore" class="row"></div>
+    </div>
+    <div class="sect">Patentes</div>
+    <p class="muted" style="margin:4px 0 0">Cada patente homenageia uma figura da história do cálculo. Você sobe de patente conforme o nível.</p>
+    <div id="rkTiers" class="tierblocks"></div>
+    <details class="panel xprules"><summary>Como ganhar XP</summary>
+      <p><b>Contra robô:</b> vitória 20 XP, empate 8, derrota 4, multiplicado pelo nível do robô (Aprendiz ×1 até Lenda ×2,75), mais 1 XP por rodada vencida.</p>
+      <p><b>Online:</b> vitória 40 XP, empate 15, derrota 8, mais 2 XP por rodada vencida.</p>
+      <p><b>Sequência:</b> +5 XP com 5 acertos seguidos na partida e +10 com 10. Máximo de 80 XP por partida e 3.000 por dia.</p>
+      <p><b>Nível:</b> o nível N exige 50 × N × (N − 1) XP no total: 100 para o 2, 1.000 para o 5, 4.500 para o 10.</p></details>`;
+  renderTiers();
+  document.getElementById('rkSearch').addEventListener('input',renderBoard);
+  window.scrollTo(0,0);
+  if(!rankingOn()){renderMe();document.getElementById('rkList').innerHTML='<li class="muted">O ranking com todos os jogadores ainda está sendo ativado.</li>';return}
   try{
     const sb=await sbReady();if(!ME)await loadMe().catch(()=>{});
-    const col=scope==='week'?'xp_week':'xp';
-    let q=sb.from('players').select('id,name,xp,xp_week,wins,losses,draws').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(50);
-    if(scope==='week')q=q.eq('week_start',weekStart()).gt('xp_week',0);
+    if(!document.getElementById('rkList'))return;
+    renderMe();renderTiers();
+    const col=wk?'xp_week':'xp';
+    let q=sb.from('players').select('id,name,xp,xp_week,week_start,wins,losses,draws').order(col,{ascending:false}).order('created_at',{ascending:true}).limit(RK.limit);
+    if(wk)q=q.eq('week_start',weekStart()).gt('xp_week',0);
     const {data,error}=await q;if(error)throw error;
-    if(!document.getElementById('rk'))return;
-    let foot='';
-    if(ME&&!data.some(r=>r.id===ME.id)){const mine=scope==='week'?(ME.week_start===weekStart()?ME.xp_week:0):ME.xp;
-      let c=sb.from('players').select('id',{count:'exact',head:true}).gt(col,mine);if(scope==='week')c=c.eq('week_start',weekStart());
-      const {count}=await c;foot=`<p class="muted">Sua posição: <b>#${(count||0)+1}</b> com ${N(mine)} XP${scope==='week'?' nesta semana':''}.</p>`}
-    if(!ME)foot+=`<p class="muted small">Você ainda não está no ranking. Escolha um nome na aba Duelo.</p>`;
-    box.innerHTML=data.length?`<div class="rktable"><table><thead><tr><th>#</th><th>Jogador</th><th>Patente</th><th class="num">XP${scope==='week'?' na semana':''}</th><th class="num">V · D · E</th></tr></thead><tbody>
-      ${data.map((r,k)=>`<tr class="${ME&&r.id===ME.id?'me':''}"><td><span class="pos p${k+1}">${k+1}</span></td><td class="nm">${esc(r.name)}${ME&&r.id===ME.id?' <span class="you">você</span>':''}</td><td>${tierBadge(r.xp)}</td><td class="num">${N(scope==='week'?r.xp_week:r.xp)}</td><td class="num">${r.wins} · ${r.losses} · ${r.draws}</td></tr>`).join('')}
-      </tbody></table></div>${foot}`:`<p>${scope==='week'?'Ninguém ganhou XP nesta semana ainda. Seja o primeiro.':'Ninguém no ranking ainda. Seja o primeiro.'}</p>${foot}`;
-  }catch(e){const b=document.getElementById('rk');if(b)b.innerHTML=`<p>${esc(errMsg(e))}</p>`}
+    RK.rows=data;RK.at=new Date();RK.myPos=null;
+    if(ME){const idx=data.findIndex(r=>r.id===ME.id);
+      if(idx>=0)RK.myPos=idx+1;
+      else{const mine=wk?(ME.week_start===weekStart()?ME.xp_week:0):ME.xp;
+        if(!wk||mine>0){let c=sb.from('players').select('id',{count:'exact',head:true}).gt(col,mine);if(wk)c=c.eq('week_start',weekStart());const {count}=await c;RK.myPos=(count||0)+1}}}
+    if(!document.getElementById('rkList'))return;
+    renderMe();renderBoard();
+  }catch(e){const l=document.getElementById('rkList');if(l)l.innerHTML=`<li>${esc(errMsg(e))}</li>`;renderMe()}
+}
+function renderMe(){
+  const el=document.getElementById('rkMe');if(!el)return;
+  if(rankingOn()&&!ME){el.innerHTML=`<div class="panel join"><div><b class="prof-name">Entre no ranking</b>
+      <p class="muted small" style="margin:4px 0 0">Escolha o nome que aparece para todos. Não use seu nome completo. Não precisa de e-mail nem senha: o ranking reconhece este navegador.</p></div>
+      <div class="claim"><label class="field" for="rkName">Nome no ranking <input id="rkName" maxlength="16" autocomplete="nickname" value="${esc(DB.opt.nick||'')}" placeholder="ex.: Ana_Calcula"></label>
+      <button class="primary" onclick="claimName()">Entrar no ranking</button></div><p id="rkMsg" class="muted small" aria-live="polite"></p></div>`;
+    document.getElementById('rkName').addEventListener('keydown',e=>{if(e.key==='Enter')claimName()});return}
+  const xp=myXp(),L=levelOf(xp),t=tierOf(L),nt=TIERS[TIERS.indexOf(t)+1],lo=xpFor(L),hi=xpFor(L+1),pct=Math.round((xp-lo)/(hi-lo)*100);
+  const p=ME?{name:ME.name,w:ME.wins,l:ME.losses,d:ME.draws,week:ME.week_start===weekStart()?ME.xp_week:0}:{name:myName(),w:DB.xp.w,l:DB.xp.l,d:DB.xp.d,week:null};
+  const pos=RK.myPos?`#${RK.myPos}`:'—';
+  el.innerHTML=`<div class="mecard ${t.cls}">
+    ${emblem(t,true)}
+    <div class="me-main"><span class="me-tier">${t.name}</span><b class="me-name">${esc(p.name)}</b>
+      <div class="xpbar light" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso até o nível ${L+1}"><i style="width:${pct}%"></i></div>
+      <span class="me-sub">Nível ${L} · ${N(xp)} XP · faltam ${N(hi-xp)} para o nível ${L+1}${nt?` · ${N(xpFor(nt.min)-xp)} para ${nt.short}`:''}</span></div>
+    <div class="me-stats">
+      <div><b>${ME?pos:'—'}</b><span>${RK.scope==='week'?'na semana':'posição'}</span></div>
+      <div><b>${p.week!=null?N(p.week):'—'}</b><span>XP semana</span></div>
+      <div><b>${p.w}</b><span>vitórias</span></div>
+    </div>
+    ${ME?'<button class="me-edit" onclick="renameForm(\'rkMe\')">Trocar nome</button>':`<span class="me-note">${rankingOn()?'':'Ranking global em ativação: XP salvo neste aparelho.'}</span>`}
+  </div>`;
+}
+function rowHTML(r,pos){
+  const wk=RK.scope==='week',L=levelOf(r.xp),t=tierOf(L),mine=ME&&r.id===ME.id;
+  return`<li class="rk-row${mine?' me':''}"><span class="pos p${pos}">${pos}</span>${emblem(t)}
+    <span class="rk-who"><b>${esc(r.name)}${mine?' <span class="you">você</span>':''}</b><small>${t.name} · Nv ${L}</small></span>
+    <span class="rk-xp"><b>${N(wk?r.xp_week:r.xp)}</b><small>${r.wins}V · ${r.losses}D · ${r.draws}E</small></span></li>`}
+function renderBoard(){
+  const list=document.getElementById('rkList'),pod=document.getElementById('rkPodium'),info=document.getElementById('rkInfo'),more=document.getElementById('rkMore');
+  if(!list)return;
+  const term=fold((document.getElementById('rkSearch')||{}).value||'').trim(),wk=RK.scope==='week';
+  const ranked=RK.rows.map((r,k)=>({r,pos:k+1}));
+  const shown=term?ranked.filter(x=>fold(x.r.name).includes(term)):ranked;
+  info.textContent=RK.at?`${term?`${shown.length} de ${RK.rows.length}`:`${RK.rows.length} jogador${RK.rows.length===1?'':'es'}`} · atualizado às ${RK.at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'';
+  if(!term&&ranked.length){const top=ranked.slice(0,3),order=[top[1],top[0],top[2]];
+    pod.innerHTML=`<div class="podium">${order.map(x=>{if(!x)return'<div class="pod empty"></div>';const L=levelOf(x.r.xp),t=tierOf(L),mine=ME&&x.r.id===ME.id;
+      return`<div class="pod p${x.pos}${mine?' me':''}"><span class="medal">${x.pos}º</span>${emblem(t,true)}<b class="pod-name">${esc(x.r.name)}</b><small>${t.short} · Nv ${L}</small><span class="pod-xp">${N(wk?x.r.xp_week:x.r.xp)} XP</span><i class="step"></i></div>`}).join('')}</div>`}
+  else pod.innerHTML='';
+  const rest=term?shown:shown.slice(3);
+  list.innerHTML=rest.length?rest.map(x=>rowHTML(x.r,x.pos)).join('')
+    :`<li class="muted">${term?'Nenhum jogador com esse nome entre os carregados.':ranked.length?'Por enquanto só existe o pódio. Jogue duelos para entrar na lista.':wk?'Ninguém ganhou XP nesta semana ainda. Seja o primeiro.':'Ninguém no ranking ainda. Seja o primeiro.'}</li>`;
+  more.innerHTML=!term&&RK.rows.length===RK.limit&&RK.limit<200?`<button onclick="RK.limit+=50;ranking()">Mostrar mais 50</button>`:'';
+}
+function renderTiers(){
+  const el=document.getElementById('rkTiers');if(!el)return;
+  const xp=myXp(),L=levelOf(xp),cur=tierOf(L);
+  el.innerHTML=TIERS.map((t,k)=>{const nx=TIERS[k+1],from=xpFor(t.min),state=t===cur?'cur':t.min<=L?'done':'lock';
+    const prog=state==='cur'&&nx?Math.round((xp-from)/(xpFor(nx.min)-from)*100):100;
+    return`<article class="tblock ${t.cls} ${state}">
+      <div class="tb-head">${emblem(t,true)}<span class="tb-state">${state==='done'?'✓ Conquistada':state==='cur'?'Você está aqui':'🔒 Faltam '+N(from-xp)+' XP'}</span></div>
+      <h4>${t.name}</h4>
+      <span class="tb-range">Nível ${t.min}${nx?`–${nx.min-1}`:'+'} · ${from?`a partir de ${N(from)} XP`:'início'}</span>
+      <p>${t.info}</p>
+      ${state==='cur'&&nx?`<div class="xpbar light"><i style="width:${prog}%"></i></div><span class="tb-range">${prog}% até ${nx.short}</span>`:''}
+    </article>`}).join('');
 }
 
 /* ======================= ajustes ======================= */
