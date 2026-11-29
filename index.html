@@ -12,10 +12,13 @@
 <meta property="og:description" content="Treine cálculo mental e tabuada até 25 × 25, em 43 etapas com explicação passo a passo.">
 <meta property="og:url" content="https://bitcuin.github.io/calculo-rapido/">
 <meta property="og:locale" content="pt_BR">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700&display=swap">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fontes hospedadas no próprio site (nenhum pedido ao Google). Licença SIL Open Font License 1.1: ver fonts/LEIA-ME.md */
+@font-face{font-family:"Figtree";src:url(fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Sora";src:url(fonts/sora-latin.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
 /* Layout: faixa azul-marinho no topo + folha de papel quadriculado azul; cartões só onde há ação */
 :root{
   --bg:#eef3fb; --grid:rgba(37,99,235,.08); --paper:#ffffff; --ink:#0f1e3a; --muted:#56678a; --line:#d3def2;
