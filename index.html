@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cálculo Rápido</title>
 <meta name="description" content="Treino de cálculo mental e tabuada, etapa por etapa.">
+<meta name="theme-color" content="#0b2a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3E%C3%97%C3%B7%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cálculo Rápido">
+<meta property="og:description" content="Treine cálculo mental e tabuada até 25 × 25, em 43 etapas com explicação passo a passo.">
+<meta property="og:url" content="https://bitcuin.github.io/calculo-rapido/">
+<meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Sora:wght@600;700&display=swap">
@@ -163,6 +170,26 @@ dialog h3{margin-top:0}
 .vol{display:flex;align-items:center;gap:10px}
 .vol input{flex:1}
 .muted{color:var(--muted);font-size:13px}
+/* ---------- dificuldade, metas, pausa, sequência ---------- */
+.lvl{display:inline-flex;align-items:center;gap:4px;font:600 11px var(--f-mono);letter-spacing:.02em;border-radius:99px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.lvl.l1{background:var(--ok-2);color:var(--ok)}
+.lvl.l2{background:var(--accent-2);color:var(--accent)}
+.lvl.l3{background:var(--warn-2);color:var(--warn)}
+.lvl.l4{background:var(--band);color:var(--band-ink)}
+.card .n{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.goals{display:flex;flex-direction:column;gap:4px;margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.goals b{color:var(--ink)}
+.goals .lvl{align-self:flex-start;font-size:12px}
+.streak{display:inline-block;background:var(--gold);color:#1a1300;border-radius:99px;padding:1px 10px;font-weight:700;margin-left:6px;animation:pop .3s}
+.qbox{position:relative;overflow:hidden}
+.pausecard{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--paper);z-index:2;padding:20px}
+.pausecard b{font:700 28px var(--f-display)}
+.pausecard span{color:var(--muted)}
+.qbox.paused .pausecard{display:flex}
+.qbox.paused .qbody,.qbox.paused .fb{visibility:hidden}
+.qbox.paused .timer>i{opacity:.4}
+#pauseBtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (max-width:600px){.play-top .lbl{display:none}}
 .shake{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .pop{animation:pop .25s}
@@ -190,7 +217,8 @@ dialog h3{margin-top:0}
 <dialog id="settings">
   <h3 style="margin-top:0">Ajustes</h3>
   <label class="opt"><input type="checkbox" id="optUnlock"> Liberar todas as etapas (pular a ordem)</label>
-  <label class="opt"><input type="checkbox" id="optSound"> Bipes de acerto/erro</label>
+  <label class="opt"><input type="checkbox" id="optSound"> Sons de acerto, erro e sequência</label>
+  <label class="opt"><input type="checkbox" id="optKeys"> Clique suave ao digitar</label>
   <label class="opt">Tema: <select id="optTheme"><option value="">Do sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label>
   <label class="opt">Questões por etapa: <select id="optN"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
   <div class="row" style="justify-content:space-between">
@@ -554,6 +582,16 @@ const STAGES=[
    steps:[`${a}³ e ${b}³ lado a lado: ${N(base)}`,`+ 3 × ${a}² × ${b} = ${N(s1)} → ${N(base+s1)}`,`+ 3 × ${a} × ${b}² = ${N(s2)} → <b>${N(n**3)}</b>`]}}},
 ];
 STAGES.forEach((s,i)=>s.id='s'+(i+1));
+/* Metas de tempo (s por questão, para 3 estrelas) calculadas por um modelo de custo mental:
+   meta ≈ 1 s de reação + 0,8 s por operação elementar (fato de memória ou soma parcial),
+   × (1 + 0,03 por operação) pela carga de memória, + 0,25 s por algarismo digitado + 0,12 s por algarismo lido.
+   Calibrado para a tabuada de 2 a 12 dar 3 s. Para avançar de etapa: 80% de acertos e média até 2× a meta.
+   Nível: 1 Fácil (≤5 s) · 2 Médio (6–9 s) · 3 Difícil (10–17 s) · 4 Desafio (≥18 s). */
+const META=[[6,2],[4,1],[10,3],[4,1],[12,3],[6,2],[15,3],[6,2],[7,2],[10,3],[3,1],[5,1],[5,1],[4,1],[5,1],[7,2],[10,3],[17,3],[35,4],[6,2],[8,2],[13,3],[14,3],[4,1],[8,2],[8,2],[6,2],[8,2],[25,4],[20,4],[9,2],[7,2],[5,1],[5,1],[11,3],[8,2],[4,1],[4,1],[5,1],[9,2],[9,2],[7,2],[19,4]];
+STAGES.forEach((s,i)=>{s.tgt=META[i][0];s.lvl=META[i][1]});
+const LEVELS=[null,{name:'Fácil',cls:'l1'},{name:'Médio',cls:'l2'},{name:'Difícil',cls:'l3'},{name:'Desafio',cls:'l4'}];
+const lvlBadge=l=>`<span class="lvl ${LEVELS[l].cls}" title="Dificuldade">${'●'.repeat(l)}${'○'.repeat(4-l)} ${LEVELS[l].name}</span>`;
+const PASS_FACTOR=2; // média até 2× a meta para avançar
 
 function fracOp(op){
   const fams=[[2,4,8,16],[3,6,12],[5,10],[4,6,12],[2,3,6],[2,5,10],[2,4,8]];const f=pick(fams);
@@ -571,7 +609,7 @@ function fracOp(op){
 const KEY='calculoRapido.v1';
 let DB={};try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 DB.stars=DB.stars||{};DB.best=DB.best||{};DB.train=DB.train||{};
-DB.opt=Object.assign({unlock:false,sound:true,n:10,tn:20,theme:'',amb:'off',vol:50},DB.opt||{});
+DB.opt=Object.assign({unlock:false,sound:true,keys:true,n:10,tn:20,theme:'',amb:'off',vol:50},DB.opt||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const app=document.getElementById('app');
 const unlocked=i=>DB.opt.unlock||i===0||(DB.stars[STAGES[i-1].id]||0)>0;
@@ -582,8 +620,34 @@ function setNav(w){document.getElementById('navEtapas').classList.toggle('on',w=
 /* ======================= bipes ======================= */
 let actx;
 function ctx(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
-function beep(ok){if(!DB.opt.sound)return;try{const c=ctx(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);
-  o.frequency.value=ok?880:220;o.type=ok?'sine':'square';g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(ok?.18:.3));o.start();o.stop(c.currentTime+.3)}catch(e){}}
+/* Efeitos sonoros: sinos suaves que sobem de tom a cada acerto seguido (escala pentatônica),
+   brilho extra para respostas rápidas, arpejo nos marcos de sequência, fanfarra no fim da rodada. */
+let sfxBus;
+function sfxOut(){const c=ctx();if(!sfxBus){sfxBus=c.createGain();sfxBus.gain.value=.9;const comp=c.createDynamicsCompressor();sfxBus.connect(comp);comp.connect(c.destination)}return sfxBus}
+function tone(f,t0,dur,o={}){const c=ctx(),osc=c.createOscillator(),g=c.createGain();osc.type=o.type||'sine';osc.frequency.setValueAtTime(f,t0);
+  if(o.to)osc.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol??.1;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+(o.attack||.004));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+  osc.connect(g);g.connect(sfxOut());osc.start(t0);osc.stop(t0+dur+.03)}
+function bell(f,t0,v=.1){tone(f,t0,.55,{vol:v});tone(f*2,t0,.3,{vol:v*.3});tone(f*3.01,t0,.14,{vol:v*.12,type:'triangle'})}
+const PENTA=[0,2,4,7,9,12,14,16,19,21,24,26,28,31];
+const hz=semi=>523.25*2**(semi/12); // dó5 como base
+const SFX={
+  ok(streak,fast){const t=ctx().currentTime,s=PENTA[Math.min(streak-1,PENTA.length-1)];
+    bell(hz(s),t,.09);bell(hz(s+7),t+.075,.08);
+    if(fast){tone(hz(s+24),t+.15,.18,{vol:.025});tone(hz(s+31),t+.21,.2,{vol:.02})}},
+  milestone(){const t=ctx().currentTime;[0,4,7,12,16].forEach((s,k)=>bell(hz(s+12),t+.32+k*.06,.06))},
+  bad(){const t=ctx().currentTime;tone(220,t,.28,{type:'triangle',vol:.13,to:150});tone(110,t,.22,{vol:.08})},
+  hint(){const t=ctx().currentTime;tone(hz(7),t,.12,{vol:.04,type:'triangle'});tone(hz(12),t+.06,.14,{vol:.035,type:'triangle'})},
+  key(){const t=ctx().currentTime;tone(1900+Math.random()*300,t,.025,{type:'square',vol:.012})},
+  pause(){const t=ctx().currentTime;tone(hz(7),t,.12,{vol:.05});tone(hz(0),t+.08,.16,{vol:.05})},
+  resume(){const t=ctx().currentTime;tone(hz(0),t,.1,{vol:.05});tone(hz(7),t+.07,.16,{vol:.05})},
+  finish(stars){const t=ctx().currentTime;
+    if(!stars){[7,4,0].forEach((s,k)=>tone(hz(s),t+k*.14,.3,{vol:.06,type:'triangle'}));return}
+    const seq=[[0,4,7],[0,4,7,12],[0,4,7,12,16,19,24]][stars-1];seq.forEach((s,k)=>bell(hz(s),t+k*.09,.08));
+    if(stars===3)setTimeout(()=>{const u=ctx().currentTime;[24,28,31,36].forEach((s,k)=>tone(hz(s),u+k*.05,.25,{vol:.025}))},seq.length*90)},
+  unlock(){const t=ctx().currentTime+.9;[12,16,19,24].forEach((s,k)=>{bell(hz(s),t+k*.07,.05)})},
+};
+function sfx(name,...a){if(!DB.opt.sound)return;if(name==='key'&&!DB.opt.keys)return;try{SFX[name](...a)}catch(e){}}
 
 /* ======================= som ambiente (gerado no navegador) ======================= */
 const AMB={mode:'off',out:null,bus:null,timer:null};
@@ -675,14 +739,14 @@ function home(){
   clearInterval(timerId);hstat();setNav('etapas');
   const done=STAGES.filter(s=>DB.stars[s.id]).length;
   let h=`<section class="hero"><div><h2>Cálculo mental, etapa por etapa</h2>
-  <p>${STAGES.length} etapas em 7 partes, na ordem do livro. Leia a explicação, resolva ${DB.opt.n} questões e acerte pelo menos 80% para liberar a próxima. Para praticar sem ordem, use a aba Treino.</p>
+  <p>${STAGES.length} etapas em 7 partes, na ordem do livro. Leia a explicação, resolva ${DB.opt.n} questões e acerte pelo menos 80% dentro do tempo-limite da etapa para liberar a próxima. Cada etapa mostra o nível: Fácil, Médio, Difícil ou Desafio. Para praticar sem ordem, use a aba Treino.</p>
   <div class="bar"><i style="width:${done/STAGES.length*100}%"></i></div></div>
   <div class="big" title="etapas concluídas">${done}/${STAGES.length}</div></section>`;
   PARTS.forEach((p,pi)=>{
     h+=`<div class="part"><h3>Parte ${pi+1} · ${p.name}</h3><p>${p.desc}</p></div><div class="grid">`;
     STAGES.forEach((s,i)=>{if(s.part!==p.key)return;const st=DB.stars[s.id]||0,ok=unlocked(i);
       h+=`<button class="card ${ok?'':'locked'} ${st?'done':''}" ${ok?`onclick="lesson(${i})"`:''}>
-        <span class="n">Etapa ${i+1}</span><span class="t">${s.title}</span>
+        <span class="n">Etapa ${i+1} ${lvlBadge(s.lvl)}</span><span class="t">${s.title}</span>
         <span class="s">${ok?'★'.repeat(st)+'<span class="off">'+'★'.repeat(3-st)+'</span>':'🔒 conclua a anterior'}</span></button>`});
     h+='</div>'});
   app.innerHTML=h;window.scrollTo(0,0);
@@ -696,7 +760,9 @@ function lesson(i){
     <div class="example"><div class="lab">EXEMPLO RESOLVIDO</div>
       <div class="q">${ex.html.replace(/class="qtext"[^>]*/,'class="q"').replace(/<span class="dir">.*?<\/span>/,'')}</div>
       <ol class="steps">${ex.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
-    <p class="book">Meta de tempo: cerca de ${s.tgt} s por questão para ganhar 3 estrelas.</p>
+    <div class="goals">${lvlBadge(s.lvl)}
+      <span><b>Para avançar:</b> 80% de acertos e média de até ${s.tgt*PASS_FACTOR} s por questão</span>
+      <span><b>3 estrelas:</b> tudo certo, sem dica, com média de até ${s.tgt} s</span></div>
     <div class="row" style="justify-content:flex-start"><button onclick="home()">← Etapas</button><button class="primary" onclick="start(${i})" id="go">Começar ▶</button></div></div>`;
   document.getElementById('go').focus();window.scrollTo(0,0);
 }
@@ -738,26 +804,42 @@ function tabuada(n){
 /* ======================= jogo ======================= */
 let G,timerId;
 function start(i){run(STAGES[i],i)}
-function run(stage,idx,n){setNav(idx>=0?'etapas':'treino');G={stage,idx,q:0,n:n||(stage.id?DB.opt.n:12),results:[],cur:null,t0:0,helped:false,answered:false};next()}
+function run(stage,idx,n){setNav(idx>=0?'etapas':'treino');G={stage,idx,q:0,n:n||(stage.id?DB.opt.n:12),results:[],cur:null,t0:0,helped:false,answered:false,streak:0,bestStreak:0,paused:false,pauseAt:0};next()}
+const elapsed=()=>((G.paused?G.pauseAt:performance.now())-G.t0)/1000;
+function togglePause(force){
+  if(!G||!document.getElementById('qbox')||G.answered)return;
+  const want=force===undefined?!G.paused:force;if(want===G.paused)return;
+  if(want){G.paused=true;G.pauseAt=performance.now();sfx('pause')}
+  else{G.t0+=performance.now()-G.pauseAt;G.paused=false;sfx('resume')}
+  document.getElementById('qbox').classList.toggle('paused',G.paused);
+  const b=document.getElementById('pauseBtn');b.innerHTML=G.paused?'▶ <span class="lbl">Continuar</span>':'⏸ <span class="lbl">Pausar</span>';b.setAttribute('aria-pressed',G.paused);
+  app.querySelectorAll('.qbox input,#send,#hint').forEach(el=>el.disabled=G.paused);
+  if(G.paused)document.getElementById('resumeBtn').focus();else document.getElementById('in1').focus();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)togglePause(true)}); // trocar de aba pausa sozinho
 function next(){
   if(G.q>=G.n)return finish();
   G.cur=G.stage.gen();G.helped=false;G.answered=false;
   const q=G.cur,tg=q.tgt||G.stage.tgt;
   const inputs=q.kind==='qr'
     ?`<label>Quociente<input id="in1" class="small" inputmode="numeric" autocomplete="off"></label><label>Resto<input id="in2" class="small" inputmode="numeric" autocomplete="off"></label>`
-    :`<input id="in1" autocomplete="off" inputmode="${q.kind==='int'?'numeric':'text'}" placeholder="${q.kind==='frac'?'ex.: 1 3/8':q.kind==='dec'?'ex.: 0,375':''}">`;
-  app.innerHTML=`<div class="play-top"><button onclick="quit()" title="Sair">✕</button><button onclick="restartRound()" title="Reiniciar a rodada do zero (tecla R com o campo vazio)">↻ Reiniciar</button><div class="title">${G.stage.title}</div>
+    :`<input id="in1" aria-label="Sua resposta" autocomplete="off" inputmode="${q.kind==='int'?'numeric':'text'}" placeholder="${q.kind==='frac'?'ex.: 1 3/8':q.kind==='dec'?'ex.: 0,375':''}">`;
+  app.innerHTML=`<div class="play-top"><button onclick="quit()" title="Sair" aria-label="Sair">✕</button><button onclick="restartRound()" title="Reiniciar a rodada do zero (tecla R com o campo vazio)">↻ <span class="lbl">Reiniciar</span></button><button id="pauseBtn" onclick="togglePause()" aria-pressed="false" title="Pausar o tempo (tecla P ou Esc)">⏸ <span class="lbl">Pausar</span></button><div class="title">${G.stage.title}</div>
     <div class="dots">${G.n<=30?Array.from({length:G.n},(_,k)=>`<i class="${k<G.q?(G.results[k].ok?'ok':'bad'):k===G.q?'now':''}"></i>`).join(''):`<span class="muted">${G.results.filter(r=>r.ok).length} acertos</span>`}</div></div>
-    <div class="qbox" id="qbox"><div class="qsub">Questão ${G.q+1} de ${G.n}${q.from?`<span class="from">${q.from}</span>`:''}</div>${q.html}
+    <div class="qbox" id="qbox"><div class="qsub">Questão ${G.q+1} de ${G.n}${q.from?`<span class="from">${q.from}</span>`:''}${G.streak>=2?`<span class="streak">Sequência ×${G.streak}</span>`:''}</div>
+      <div class="qbody">${q.html}
       <div class="ans">${inputs}<button class="primary" id="send" onclick="answer()">Responder ↵</button></div>
-      <div class="row"><button class="ghost" id="hint" onclick="hint()">💡 Ver passo a passo</button></div>
-      <div class="timer"><i id="tbar"></i></div>
-      <div class="fb" id="fb"></div></div>`;
+      <div class="row"><button class="ghost" id="hint" onclick="hint()">💡 Ver passo a passo</button></div></div>
+      <div class="timer" title="Verde até a meta de ${tg} s; laranja depois dela"><i id="tbar"></i></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div class="pausecard"><b>Pausado</b><span>O tempo parou e a conta está escondida.</span><button class="primary" id="resumeBtn" onclick="togglePause(false)">▶ Continuar</button></div></div>`;
   const in1=document.getElementById('in1');in1.focus();
-  app.querySelectorAll('input').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
+  app.querySelectorAll('input').forEach(el=>el.addEventListener('keydown',e=>{
+    if(e.key.length===1&&/[\d,./ ]/.test(e.key))sfx('key');
+    if(e.key==='Enter'){e.preventDefault();
     if(q.kind==='qr'&&el.id==='in1'&&!document.getElementById('in2').value){document.getElementById('in2').focus();return}answer()}}));
-  G.t0=performance.now();clearInterval(timerId);
-  timerId=setInterval(()=>{const el=document.getElementById('tbar');if(!el)return;const s=(performance.now()-G.t0)/1000;
+  G.t0=performance.now();G.paused=false;clearInterval(timerId);
+  timerId=setInterval(()=>{const el=document.getElementById('tbar');if(!el||G.paused)return;const s=elapsed();
     el.style.width=Math.min(100,s/(tg*2)*100)+'%';el.style.background=s>tg?'var(--warn)':'var(--accent)'},100);
 }
 function parseNum(s,kind){
@@ -790,15 +872,20 @@ function ansText(q){
 }
 function answer(){
   if(G.answered){G.q++;return next()}
+  if(G.paused)return;
   const r=check();const box=document.getElementById('qbox');
   if(!r){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');return}
   clearInterval(timerId);G.answered=true;
-  const t=(performance.now()-G.t0)/1000;const q=G.cur;
-  G.results.push({ok:r.ok,t,tgt:q.tgt||G.stage.tgt,helped:G.helped,html:q.html,given:r.given,ans:ansText(q)});
-  beep(r.ok);
+  const t=elapsed();const q=G.cur,tg=q.tgt||G.stage.tgt;
+  G.results.push({ok:r.ok,t,tgt:tg,helped:G.helped,html:q.html,given:r.given,ans:ansText(q)});
+  const clean=r.ok&&!G.helped,fast=clean&&t<=tg/2;
+  if(clean){G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);sfx('ok',G.streak,fast);if(G.streak%5===0)sfx('milestone')}
+  else if(r.ok){G.streak=0;sfx('ok',1,false)}
+  else{G.streak=0;sfx('bad')}
+  document.getElementById('pauseBtn').disabled=true;
   app.querySelectorAll('input').forEach(el=>el.disabled=true);document.getElementById('hint').style.display='none';
   const fb=document.getElementById('fb');
-  if(r.ok&&!G.helped){fb.className='fb ok';fb.innerHTML=`<b class="big">✔ Certo!</b> <span class="muted">${t.toFixed(1)} s</span>`;
+  if(clean){fb.className='fb ok';fb.innerHTML=`<b class="big">✔ ${fast?'Rápido!':'Certo!'}</b> <span class="muted">${t.toFixed(1)} s${G.streak>=2?` · sequência ×${G.streak}`:''}${G.streak%5===0?' 🎉':''}</span>`;
     box.classList.add('pop');setTimeout(()=>{if(G.answered&&G.results.length===G.q+1){G.q++;next()}},650);}
   else{fb.className=r.ok?'fb ok':'fb bad';
     fb.innerHTML=`<b class="big">${r.ok?'✔ Certo (com dica)':'✘ Resposta: '+ansText(q)}</b><ol class="steps">${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
@@ -806,7 +893,7 @@ function answer(){
     b.onclick=()=>{G.q++;next()};}
 }
 function hint(){
-  G.helped=true;const fb=document.getElementById('fb');fb.className='fb tip';
+  if(G.paused)return;G.helped=true;sfx('hint');const fb=document.getElementById('fb');fb.className='fb tip';
   fb.innerHTML=`<b>Passo a passo</b><ol class="steps">${G.cur.steps.slice(0,-1).map(x=>`<li>${x}</li>`).join('')||'<li>Esta é de memória: tente lembrar a tabuada.</li>'}</ol>`;
   document.getElementById('in1').focus();
 }
@@ -814,28 +901,35 @@ function restartRound(){
   if(G.results.length>0&&!confirm(`Reiniciar a rodada? Você perde as ${G.results.length} respostas desta rodada.`))return;
   clearInterval(timerId);run(G.stage,G.idx,G.n);
 }
-document.addEventListener('keydown',e=>{ // atalho: R reinicia quando o campo de resposta está vazio
-  if((e.key==='r'||e.key==='R')&&!e.ctrlKey&&!e.metaKey&&G&&document.getElementById('qbox')&&!document.querySelector('dialog[open]')){
-    const a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.value!=='')return;e.preventDefault();restartRound()}});
+document.addEventListener('keydown',e=>{ // atalhos na rodada: R reinicia e P pausa (com o campo vazio); Esc pausa/continua
+  if(e.ctrlKey||e.metaKey||e.altKey||!G||!document.getElementById('qbox')||document.querySelector('dialog[open]'))return;
+  const a=document.activeElement,empty=!(a&&a.tagName==='INPUT'&&a.value!=='');
+  if(e.key==='Escape'){e.preventDefault();togglePause();return}
+  if((e.key==='p'||e.key==='P')&&(empty||G.paused)){e.preventDefault();togglePause();return}
+  if((e.key==='r'||e.key==='R')&&empty&&!G.paused){e.preventDefault();restartRound()}});
 function quit(){clearInterval(timerId);if(G.idx>=0)lesson(G.idx);else treino()}
 function finish(){
   clearInterval(timerId);
   const res=G.results,n=res.length||1;
   const ok=res.filter(r=>r.ok).length,clean=res.filter(r=>r.ok&&!r.helped).length;
   const avg=res.reduce((a,r)=>a+r.t,0)/n,tgt=res.reduce((a,r)=>a+r.tgt,0)/n,pct=Math.round(ok/n*100);
-  let stars=0;if(ok/n>=.8)stars=1;if(clean/n>=.9)stars=2;if(clean===n&&avg<=tgt)stars=3;
+  const limit=tgt*PASS_FACTOR,accOk=ok/n>=.8,timeOk=avg<=limit;
+  let stars=0;if(accOk&&timeOk)stars=1;if(stars&&clean/n>=.9)stars=2;if(clean===n&&avg<=tgt)stars=3;
   const s=G.stage;let unlockedNext=false,record=false;
   if(s.id){const prev=DB.stars[s.id]||0;if(stars>prev)DB.stars[s.id]=stars;
     const b=DB.best[s.id];if(stars&&(!b||avg<b))DB.best[s.id]=avg;unlockedNext=!prev&&stars>0;save();hstat()}
   else if(s.train){const b=DB.train[s.train];if(!b||pct>b.pct||(pct===b.pct&&avg<b.avg)){DB.train[s.train]={pct,avg};record=true;save()}}
   const nextI=G.idx>=0&&G.idx+1<STAGES.length&&unlocked(G.idx+1)?G.idx+1:-1;
   const msg=s.id
-    ?(stars?(stars===3?'Perfeito: rápido e sem erros!':stars===2?'Muito bem! Falta velocidade para a 3ª estrela.':'Etapa concluída!'):'Ainda não. Acerte pelo menos 80% para avançar.')
+    ?(stars?(stars===3?'Perfeito: rápido e sem erros!':stars===2?`Muito bem! Para a 3ª estrela: tudo certo com média de até ${Math.round(tgt)} s.`:'Etapa concluída!')
+      :!accOk?'Ainda não. Acerte pelo menos 80% para avançar.'
+      :`Você acertou ${pct}%, mas a média foi ${avg.toFixed(1)} s. Para avançar nesta etapa a média precisa ser de até ${Math.round(limit)} s.`)
     :(pct===100?'Treino perfeito!':pct>=80?'Bom treino!':'Continue treinando: revise o passo a passo das que errou.')+(record?' <b>Novo recorde.</b>':'');
+  sfx('finish',stars);if(unlockedNext&&nextI>=0)sfx('unlock');
   app.innerHTML=`<div class="panel result"><h2>${s.title}</h2>
    <div class="stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div>
    <p>${msg}${unlockedNext&&nextI>=0?'<br><b>Nova etapa liberada!</b>':''}</p>
-   <div class="kv"><div><b>${ok}/${n}</b>acertos</div><div><b>${avg.toFixed(1)} s</b>tempo médio</div><div><b>${Math.round(tgt)} s</b>meta</div></div>
+   <div class="kv"><div><b>${ok}/${n}</b>acertos</div><div><b>${avg.toFixed(1)} s</b>tempo médio</div><div><b>${Math.round(tgt)} s</b>meta ★★★</div><div><b>${Math.round(limit)} s</b>limite p/ avançar</div><div><b>×${G.bestStreak}</b>maior sequência</div></div>
    <div class="row"><button onclick="${G.idx>=0?'home()':'treino()'}">← ${G.idx>=0?'Etapas':'Treino'}</button><button onclick="${G.idx>=0?`start(${G.idx})`:'run(G.stage,-1,G.n)'}">↻ Jogar de novo</button>
    ${nextI>=0?`<button class="primary" onclick="lesson(${nextI})">Próxima etapa ▶</button>`:''}</div>
    <div class="review">${res.map((r,k)=>`<div class="${r.ok?'':'x'}">${k+1}. ${r.ok?'✔':'✘'} ${r.html.replace(/<span class="frac"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<\/div><div>(?!−)/g,' + ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').replace(/↓.*|↑.*|qual número falta\?|em decimal.*/,'').trim().replace(/ \?$/,'')} → ${r.ans}${r.ok?'':' (você: '+r.given+')'} · ${r.t.toFixed(1)} s${r.helped?' · dica':''}</div>`).join('')}</div></div>`;
@@ -843,8 +937,8 @@ function finish(){
 }
 
 /* ======================= ajustes ======================= */
-function openSettings(){const $=id=>document.getElementById(id);$('optUnlock').checked=DB.opt.unlock;$('optSound').checked=DB.opt.sound;$('optN').value=DB.opt.n;$('optTheme').value=DB.opt.theme;$('settings').showModal()}
-function saveSettings(){const $=id=>document.getElementById(id);DB.opt.unlock=$('optUnlock').checked;DB.opt.sound=$('optSound').checked;DB.opt.n=+$('optN').value;DB.opt.theme=$('optTheme').value;save();applyTheme();$('settings').close();home()}
+function openSettings(){const $=id=>document.getElementById(id);$('optUnlock').checked=DB.opt.unlock;$('optSound').checked=DB.opt.sound;$('optKeys').checked=DB.opt.keys;$('optN').value=DB.opt.n;$('optTheme').value=DB.opt.theme;$('settings').showModal()}
+function saveSettings(){const $=id=>document.getElementById(id);DB.opt.unlock=$('optUnlock').checked;DB.opt.sound=$('optSound').checked;DB.opt.keys=$('optKeys').checked;DB.opt.n=+$('optN').value;DB.opt.theme=$('optTheme').value;save();applyTheme();$('settings').close();home()}
 function resetAll(){if(confirm('Apagar todas as estrelas, recordes e o progresso?')){DB.stars={};DB.best={};DB.train={};save();document.getElementById('settings').close();home()}}
 
 applyTheme();soundUI();home();
